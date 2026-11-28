@@ -1,0 +1,11 @@
+venue,lead_s,n_plays,mean_edge_last_c,mean_edge_exec_c,mean_net_exec_c,hit_rate_exec,plays_net_gt_1c
+polymarket,-2,82,1.96,1.8,0.83,0.79,36
+polymarket,-1,82,2.71,2.45,1.48,0.85,45
+polymarket,-0.5,82,3.11,2.89,1.91,0.87,50
+polymarket,0,82,3.11,2.89,1.91,0.87,50
+polymarket,0.5,82,3.61,3.24,2.26,0.9,52
+polymarket,1,82,3.61,3.24,2.26,0.9,52
+polymarket,1.5,82,3.79,3.41,2.43,0.9,53
+polymarket,2,82,3.79,3.41,2.43,0.9,53
+polymarket,3,82,3.91,3.43,2.45,0.91,54
+polymarket,5,82,4.13,3.71,2.72,0.9,56
