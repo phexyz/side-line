@@ -10,6 +10,7 @@ Usage: python fetch.py  [writes data/<game>/*.json]
 import json
 import pathlib
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -29,17 +30,24 @@ OUT = pathlib.Path(__file__).parent / "data" / GAME["name"]
 def get(url, params=None):
     if params:
         url += "?" + urllib.parse.urlencode(params)
-    for attempt in range(8):
+    attempt = 0
+    while True:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "side-line-research"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.load(r)
-        except Exception as e:  # noqa: BLE001
-            if attempt == 7:
+        except urllib.error.HTTPError as e:
+            if e.code != 429 and attempt >= 6:
                 raise
-            wait = min(60, 3 * 2 ** attempt)
-            print(f"  retry in {wait}s ({e})")
-            time.sleep(wait)
+            ra = e.headers.get("Retry-After")
+            wait = float(ra) if ra and ra.replace(".", "").isdigit() else min(90, 5 * 2 ** min(attempt, 4))
+        except Exception as e:  # noqa: BLE001  (network blips)
+            if attempt >= 6:
+                raise
+            wait = 5 * 2 ** attempt
+        attempt += 1
+        print(f"  retry {attempt} in {wait:.0f}s")
+        time.sleep(wait)
 
 
 def fetch_espn():
@@ -49,18 +57,33 @@ def fetch_espn():
     return keep
 
 
-def fetch_kalshi(ticker):
+def fetch_kalshi(ticker, slice_s=600):
+    """Resumable: pulls the window in 10-min slices, each cached to data/<game>/kalshi_cache/."""
+    cache = OUT / "kalshi_cache"
+    cache.mkdir(exist_ok=True)
+    lo, hi = GAME["window"]
+    trades = []
+    for a in range(lo, hi, slice_s):
+        b = min(a + slice_s, hi)
+        f = cache / f"{ticker}_{a}_{b}.json"
+        if not f.exists():
+            f.write_text(json.dumps(_kalshi_slice(ticker, a, b)))
+        trades += json.loads(f.read_text())
+        trades = list({t["trade_id"]: t for t in trades}.values())  # slices share boundary seconds
+        print(f"  kalshi {ticker} through {a - lo}s: {len(trades)}")
+    return trades
+
+
+def _kalshi_slice(ticker, a, b):
     trades, cursor = [], None
     while True:
-        p = {"ticker": ticker, "limit": 1000,
-             "min_ts": GAME["window"][0], "max_ts": GAME["window"][1]}
+        p = {"ticker": ticker, "limit": 1000, "min_ts": a, "max_ts": b}
         if cursor:
             p["cursor"] = cursor
         d = get("https://api.elections.kalshi.com/trade-api/v2/markets/trades", p)
         trades += d["trades"]
         cursor = d.get("cursor")
-        print(f"  kalshi {ticker}: {len(trades)}")
-        time.sleep(2.0)
+        time.sleep(1.0)
         if not cursor or not d["trades"]:
             return trades
 
