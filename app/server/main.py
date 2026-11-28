@@ -83,7 +83,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/api/markets")
     async def markets(token: str | None = Query(None), x_app_token: str | None = Header(None)):
         check(tok(token, x_app_token))
-        return {"markets": await app.state.engine.list_markets()}
+        try:
+            return {"markets": await app.state.engine.list_markets()}
+        except Exception as e:  # noqa: BLE001 - e.g. Kalshi 429 / network
+            raise HTTPException(503, f"market list unavailable: {e}")
 
     @app.post("/api/select")
     async def select(body: dict, token: str | None = Query(None), x_app_token: str | None = Header(None)):

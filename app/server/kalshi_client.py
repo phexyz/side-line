@@ -87,11 +87,17 @@ class KalshiREST:
             data = {"raw": r.text[:300]}
         return r.status_code, data, ms
 
-    async def _ok(self, method, path, **kw) -> dict:
-        st, data, _ = await self.request(method, path, **kw)
-        if st >= 300:
-            raise KalshiError(st, data, path)
-        return data
+    async def _ok(self, method, path, retries: int = 2, **kw) -> dict:
+        """Request that must succeed. GETs back off and retry on 429 (never used for order writes)."""
+        for attempt in range(retries + 1):
+            st, data, _ = await self.request(method, path, **kw)
+            if st == 429 and method == "GET" and attempt < retries:
+                await asyncio.sleep(1.0 * 2 ** attempt + random.random() * 0.3)
+                continue
+            if st >= 300:
+                raise KalshiError(st, data, path)
+            return data
+        raise KalshiError(st, data, path)
 
     # ------------------------------------------------------------ public
     async def warm(self) -> float | None:
@@ -104,7 +110,8 @@ class KalshiREST:
             return None
 
     async def orderbook(self, ticker: str, depth: int = 20) -> dict:
-        return await self._ok("GET", f"/markets/{ticker}/orderbook", params={"depth": depth})
+        # no internal retry: the poller owns the backoff
+        return await self._ok("GET", f"/markets/{ticker}/orderbook", retries=0, params={"depth": depth})
 
     async def market(self, ticker: str) -> dict:
         return await self._ok("GET", f"/markets/{ticker}")
