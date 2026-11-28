@@ -197,5 +197,5 @@ def test_live_broker_sends_signed_v2_order():
 def test_rehearsal_end_to_end_is_profitable_and_placebo_loses(tmp_path):
     good = run(run_game(GAME, reaction=0.3, log_dir=tmp_path))
     bad = run(run_game(GAME, reaction=0.3, log_dir=tmp_path, wrong_team=True))
-    assert good["entries"] > 5 and good["pnl_marked_last"] > 0
-    assert bad["pnl_marked_last"] < good["pnl_marked_last"]
+    assert good["entries"] > 5 and good["ev_30s"] > 0
+    assert bad["ev_30s"] < 0 < good["ev_30s"]                 # placebo (wrong team) must lose

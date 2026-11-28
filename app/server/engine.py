@@ -24,7 +24,7 @@ from .orders import build_templates, expiry, make_coid
 from .paper import PaperMarket
 from .replay import ReplayGame, ReplayMarket, list_games
 from .risk import RiskManager
-from .strategy import BUTTONS, Decision, GameClock, Quote, decide, exit_target, flatten_limit, room_contracts
+from .strategy import BUTTONS, Decision, GameClock, Quote, decide, exit_target, flatten_limit
 
 log = logging.getLogger("relay.engine")
 
@@ -120,7 +120,8 @@ class Engine:
         self.plays: dict[int, Play] = {}
         self.order_play: dict[str, tuple[int | None, str]] = {}
         self._play_ids = itertools.count(1)
-        self.lock = asyncio.Lock()
+        self.lock = asyncio.Lock()          # exits / undo / flatten / select
+        self.entry_lock = asyncio.Lock()    # entries only: never wait behind an exit cancel's network call
         self.selected: dict | None = None
         self.market = self.broker = self.game = None
         self.clock = WallClock()
@@ -202,7 +203,7 @@ class Engine:
         if self.game is None or self.game.name != game:
             self.game = ReplayGame(gdir, self.s.stamp_lag)
         g = self.game
-        self.market = ReplayMarket(g, share=self.s.replay_share)
+        self.market = ReplayMarket(g, share=self.s.replay_share, strict=self.s.replay_strict)
         self.broker = SimBroker(self.market)
         self.clock = ReplayClock(g.start_time(start), speed)
         self._cue_t = self.clock.now()
@@ -332,21 +333,21 @@ class Engine:
                                                                            points=BUTTONS[btn][1])
         t_decided = time.time()
         play_id = next(self._play_ids)
-        self.log.write("press", t_mkt_now, play=play_id, btn=btn, seq=seq, tc_ms=tc_ms, offset_ms=off,
-                       tap_wall=round(tap_wall, 4), recv_wall=round(recv_wall, 4), tap_age_ms=round(tap_age * 1000, 1),
-                       pre_t=round(pre_t, 3), quote_pre=q_pre.__dict__ if q_pre else None,
-                       quote_now=(self.quote_at(t_mkt_now).__dict__ if self.market else None), clock=gc.__dict__,
-                       position=pos, budget=budget)
-        self.log.write("decision", t_mkt_now, play=play_id, **dec.as_dict())
         ack = {"t": "ack", "seq": seq, "btn": btn, "play": play_id, "go": dec.go, "reason": dec.reason,
                "limit": dec.limit, "fair": dec.fair, "move": dec.move, "count": dec.count, "filled": 0,
                "vwap": None, "edge_c": dec.edge_c}
         if dec.go:
-            async with self.lock:
+            async with self.entry_lock:
                 tmpl = self.templates["entry"][dec.side]
-                coid = make_coid(self.session, seq if seq is not None else play_id)
+                try:
+                    coid = make_coid(self.session, seq if seq is not None else play_id)
+                except ValueError:                 # odd seq from the phone: fall back to the play id
+                    coid = make_coid(self.session, play_id)
                 self.risk.note_order(recv_wall)
                 res = await self.broker.entry(tmpl, dec.limit, dec.count, coid, self.clock.now(), play_id)
+                # logging happens AFTER the order is on the wire (keeps the hot path minimal)
+                self._log_press(play_id, btn, seq, tc_ms, off, tap_wall, recv_wall, tap_age, pre_t, q_pre,
+                                t_mkt_now, gc, pos, budget, dec)
                 self.log.write("order_send", self.clock.now(), play=play_id, body=res.body, send_wall=round(res.send_wall, 4))
                 self.log.write("order_ack", self.clock.now(), play=play_id, ok=res.ok, order_id=res.order_id,
                                status=res.status, error=res.error, filled=res.filled, vwap=res.vwap, fee=res.fee,
@@ -363,6 +364,9 @@ class Engine:
                               eval_at=self.clock.now() + self.risk.lim.loss_eval_s * 1.0)
                     self.plays[play_id] = pl
                     asyncio.create_task(self._after_entry(pl))
+        else:
+            self._log_press(play_id, btn, seq, tc_ms, off, tap_wall, recv_wall, tap_age, pre_t, q_pre,
+                            t_mkt_now, gc, pos, budget, dec)
         lat = {"tap_to_recv_ms": round(tap_age * 1000, 1), "decide_ms": round((t_decided - recv_wall) * 1000, 2),
                "ack_ms": ack.get("ack_ms"), "tap_to_ack_ms": round((time.time() - tap_wall) * 1000, 1)}
         ack["lat"] = lat
@@ -370,6 +374,15 @@ class Engine:
         self.last_ack = ack
         self.risk.remember(seq, ack)
         return ack
+
+    def _log_press(self, play_id, btn, seq, tc_ms, off, tap_wall, recv_wall, tap_age, pre_t, q_pre, t_mkt_now,
+                   gc, pos, budget, dec):
+        q_now = self.quote_at(t_mkt_now)
+        self.log.write("press", t_mkt_now, play=play_id, btn=btn, seq=seq, tc_ms=tc_ms, offset_ms=off,
+                       tap_wall=round(tap_wall, 4), recv_wall=round(recv_wall, 4), tap_age_ms=round(tap_age * 1000, 1),
+                       pre_t=round(pre_t, 3), quote_pre=q_pre.__dict__ if q_pre else None,
+                       quote_now=q_now.__dict__ if q_now else None, clock=gc.__dict__, position=pos, budget=budget)
+        self.log.write("decision", t_mkt_now, play=play_id, **dec.as_dict())
 
     async def _after_entry(self, pl: Play):
         """Off the hot path: stop managing older exits, then post this play's exit."""

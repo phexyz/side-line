@@ -219,4 +219,5 @@ if __name__ == "__main__":
     import uvicorn
     s = app.state.settings
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
-    uvicorn.run(app, host=s.host, port=s.port, ws_ping_interval=None, log_level="info")
+    uvicorn.run(app, host=s.host, port=s.port, ws_ping_interval=None, log_level="info",
+                access_log=False)          # access logs would record ?token= query strings

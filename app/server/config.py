@@ -105,6 +105,7 @@ class Settings:
     replay_speed: float = 1.0
     replay_start: str = "Q4"
     replay_share: float = 0.5     # share of each proven resting lot we can take (competition)
+    replay_strict: bool = True    # conservative tape matching (sim strict mode)
     stamp_lag: float = 2.75       # real basket -> ESPN wallclock stamp
     paper_share: float = 0.5
     poll_hz: float = 4.0
@@ -139,6 +140,8 @@ class Settings:
         s.replay_speed = float(e.get("REPLAY_SPEED") or s.replay_speed)
         s.replay_start = e.get("REPLAY_START") or s.replay_start
         s.replay_share = float(e.get("REPLAY_SHARE") or s.replay_share)
+        if e.get("REPLAY_STRICT") is not None:
+            s.replay_strict = _truthy(e.get("REPLAY_STRICT"))
         s.stamp_lag = float(e.get("STAMP_LAG") or s.stamp_lag)
         s.paper_share = float(e.get("PAPER_SHARE") or s.paper_share)
         s.poll_hz = float(e.get("POLL_HZ") or s.poll_hz)

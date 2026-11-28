@@ -193,11 +193,17 @@ class Resting:
 
 
 class ReplayMarket:
-    """Order matching against the tape (see module docstring)."""
+    """Order matching against the tape (see module docstring).
 
-    def __init__(self, game: ReplayGame, share: float = 0.5, ioc_window: float = 3.0, queue: float = 0.5):
+    strict=True (default; same as sim/exchange.py strict mode from the backtest review):
+      * IOC: a later print at p only counts as resting at our arrival if no same-direction taker paid
+        MORE than p before it inside the window (otherwise that quote was provably posted after us);
+      * resting exits fill only on trade-through prints, and only `queue` of each (others are ahead)."""
+
+    def __init__(self, game: ReplayGame, share: float = 0.5, ioc_window: float = 3.0, queue: float = 0.5,
+                 strict: bool = True):
         self.g = game
-        self.share, self.ioc_window, self.queue = share, ioc_window, queue
+        self.share, self.ioc_window, self.queue, self.strict = share, ioc_window, queue, strict
         self.left = [q * share for q in game.Q]
         self.resting: dict[str, Resting] = {}
         self._cursor = 0
@@ -212,12 +218,15 @@ class ReplayMarket:
         """Returns lots [(qty, price of side)]."""
         g = self.g
         lo, hi = bisect.bisect_left(g.T, t), bisect.bisect_right(g.T, t + self.ioc_window)
-        cand = []
+        cand, worst = [], None                 # worst = highest same-direction price printed so far
         for j in range(lo, hi):
-            if g.D[j] != side or self.left[j] <= 1e-9:
+            if g.D[j] != side:
                 continue
             bp = g.P[j] if side == 1 else round(1 - g.P[j], 4)
-            if bp <= limit + 1e-9:
+            stale_ok = not (self.strict and worst is not None and bp < worst - 1e-9)
+            if worst is None or bp > worst:
+                worst = bp
+            if stale_ok and self.left[j] > 1e-9 and bp <= limit + 1e-9:
                 cand.append((bp, j))
         cand.sort()
         lots, want = [], float(count)
@@ -272,8 +281,8 @@ class ReplayMarket:
                         continue
                     bp = g.P[j] if r.side == 1 else 1 - g.P[j]
                     if bp > r.price + 1e-9:
-                        avail = self.left[j]
-                    elif abs(bp - r.price) <= 1e-9:
+                        avail = self.left[j] * (self.queue if self.strict else 1.0)
+                    elif abs(bp - r.price) <= 1e-9 and not self.strict:
                         avail = self.left[j] * self.queue
                     else:
                         continue

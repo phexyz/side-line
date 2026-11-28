@@ -37,8 +37,10 @@ class ManualClock:
 
 async def run_game(game: str, reaction: float = 0.3, share: float = 0.5, params_path=None,
                    data_dir: pathlib.Path | None = None, log_dir: pathlib.Path | None = None,
-                   overrides: dict | None = None, wrong_team: bool = False, start: str = "Q1") -> dict:
+                   overrides: dict | None = None, wrong_team: bool = False, start: str = "Q1",
+                   strict: bool = True) -> dict:
     s = Settings.from_env({"MODE": "replay", "APP_TOKEN": "x"})
+    s.replay_strict = strict
     if data_dir:
         s.data_dir = data_dir
     s.replay_share = share
@@ -74,7 +76,13 @@ async def run_game(game: str, reaction: float = 0.3, share: float = 0.5, params_
     final = g.P[-1]
     settle = 1.0 if final >= 0.5 else 0.0
     led = eng.ledger
-    out = {"game": game, "presses": len(cues), "fills": led.n_fills,
+
+    def mid_at(t):
+        m = g.quote(t).mid
+        return final if m is None else m
+    # expected value: every fill marked to the mid 30 s later (removes open-inventory luck)
+    ev = sum(f.direction * f.qty * (mid_at(f.t + 30.0) - f.yes_price) - f.fee for f in led.fills)
+    out = {"game": game, "presses": len(cues), "fills": led.n_fills, "ev_30s": round(ev, 2),
            "entries": sum(1 for p in eng.plays.values()),
            "fees": round(led.fees, 2), "end_position": led.position,
            "pnl_settled": round(led.cash + led.position * settle, 2),
@@ -90,16 +98,19 @@ def main(argv=None):
     ap.add_argument("--share", type=float, default=0.5)
     ap.add_argument("--params", default=None)
     ap.add_argument("--wrong-team", action="store_true", help="placebo: press the other team")
+    ap.add_argument("--lenient", action="store_true", help="non-strict tape matching (original sim mode)")
     ap.add_argument("--set", default=None, help='JSON strategy overrides, e.g. \'{"chase": 0.5}\'')
     a = ap.parse_args(argv)
     s = Settings.from_env({"MODE": "replay", "APP_TOKEN": "x"})
     games = a.games or [g["game"] for g in list_games(s.data_dir)]
     ov = json.loads(a.set) if a.set else None
-    rows = [asyncio.run(run_game(g, a.reaction, a.share, a.params, overrides=ov, wrong_team=a.wrong_team)) for g in games]
+    rows = [asyncio.run(run_game(g, a.reaction, a.share, a.params, overrides=ov, wrong_team=a.wrong_team,
+                                 strict=not a.lenient)) for g in games]
     for r in rows:
         print(json.dumps(r))
     n = len(rows)
-    print(json.dumps({"mean_pnl_settled": round(sum(r["pnl_settled"] for r in rows) / n, 2),
+    print(json.dumps({"mean_ev_30s": round(sum(r["ev_30s"] for r in rows) / n, 2),
+                      "mean_pnl_settled": round(sum(r["pnl_settled"] for r in rows) / n, 2),
                       "mean_fees": round(sum(r["fees"] for r in rows) / n, 2), "games": n}))
 
 

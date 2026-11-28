@@ -37,6 +37,9 @@ class Params(_RP):
     late_s: float = 0.0
     undo_mode: str = "all"
     init_ask: bool = True          # apply the ask floor to the first post too (else only to reprices)
+    ratchet: bool = False          # a reprice never lowers the exit below its previous price
+    exit_skew: float = 0.0         # inventory-skewed target: += exit_skew * (skew_c - held / inv_cap)
+    skew_c: float = 0.0
     exit_on_skip: bool = False     # same-side tap without an entry: re-offer the held position at the new fair
     net_boost: float = 0.0         # opposite-side tap while holding: budget += net_boost * held * ask (closing part)
 
@@ -59,27 +62,35 @@ class ExitR2(RestEntry):
     def _post_exit(self, now, bx, lat, op, reprice=False):
         """(Re)post the single resting exit of `op`."""
         p = self.p
-        if op.get("rest") is not None:
-            r = op["rest"]
-            if r.remaining > 0:
-                bx.cancel(now + lat, r)
-            op["sold"] = op.get("sold", 0.0) + r.filled
-            op["rest"] = None
         s = op["side"]
         held = self._held_on(s)
-        qty = held if p.merge else min(held, self._own_left(op))
-        qty = float(int(qty))
-        if qty < 1:
-            return
+        cur = op.get("rest")
+        qty = float(int(held if p.merge else min(held, self._own_left(op))))
         px = op["fair"] + p.exit_off
+        if p.exit_skew:
+            px += p.exit_skew * (p.skew_c - held / max(1.0, p.inv_cap))
         if p.ask_off > -1 and (reprice or p.init_ask):
             _, ask = bx.side_quote(now, s)
             if ask is not None:
                 px = max(px, ask + p.ask_off)
+        if reprice and p.ratchet and op.get("px") is not None:
+            px = max(px, op["px"])
         bids = [o.price for o in op.get("bids", []) if o.filled > 0]
         if bids and not p.merge:
             px = max(px, min(bids) + 0.01)
-        px = min(ceil_c(px - 1e-9), 0.99)
+        px = min(ceil_c(px - 1e-9), 0.99) if qty >= 1 else None
+        if cur is not None and px is not None and abs(cur.price - px) < 1e-9 and \
+                abs(cur.remaining - qty) < 0.5 and cur.remaining > 0:
+            return                                   # unchanged: keep queue position (live: no amend)
+        if cur is not None:
+            if cur.remaining > 0:
+                bx.cancel(now + lat, cur)        # also brings the book up to now + lat
+            op["sold"] = op.get("sold", 0.0) + cur.filled
+            op["rest"] = None
+            held = self._held_on(s)
+            qty = float(int(held if p.merge else min(held, self._own_left(op))))
+        if px is None or qty < 1:
+            return
         op["rest"] = bx.place_resting(now + lat, s, "sell", px, qty)
         op["px"] = px
 

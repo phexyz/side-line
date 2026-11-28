@@ -102,7 +102,8 @@
     const g = s.game || {};
     $("#clock").textContent = g.period ? `${g.period > 4 ? "OT" : "Q" + g.period} ${clockStr(g.clock)}` : "–";
     $("#clockSrc").textContent = `clock · ${g.src || "?"}`;
-    $("#score").textContent = g.home != null ? `${ac} ${g.away}-${g.home} ${hc}` : "–";
+    $("#score").textContent = g.home != null ? `${g.away}-${g.home}` : "–";
+    $("#scoreLbl").textContent = `score ${ac}-${hc}`;
     $("#pos").textContent = s.pos_qty ? `${Math.round(s.pos_qty)} ${s.pos_side === "home" ? hc : ac}` : "flat";
     const p = $("#pnl"); p.textContent = `${money(s.pnl)} · fee ${money(s.fees)}`; p.className = "mid " + (s.pnl > 0 ? "pos" : s.pnl < 0 ? "neg" : "");
     const r = s.rtt || {}, l = s.lat || {};
