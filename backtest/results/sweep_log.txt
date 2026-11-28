@@ -1,2 +1,119 @@
 games=['atl-bos-2026-11-27', 'dal-phx-2026-11-27', 'lal-sas-2026-11-27', 'mem-min-2026-11-27', 'nop-lac-2026-11-27'] pts_eff={1: 0.05, 2: 0.65, 3: 1.1}
 grid: 336 cfgs x 864 filters x 8 worlds x 5 games
+  tables atl-bos-2026-11-27 done (10s)
+  tables dal-phx-2026-11-27 done (21s)
+  tables lal-sas-2026-11-27 done (40s)
+  tables mem-min-2026-11-27 done (53s)
+  tables nop-lac-2026-11-27 done (67s)
+PRIMARY {"chase": 0.75, "cap": 5000.0, "exit": "hold", "filter": {"min_E": 0.0, "pts": "all", "when": "all", "margin": 99, "K": 0.5, "pmin": 0.05, "min_net": -9.0}} 17853.1 {'atl-bos-2026-11-27': 10837.4, 'dal-phx-2026-11-27': 3654.6, 'mem-min-2026-11-27': 1188.4, 'nop-lac-2026-11-27': 3307.7}
+POOLED {"chase": 0.75, "cap": 5000.0, "exit": "hold", "filter": {"min_E": 0.0, "pts": "all", "when": "all", "margin": 99, "K": 99.0, "pmin": 0.05, "min_net": -9.0}} 10836.3
+{
+ "recommended": {
+  "model": "bm",
+  "chase": 0.75,
+  "cap_usd": 5000.0,
+  "inv_cap_contracts": 5000,
+  "exit": "maker_hold+1xE@H10",
+  "exit_kind": "maker_hold",
+  "H": 10,
+  "target": -1.0,
+  "filter": {
+   "min_E": 0.0,
+   "pts": "fg",
+   "when": "all",
+   "margin": 99,
+   "K": 99.0,
+   "pmin": 0.05,
+   "min_net": -9.0
+  },
+  "pts_eff": {
+   "1": 0.05,
+   "2": 0.65,
+   "3": 1.1
+  },
+  "sigma": 1.85,
+  "stage1_pooled_choice_without_inventory_cap": {
+   "chase": 0.75,
+   "cap": 5000.0,
+   "exit": "hold",
+   "filter": {
+    "min_E": 0.0,
+    "pts": "all",
+    "when": "all",
+    "margin": 99,
+    "K": 99.0,
+    "pmin": 0.05,
+    "min_net": -9.0
+   }
+  }
+ },
+ "dollars_per_game": {
+  "lat0.2_optimistic(100%,10s)": {
+   "mean_$_per_game": 1372.5,
+   "min": 340.1,
+   "max": 2776.0,
+   "holdout": 2776.03
+  },
+  "lat0.2_central(50%,5s)": {
+   "mean_$_per_game": 1025.2,
+   "min": 260.1,
+   "max": 2093.8,
+   "holdout": 2093.85
+  },
+  "lat0.2_share25%(10s)": {
+   "mean_$_per_game": 502.4,
+   "min": 109.6,
+   "max": 993.2,
+   "holdout": 993.23
+  },
+  "lat0.2_pessimistic(100%,1s)": {
+   "mean_$_per_game": 187.7,
+   "min": 36.6,
+   "max": 322.0,
+   "holdout": 93.47
+  },
+  "lat0.2_first2s(100%)": {
+   "mean_$_per_game": 508.3,
+   "min": 243.9,
+   "max": 772.8,
+   "holdout": 766.95
+  },
+  "lat0.6_optimistic(100%,10s)": {
+   "mean_$_per_game": 1362.2,
+   "min": 390.9,
+   "max": 2806.4,
+   "holdout": 2806.44
+  },
+  "lat0.6_central(50%,5s)": {
+   "mean_$_per_game": 993.8,
+   "min": 275.3,
+   "max": 2033.0,
+   "holdout": 2033.04
+  },
+  "lat0.6_share25%(10s)": {
+   "mean_$_per_game": 500.4,
+   "min": 116.2,
+   "max": 992.6,
+   "holdout": 992.6
+  },
+  "lat0.6_pessimistic(100%,1s)": {
+   "mean_$_per_game": 228.7,
+   "min": 109.5,
+   "max": 405.4,
+   "holdout": 286.93
+  },
+  "lat0.6_first2s(100%)": {
+   "mean_$_per_game": 649.4,
+   "min": 273.7,
+   "max": 1179.0,
+   "holdout": 1056.38
+  }
+ },
+ "runtime_s": 372.1
+}
+{
+ "total_pnl": -3773.2,
+ "trades": 439,
+ "per_trade": -8.6,
+ "per_contract_c": -2.11
+}

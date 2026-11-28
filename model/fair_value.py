@@ -18,7 +18,7 @@ Two layers, both calibrated on Kalshi data (see model/README.md):
 
        dz = s * eff_points[pts] * late(T) / D(T)
 
-   eff_points is the market's average reaction in "points" (2 -> ~1.75, 3 -> ~2.55, FT -> ~0.6: the
+   eff_points is the market's average reaction in "points" (2 -> ~1.67, 3 -> ~2.61, FT -> ~0.52: the
    market already prices the ball changing hands and most of a free throw's value before it drops).
    late(T) shrinks the reaction in the last 6 minutes (fouling / clock effects): 1.0 at 6:00 left,
    linear to late_factor at 3:00 left, flat after that and in OT.
@@ -41,14 +41,14 @@ OT_SECONDS = 300
 
 # Defaults = fitted values (overwritten from params.json written by calibrate.py / validate.py).
 PARAMS = {
-    "sigma": 0.2210,      # level model scale
-    "c": 25.9,            # seconds; floor so D(T) > 0 at the buzzer
-    "alpha": 0.586,       # time exponent (pure Brownian motion would be 0.5)
-    "k": 1.01,            # weight on pregame-strength drift
-    "h": 0.55,            # value of having the ball, points (vs unknown)
-    "eff_points": {"1": 0.60, "2": 1.75, "3": 2.55},   # market reaction to a score, in points
+    "sigma": 0.2355,      # level model scale
+    "c": 25.0,            # seconds; floor so D(T) > 0 at the buzzer
+    "alpha": 0.575,       # time exponent (pure Brownian motion would be 0.5)
+    "k": 1.02,            # weight on pregame-strength drift
+    "h": 0.48,            # value of having the ball, points (vs unknown)
+    "eff_points": {"1": 0.52, "2": 1.67, "3": 2.61},   # market reaction to a score, in points
     "late_T": 360.0,      # seconds of regulation left below which late_factor applies
-    "late_factor": 0.80,
+    "late_factor": 0.79,
     "jump_scale": 1.0,    # extra multiplier (structural mode only)
     "price_floor": 0.01,
     "price_cap": 0.99,

@@ -1,0 +1,672 @@
+game,latency,period,clock,pts,side,margin0,text,E,ask_pre,moved,limit,vwap,contracts,cost,fee_in,pnl
+atl-bos-2026-11-27,0.2,1,10:53,2,home,0,Hugo Gonzalez makes tip shot,0.0162,0.75,0.0,0.76,0.75,237.7,178.28,3.12,-3.12
+atl-bos-2026-11-27,0.2,1,10:28,2,home,2,Jayson Tatum makes running layup (Hugo Gonzalez assists),0.0159,0.77,0.0,0.78,0.7712,16.9,13.06,0.21,0.06
+atl-bos-2026-11-27,0.2,1,7:49,3,home,2,Hugo Gonzalez makes 28-foot three point step back jumpshot (,0.026,0.78,0.0,0.79,0.7858,908.5,713.87,10.71,6.75
+atl-bos-2026-11-27,0.2,1,5:42,2,away,-5,Jalen Johnson makes 4-foot layup (Nickeil Alexander-Walker a,0.0158,0.21,0.0,0.22,0.2188,99.7,21.82,1.2,-0.58
+atl-bos-2026-11-27,0.2,1,5:12,3,home,3,Baylor Scheierman makes 23-foot three point jumper (Payton P,0.0268,0.78,0.0,0.8,0.7955,181.7,144.52,2.07,0.57
+atl-bos-2026-11-27,0.2,1,4:47,2,home,6,Luka Garza makes running layup (Jayson Tatum assists),0.0153,0.82,0.0,0.83,0.83,11.5,9.56,0.12,-0.0
+atl-bos-2026-11-27,0.2,1,4:33,2,away,-8,Luguentz Dort makes driving layup,0.0156,0.23,0.0,0.24,0.17,0.7,0.11,0.01,-0.01
+atl-bos-2026-11-27,0.2,1,4:10,2,away,-8,Luguentz Dort makes 13-foot pullup jump shot,0.0141,0.17,0.0,0.18,0.1747,1.4,0.24,0.02,-0.01
+atl-bos-2026-11-27,0.2,1,3:47,2,home,6,Jayson Tatum makes 18-foot pullup jump shot,0.0145,0.82,0.0,0.83,0.82,1.2,0.98,0.02,-0.01
+atl-bos-2026-11-27,0.2,1,3:24,2,home,8,Jayson Tatum makes two point shot,0.0135,0.84,0.01,0.85,0.85,45.7,38.87,0.41,0.05
+atl-bos-2026-11-27,0.2,1,2:23,2,home,7,Payton Pritchard makes driving layup,0.0142,0.83,0.0,0.84,0.84,50.1,42.08,0.48,0.02
+atl-bos-2026-11-27,0.2,1,1:55,2,home,9,Jayson Tatum makes running layup,0.012,0.87,-0.01,0.87,0.86,943.1,811.09,7.95,1.46
+atl-bos-2026-11-27,0.2,1,1:30,3,home,10,Jayson Tatum makes 25-foot three point step back jumpshot,0.0189,0.88,0.0,0.89,0.88,1707.4,1502.57,12.62,4.45
+atl-bos-2026-11-27,0.2,1,29.1,3,home,12,Payton Pritchard makes 26-foot three point step back jumpsho,0.0174,0.9,0.0,0.91,0.9,998.0,898.16,6.29,-1.3
+atl-bos-2026-11-27,0.2,2,10:11,3,away,-14,Aaron Wiggins makes 26-foot three point jumper (Dyson Daniel,0.0177,0.09,0.0,0.1,0.1,25.1,2.51,0.16,-0.16
+atl-bos-2026-11-27,0.2,2,9:42,3,home,11,Sam Hauser makes 25-foot three point jumper (Neemias Queta a,0.0174,0.9,0.0,0.91,0.9038,4.5,4.08,0.03,-0.02
+atl-bos-2026-11-27,0.2,2,8:34,2,away,-17,Aaron Wiggins makes 9-foot driving floating jump shot (Kings,0.0082,0.07,0.0,0.07,0.07,1145.2,80.16,5.22,7.2
+atl-bos-2026-11-27,0.2,2,8:14,3,away,-15,Aaron Wiggins makes 24-foot running jump shot (Jalen Johnson,0.0175,0.09,0.0,0.1,0.0959,2458.5,235.84,14.93,-4.92
+atl-bos-2026-11-27,0.2,2,4:55,2,home,11,Jayson Tatum makes driving layup,0.0118,0.89,0.0,0.89,0.89,56.7,50.49,0.39,0.18
+atl-bos-2026-11-27,0.2,2,3:23,2,home,13,Hugo Gonzalez makes two point shot (Jayson Tatum assists),0.0109,0.91,0.0,0.91,0.91,44.0,40.07,0.26,0.18
+atl-bos-2026-11-27,0.2,2,2:46,3,home,13,Derrick White makes 27-foot three point jumper (Neemias Quet,0.0165,0.92,0.0,0.93,0.93,1074.1,998.94,4.9,0.47
+atl-bos-2026-11-27,0.2,2,2:31,2,away,-16,Nickeil Alexander-Walker makes layup,0.0091,0.07,0.0,0.07,0.07,757.6,53.03,3.46,-3.46
+atl-bos-2026-11-27,0.2,2,2:11,3,away,-15,Nickeil Alexander-Walker makes 25-foot three pointer (Onyeka,0.0179,0.08,0.0,0.09,0.09,432.4,38.91,2.48,-2.47
+atl-bos-2026-11-27,0.2,2,1:41,2,home,12,Hugo Gonzalez makes 10-foot driving floating jump shot (Neem,0.0112,0.91,0.0,0.91,0.91,1.1,1.04,0.01,0.0
+atl-bos-2026-11-27,0.2,2,18.7,2,away,-14,Jalen Johnson makes 7-foot driving floating jump shot,0.0106,0.08,0.0,0.08,0.08,0.0,0.0,0.01,-0.01
+atl-bos-2026-11-27,0.2,3,11:14,2,away,-12,Kingston Flemings makes 2-foot two point shot (Onyeka Okongw,0.0119,0.09,0.0,0.09,0.09,0.2,0.01,0.01,-0.01
+atl-bos-2026-11-27,0.2,3,10:56,2,home,10,Jayson Tatum makes 16-foot step back jumpshot,0.0118,0.9,0.0,0.9,0.9,6.2,5.54,0.04,-0.04
+atl-bos-2026-11-27,0.2,3,9:57,2,home,7,Neemias Queta makes driving layup (Jayson Tatum assists),0.0164,0.86,0.0,0.87,0.8642,1182.0,1021.55,9.71,0.07
+atl-bos-2026-11-27,0.2,3,9:32,2,away,-9,Jalen Johnson makes running dunk (Nickeil Alexander-Walker a,0.0154,0.12,0.0,0.13,0.13,1297.2,168.64,10.28,2.69
+atl-bos-2026-11-27,0.2,3,9:14,3,home,7,Paul George makes 26-foot three pointer,0.0267,0.86,0.0,0.88,0.8698,1099.9,956.73,8.72,13.46
+atl-bos-2026-11-27,0.2,3,8:16,2,home,10,Neemias Queta makes tip shot,0.0135,0.9,0.0,0.91,0.9003,55.8,50.28,0.36,0.46
+atl-bos-2026-11-27,0.2,3,8:06,2,away,-12,Nickeil Alexander-Walker makes 19-foot pullup jump shot (Dys,0.0134,0.09,0.0,0.1,0.09,0.1,0.01,0.01,-0.01
+atl-bos-2026-11-27,0.2,3,7:47,3,home,10,Paul George makes 26-foot three point step back jumpshot,0.0198,0.91,0.0,0.92,0.9198,1050.1,965.9,5.43,0.04
+atl-bos-2026-11-27,0.2,3,6:26,2,home,13,Neemias Queta makes driving layup (Paul George assists),0.0097,0.94,0.0,0.94,0.94,3.0,2.8,0.02,-0.02
+atl-bos-2026-11-27,0.2,3,6:11,3,away,-15,Nickeil Alexander-Walker makes 25-foot three point jumper (L,0.0196,0.07,0.0,0.08,0.06,0.3,0.02,0.01,-0.01
+atl-bos-2026-11-27,0.2,3,5:16,3,away,-12,Luguentz Dort makes 25-foot three pointer (Kingston Flemings,0.0202,0.07,0.0,0.08,0.07,4603.9,322.37,20.99,73.07
+atl-bos-2026-11-27,0.2,3,4:27,2,away,-9,Onyeka Okongwu makes 1-foot alley oop dunk (Jalen Johnson as,0.0172,0.11,0.0,0.12,0.12,969.4,116.33,7.17,2.52
+atl-bos-2026-11-27,0.2,3,3:58,2,away,-7,Nickeil Alexander-Walker makes running layup,0.0205,0.14,0.0,0.15,0.15,0.6,0.09,0.01,-0.0
+atl-bos-2026-11-27,0.2,3,3:37,2,home,5,Luka Garza makes 2-foot layup (Jayson Tatum assists),0.0215,0.83,0.0,0.84,0.84,1435.9,1206.14,13.51,15.21
+atl-bos-2026-11-27,0.2,3,3:19,3,away,-7,Jalen Johnson makes 25-foot three point jumper (Nickeil Alex,0.039,0.17,0.0,0.19,0.1594,1.4,0.23,0.02,0.01
+atl-bos-2026-11-27,0.2,3,2:24,2,home,4,Jayson Tatum makes driving layup,0.0237,0.82,0.0,0.83,0.83,394.5,327.41,3.9,0.05
+atl-bos-2026-11-27,0.2,3,2:12,3,away,-6,Aaron Wiggins makes 26-foot three point jumper (Corey Kisper,0.0422,0.17,0.0,0.2,0.19,1226.8,233.07,13.22,11.33
+atl-bos-2026-11-27,0.2,3,1:30,2,away,-3,Corey Kispert makes layup (Zuby Ejiofor assists),0.031,0.26,0.0,0.28,0.2437,1635.4,398.55,21.1,-2.63
+atl-bos-2026-11-27,0.2,3,11.5,2,away,-1,Dyson Daniels makes 6-foot driving floating jump shot,0.0361,0.3,0.0,0.32,0.32,0.1,0.04,0.01,-0.01
+atl-bos-2026-11-27,0.2,4,11:26,2,home,-1,Derrick White makes two point shot,0.0387,0.64,0.0,0.66,0.65,77.3,50.23,1.24,1.56
+atl-bos-2026-11-27,0.2,4,10:41,2,away,1,Corey Kispert makes two point shot (Aaron Wiggins assists),0.0421,0.41,0.0,0.44,0.4396,1800.9,791.71,31.06,-3.36
+atl-bos-2026-11-27,0.2,4,10:17,3,home,-3,Payton Pritchard makes 25-foot three point step back jumpsho,0.0723,0.55,0.0,0.6,0.5663,1034.0,585.58,17.75,49.98
+atl-bos-2026-11-27,0.2,4,9:32,3,away,0,Luguentz Dort makes 27-foot three point jumper (Aaron Wiggin,0.0746,0.37,0.0,0.42,0.4187,109.6,45.88,1.87,3.21
+atl-bos-2026-11-27,0.2,4,7:48,3,home,-2,Sam Hauser makes 25-foot three point jumper (Payton Pritchar,0.0805,0.59,0.0,0.65,0.6157,8120.7,5000.0,134.29,428.37
+atl-bos-2026-11-27,0.2,4,4:38,2,away,-1,Onyeka Okongwu makes 4-foot driving floating jump shot,0.0613,0.34,0.0,0.38,0.3719,12.4,4.61,0.21,0.45
+atl-bos-2026-11-27,0.2,4,4:06,2,away,1,Jalen Johnson makes dunk (Dyson Daniels assists),0.069,0.5,0.0,0.55,0.502,9126.7,4581.39,159.71,580.17
+atl-bos-2026-11-27,0.2,4,1:10,2,home,-2,Derrick White makes 8-foot driving floating jump shot,0.1287,0.41,-0.01,0.5,0.4289,6866.8,2945.18,117.22,769.57
+atl-bos-2026-11-27,0.2,4,54.3,2,away,0,Nickeil Alexander-Walker makes driving layup,0.1463,0.46,0.01,0.56,0.524,1522.0,797.54,26.51,142.42
+atl-bos-2026-11-27,0.6,1,10:53,2,home,0,Hugo Gonzalez makes tip shot,0.0162,0.75,0.0,0.76,0.75,237.7,178.28,3.12,1.63
+atl-bos-2026-11-27,0.6,1,10:28,2,home,2,Jayson Tatum makes running layup (Hugo Gonzalez assists),0.0159,0.77,0.0,0.78,0.7714,13.9,10.75,0.18,0.03
+atl-bos-2026-11-27,0.6,1,9:23,3,away,-5,Dyson Daniels makes 22-foot three point jumper (Jalen Johnso,0.0256,0.2,0.0,0.21,0.21,10.3,2.16,0.12,-0.02
+atl-bos-2026-11-27,0.6,1,7:49,3,home,2,Hugo Gonzalez makes 28-foot three point step back jumpshot (,0.026,0.78,0.0,0.79,0.7858,908.5,713.87,10.71,6.75
+atl-bos-2026-11-27,0.6,1,5:42,2,away,-5,Jalen Johnson makes 4-foot layup (Nickeil Alexander-Walker a,0.0158,0.21,0.0,0.22,0.2199,88.5,19.45,1.07,-0.62
+atl-bos-2026-11-27,0.6,1,5:12,3,home,3,Baylor Scheierman makes 23-foot three point jumper (Payton P,0.0268,0.78,0.0,0.8,0.7955,181.7,144.52,2.07,0.57
+atl-bos-2026-11-27,0.6,1,4:47,2,home,6,Luka Garza makes running layup (Jayson Tatum assists),0.0153,0.82,0.0,0.83,0.83,11.5,9.56,0.12,-0.0
+atl-bos-2026-11-27,0.6,1,4:33,2,away,-8,Luguentz Dort makes driving layup,0.0156,0.23,0.0,0.24,0.17,0.7,0.11,0.01,-0.01
+atl-bos-2026-11-27,0.6,1,4:10,2,away,-8,Luguentz Dort makes 13-foot pullup jump shot,0.0141,0.17,0.0,0.18,0.1747,1.4,0.24,0.02,-0.01
+atl-bos-2026-11-27,0.6,1,3:47,2,home,6,Jayson Tatum makes 18-foot pullup jump shot,0.0145,0.82,0.0,0.83,0.82,1.2,0.98,0.02,-0.01
+atl-bos-2026-11-27,0.6,1,3:24,2,home,8,Jayson Tatum makes two point shot,0.0135,0.84,0.01,0.85,0.85,45.7,38.87,0.41,0.05
+atl-bos-2026-11-27,0.6,1,2:23,2,home,7,Payton Pritchard makes driving layup,0.0142,0.83,0.0,0.84,0.84,50.1,42.08,0.48,0.02
+atl-bos-2026-11-27,0.6,1,1:55,2,home,9,Jayson Tatum makes running layup,0.012,0.87,-0.01,0.87,0.86,943.1,811.09,7.95,1.46
+atl-bos-2026-11-27,0.6,1,1:30,3,home,10,Jayson Tatum makes 25-foot three point step back jumpshot,0.0189,0.88,0.0,0.89,0.88,1707.4,1502.57,12.62,4.45
+atl-bos-2026-11-27,0.6,1,29.1,3,home,12,Payton Pritchard makes 26-foot three point step back jumpsho,0.0174,0.9,0.0,0.91,0.9,1000.0,899.96,6.3,-1.3
+atl-bos-2026-11-27,0.6,2,11:46,3,away,-15,Zuby Ejiofor makes 22-foot three point jumper (Dyson Daniels,0.0165,0.09,0.0,0.1,0.09,383.5,34.51,2.2,1.63
+atl-bos-2026-11-27,0.6,2,10:46,2,home,12,Neemias Queta makes 2-foot layup (Payton Pritchard assists),0.0104,0.9,0.0,0.9,0.9,1.1,1.03,0.01,0.0
+atl-bos-2026-11-27,0.6,2,10:11,3,away,-14,Aaron Wiggins makes 26-foot three point jumper (Dyson Daniel,0.0177,0.09,0.0,0.1,0.1,25.1,2.51,0.16,-0.16
+atl-bos-2026-11-27,0.6,2,9:42,3,home,11,Sam Hauser makes 25-foot three point jumper (Neemias Queta a,0.0174,0.9,0.0,0.91,0.9045,5.1,4.58,0.04,-0.04
+atl-bos-2026-11-27,0.6,2,8:34,2,away,-17,Aaron Wiggins makes 9-foot driving floating jump shot (Kings,0.0082,0.07,0.0,0.07,0.07,1145.2,80.16,5.22,7.2
+atl-bos-2026-11-27,0.6,2,8:14,3,away,-15,Aaron Wiggins makes 24-foot running jump shot (Jalen Johnson,0.0175,0.09,0.0,0.1,0.0959,2458.5,235.84,14.93,-4.92
+atl-bos-2026-11-27,0.6,2,4:55,2,home,11,Jayson Tatum makes driving layup,0.0118,0.89,0.0,0.89,0.89,56.7,50.49,0.39,0.18
+atl-bos-2026-11-27,0.6,2,3:23,2,home,13,Hugo Gonzalez makes two point shot (Jayson Tatum assists),0.0109,0.91,0.0,0.91,0.91,44.0,40.07,0.26,0.18
+atl-bos-2026-11-27,0.6,2,2:46,3,home,13,Derrick White makes 27-foot three point jumper (Neemias Quet,0.0165,0.92,0.0,0.93,0.93,1074.1,998.94,4.9,0.47
+atl-bos-2026-11-27,0.6,2,2:31,2,away,-16,Nickeil Alexander-Walker makes layup,0.0091,0.07,0.0,0.07,0.07,757.6,53.03,3.46,-3.46
+atl-bos-2026-11-27,0.6,2,2:11,3,away,-15,Nickeil Alexander-Walker makes 25-foot three pointer (Onyeka,0.0179,0.08,0.0,0.09,0.09,432.4,38.91,2.48,-2.47
+atl-bos-2026-11-27,0.6,2,1:41,2,home,12,Hugo Gonzalez makes 10-foot driving floating jump shot (Neem,0.0112,0.91,0.0,0.91,0.91,1.1,1.04,0.01,0.0
+atl-bos-2026-11-27,0.6,2,18.7,2,away,-14,Jalen Johnson makes 7-foot driving floating jump shot,0.0106,0.08,0.0,0.08,0.08,0.0,0.0,0.01,-0.01
+atl-bos-2026-11-27,0.6,3,11:14,2,away,-12,Kingston Flemings makes 2-foot two point shot (Onyeka Okongw,0.0119,0.09,0.0,0.09,0.09,0.2,0.01,0.01,-0.01
+atl-bos-2026-11-27,0.6,3,10:56,2,home,10,Jayson Tatum makes 16-foot step back jumpshot,0.0118,0.9,0.0,0.9,0.9,6.2,5.54,0.04,-0.04
+atl-bos-2026-11-27,0.6,3,9:57,2,home,7,Neemias Queta makes driving layup (Jayson Tatum assists),0.0164,0.86,0.0,0.87,0.8642,1182.0,1021.55,9.71,0.07
+atl-bos-2026-11-27,0.6,3,9:32,2,away,-9,Jalen Johnson makes running dunk (Nickeil Alexander-Walker a,0.0154,0.12,0.0,0.13,0.13,1297.2,168.64,10.28,2.69
+atl-bos-2026-11-27,0.6,3,9:14,3,home,7,Paul George makes 26-foot three pointer,0.0267,0.86,0.0,0.88,0.8698,1099.9,956.73,8.72,13.46
+atl-bos-2026-11-27,0.6,3,8:16,2,home,10,Neemias Queta makes tip shot,0.0135,0.9,0.0,0.91,0.91,1.7,1.53,0.01,-0.0
+atl-bos-2026-11-27,0.6,3,8:06,2,away,-12,Nickeil Alexander-Walker makes 19-foot pullup jump shot (Dys,0.0134,0.09,0.0,0.1,0.09,0.1,0.01,0.01,-0.01
+atl-bos-2026-11-27,0.6,3,7:47,3,home,10,Paul George makes 26-foot three point step back jumpshot,0.0198,0.91,0.0,0.92,0.9198,1050.1,965.9,5.43,0.04
+atl-bos-2026-11-27,0.6,3,6:26,2,home,13,Neemias Queta makes driving layup (Paul George assists),0.0097,0.94,0.0,0.94,0.94,3.0,2.8,0.02,0.01
+atl-bos-2026-11-27,0.6,3,6:11,3,away,-15,Nickeil Alexander-Walker makes 25-foot three point jumper (L,0.0196,0.07,0.0,0.08,0.06,0.3,0.02,0.01,-0.01
+atl-bos-2026-11-27,0.6,3,5:16,3,away,-12,Luguentz Dort makes 25-foot three pointer (Kingston Flemings,0.0202,0.07,0.0,0.08,0.07,4603.9,322.37,20.99,73.07
+atl-bos-2026-11-27,0.6,3,4:27,2,away,-9,Onyeka Okongwu makes 1-foot alley oop dunk (Jalen Johnson as,0.0172,0.11,0.0,0.12,0.12,969.4,116.33,7.17,2.52
+atl-bos-2026-11-27,0.6,3,3:58,2,away,-7,Nickeil Alexander-Walker makes running layup,0.0205,0.14,0.0,0.15,0.15,0.6,0.09,0.01,-0.0
+atl-bos-2026-11-27,0.6,3,3:37,2,home,5,Luka Garza makes 2-foot layup (Jayson Tatum assists),0.0215,0.83,0.0,0.84,0.84,1435.9,1206.14,13.51,15.21
+atl-bos-2026-11-27,0.6,3,3:19,3,away,-7,Jalen Johnson makes 25-foot three point jumper (Nickeil Alex,0.039,0.17,0.0,0.19,0.18,1561.8,281.15,16.14,-8.35
+atl-bos-2026-11-27,0.6,3,2:24,2,home,4,Jayson Tatum makes driving layup,0.0237,0.82,0.0,0.83,0.83,394.5,327.41,3.9,0.05
+atl-bos-2026-11-27,0.6,3,2:12,3,away,-6,Aaron Wiggins makes 26-foot three point jumper (Corey Kisper,0.0422,0.17,0.0,0.2,0.19,1226.8,233.07,13.22,11.33
+atl-bos-2026-11-27,0.6,3,1:30,2,away,-3,Corey Kispert makes layup (Zuby Ejiofor assists),0.031,0.26,0.0,0.28,0.2433,1595.4,388.16,20.56,-1.89
+atl-bos-2026-11-27,0.6,4,11:26,2,home,-1,Derrick White makes two point shot,0.0387,0.64,0.01,0.66,0.65,69.8,45.36,1.12,1.4
+atl-bos-2026-11-27,0.6,4,10:17,3,home,-3,Payton Pritchard makes 25-foot three point step back jumpsho,0.0723,0.55,0.0,0.6,0.5669,998.8,566.19,17.14,49.72
+atl-bos-2026-11-27,0.6,4,9:32,3,away,0,Luguentz Dort makes 27-foot three point jumper (Aaron Wiggin,0.0746,0.37,0.0,0.42,0.4187,109.6,45.88,1.87,3.21
+atl-bos-2026-11-27,0.6,4,7:48,3,home,-2,Sam Hauser makes 25-foot three point jumper (Payton Pritchar,0.0805,0.59,0.0,0.65,0.6164,8055.1,4965.5,133.11,419.16
+atl-bos-2026-11-27,0.6,4,4:38,2,away,-1,Onyeka Okongwu makes 4-foot driving floating jump shot,0.0613,0.34,0.0,0.38,0.3719,12.4,4.61,0.21,0.45
+atl-bos-2026-11-27,0.6,4,4:06,2,away,1,Jalen Johnson makes dunk (Dyson Daniels assists),0.069,0.5,0.0,0.55,0.5017,8868.3,4449.6,155.19,564.01
+atl-bos-2026-11-27,0.6,4,1:10,2,home,-2,Derrick White makes 8-foot driving floating jump shot,0.1287,0.41,-0.01,0.5,0.4295,6736.7,2893.15,115.03,732.93
+atl-bos-2026-11-27,0.6,4,54.3,2,away,0,Nickeil Alexander-Walker makes driving layup,0.1463,0.46,0.01,0.56,0.524,1522.0,797.54,26.51,142.42
+dal-phx-2026-11-27,0.2,1,11:16,2,away,-1,Daniel Gafford makes two point shot,0.0197,0.39,0.0,0.4,0.39,701.0,273.41,11.68,-4.67
+dal-phx-2026-11-27,0.2,1,10:59,2,away,1,Zaccharie Risacher makes 1-foot running dunk (Cooper Flagg a,0.02,0.41,0.0,0.42,0.4104,22.4,9.19,0.38,0.06
+dal-phx-2026-11-27,0.2,1,10:41,2,home,-3,Miles Bridges makes two point shot (Dillon Brooks assists),0.0201,0.57,0.0,0.58,0.57,0.2,0.13,0.01,-0.01
+dal-phx-2026-11-27,0.2,1,10:31,3,away,1,Caleb Martin makes 29-foot three point jumper (Zaccharie Ris,0.0343,0.42,0.0,0.44,0.4367,2171.3,948.23,37.39,-8.53
+dal-phx-2026-11-27,0.2,1,10:12,2,away,4,Cooper Flagg makes 1-foot dunk (Caleb Martin assists),0.0205,0.46,0.0,0.47,0.47,0.4,0.2,0.01,-0.0
+dal-phx-2026-11-27,0.2,1,9:49,3,away,6,P.J. Washington makes 27-foot running jump shot (Caleb Marti,0.035,0.51,0.0,0.53,0.527,72.5,38.18,1.27,-1.05
+dal-phx-2026-11-27,0.2,1,9:17,2,away,7,Daniel Gafford makes 1-foot dunk (Cooper Flagg assists),0.0208,0.54,0.0,0.55,0.5201,10.9,5.66,0.2,-0.09
+dal-phx-2026-11-27,0.2,1,8:23,2,away,9,P.J. Washington makes 6-foot two point shot (Caleb Martin as,0.0208,0.55,0.0,0.56,0.55,1.4,0.76,0.03,-0.0
+dal-phx-2026-11-27,0.2,1,8:15,2,away,11,Cooper Flagg makes 12-foot pullup jump shot,0.0206,0.57,0.0,0.58,0.58,3.5,2.03,0.06,0.02
+dal-phx-2026-11-27,0.2,1,7:54,2,home,-13,Jordan Goodwin makes two point shot (Devin Booker assists),0.0205,0.39,0.0,0.4,0.3903,12.6,4.93,0.22,0.15
+dal-phx-2026-11-27,0.2,1,7:11,3,home,-11,Collin Gillespie makes 28-foot running jump shot (Jordan Goo,0.0355,0.42,0.0,0.44,0.4321,13.3,5.75,0.23,0.21
+dal-phx-2026-11-27,0.2,1,6:34,2,home,-8,Collin Gillespie makes 17-foot step back jumpshot,0.0215,0.48,0.0,0.49,0.49,1.4,0.71,0.03,-0.02
+dal-phx-2026-11-27,0.2,1,5:51,2,home,-6,Collin Gillespie makes 13-foot pullup jump shot,0.0216,0.53,0.0,0.54,0.53,1464.6,776.24,25.54,-10.89
+dal-phx-2026-11-27,0.2,1,5:29,2,away,4,Naji Marshall makes 8-foot floating jump shot (Max Christie ,0.0217,0.47,0.0,0.48,0.4799,87.3,41.88,1.53,-1.52
+dal-phx-2026-11-27,0.2,1,4:54,2,home,-8,Devin Booker makes 11-foot pullup jump shot,0.0219,0.48,0.0,0.49,0.48,47.1,22.61,0.83,-0.36
+dal-phx-2026-11-27,0.2,1,4:16,3,home,-6,Jordan Goodwin makes 26-foot three point jumper (Ryan Dunn a,0.0372,0.52,0.0,0.54,0.5315,2585.2,1374.0,45.05,-10.14
+dal-phx-2026-11-27,0.2,1,3:48,2,home,-3,Khaman Maluach makes alley oop dunk (Jordan Goodwin assists),0.0219,0.56,0.01,0.57,0.57,487.1,277.65,8.36,1.38
+dal-phx-2026-11-27,0.2,1,3:14,2,away,1,Cooper Flagg makes 13-foot pullup jump shot (Naji Marshall a,0.0219,0.41,0.0,0.42,0.42,1.0,0.41,0.02,-0.01
+dal-phx-2026-11-27,0.2,1,2:58,3,home,-3,Devin Booker makes 28-foot three point jumper (Collin Gilles,0.0371,0.57,0.0,0.59,0.5899,75.5,44.53,1.28,-0.14
+dal-phx-2026-11-27,0.2,1,1:51,3,home,-2,Ryan Dunn makes 24-foot three point jumper (Devin Booker ass,0.0376,0.58,0.0,0.6,0.5848,3029.6,1771.77,51.49,39.93
+dal-phx-2026-11-27,0.2,2,11:50,2,away,-1,Walter Clayton Jr. makes driving layup (Caleb Martin assists,0.0226,0.39,0.0,0.4,0.3907,5.3,2.09,0.09,-0.04
+dal-phx-2026-11-27,0.2,2,11:40,3,home,-1,Luke Kennard makes 25-foot three point step back jumpshot (O,0.0382,0.59,0.0,0.61,0.6,354.4,212.61,5.96,1.13
+dal-phx-2026-11-27,0.2,2,11:09,2,home,2,Dillon Brooks makes 16-foot pullup jump shot (Oso Ighodaro a,0.0224,0.64,0.0,0.65,0.64,0.1,0.04,0.01,-0.01
+dal-phx-2026-11-27,0.2,2,10:41,3,home,4,Jalen Green makes 25-foot three pointer,0.0355,0.68,0.0,0.7,0.6974,5.8,4.03,0.09,-0.02
+dal-phx-2026-11-27,0.2,2,10:02,2,away,-10,Caleb Martin makes 10-foot pullup jump shot,0.0185,0.23,0.0,0.24,0.2325,79.9,18.58,1.0,-0.4
+dal-phx-2026-11-27,0.2,2,8:49,2,home,7,Jalen Green makes 18-foot pullup jump shot,0.0197,0.74,0.0,0.75,0.75,0.4,0.27,0.01,-0.01
+dal-phx-2026-11-27,0.2,2,8:11,2,home,9,Dillon Brooks makes 14-foot pullup jump shot,0.0181,0.78,0.0,0.79,0.7886,13.9,10.93,0.17,-0.01
+dal-phx-2026-11-27,0.2,2,7:47,2,away,-11,Naji Marshall makes layup (Morez Johnson Jr. assists),0.0182,0.21,0.0,0.22,0.2,77.5,15.5,0.87,0.44
+dal-phx-2026-11-27,0.2,2,7:32,3,home,9,Luke Kennard makes 24-foot three point jumper (Dillon Brooks,0.0305,0.78,0.0,0.8,0.78,143.3,111.81,1.73,3.44
+dal-phx-2026-11-27,0.2,2,7:18,2,away,-12,Zaccharie Risacher makes 2-foot layup (Cooper Flagg assists),0.0172,0.19,0.0,0.2,0.1992,2.7,0.54,0.04,-0.04
+dal-phx-2026-11-27,0.2,2,6:55,2,away,-10,Cooper Flagg makes 9-foot pullup jump shot (Morez Johnson Jr,0.0192,0.22,0.0,0.23,0.23,0.1,0.03,0.01,-0.02
+dal-phx-2026-11-27,0.2,2,6:39,2,away,-7,P.J. Washington makes 1-foot running dunk (Cooper Flagg assi,0.0208,0.26,0.0,0.27,0.27,0.2,0.06,0.01,-0.01
+dal-phx-2026-11-27,0.2,2,6:14,2,home,5,Dillon Brooks makes 11-foot pullup jump shot,0.0217,0.71,0.0,0.72,0.71,3.1,2.18,0.05,-0.05
+dal-phx-2026-11-27,0.2,2,5:29,2,away,-7,Morez Johnson Jr. makes driving layup,0.022,0.28,0.0,0.29,0.286,0.4,0.12,0.01,-0.01
+dal-phx-2026-11-27,0.2,2,4:09,2,home,5,Miles Bridges makes 7-foot two point shot (Devin Booker assi,0.022,0.72,0.0,0.73,0.72,0.4,0.3,0.01,-0.01
+dal-phx-2026-11-27,0.2,2,2:35,2,away,-14,Walter Clayton Jr. makes driving layup,0.0165,0.15,0.0,0.16,0.16,28.8,4.61,0.28,-0.14
+dal-phx-2026-11-27,0.2,2,2:06,2,away,-12,Cooper Flagg makes two point shot,0.0192,0.19,0.0,0.2,0.2,411.2,82.25,4.61,-4.61
+dal-phx-2026-11-27,0.2,2,1:38,3,away,-10,Walter Clayton Jr. makes 26-foot three point jumper (Cooper ,0.0359,0.22,0.0,0.24,0.24,468.9,112.54,5.99,5.74
+dal-phx-2026-11-27,0.2,2,1:13,2,home,7,Devin Booker makes 6-foot two point shot,0.0224,0.74,0.0,0.75,0.7499,34.9,26.14,0.46,0.24
+dal-phx-2026-11-27,0.2,2,51.8,2,away,-9,Cooper Flagg makes 12-foot turnaround jump shot (Walter Clay,0.0222,0.24,0.0,0.25,0.2499,168.8,42.2,2.22,-2.21
+dal-phx-2026-11-27,0.2,2,24.0,2,home,7,Devin Booker makes driving layup (Oso Ighodaro assists),0.0223,0.75,0.0,0.76,0.7502,10.0,7.51,0.14,0.12
+dal-phx-2026-11-27,0.2,3,11:35,2,away,-10,Daniel Gafford makes alley oop dunk (Naji Marshall assists),0.0206,0.2,0.0,0.21,0.2004,9.5,1.91,0.11,0.08
+dal-phx-2026-11-27,0.2,3,11:18,2,home,8,Devin Booker makes 15-foot pullup jump shot,0.0209,0.78,0.0,0.79,0.7847,29.3,22.98,0.35,0.1
+dal-phx-2026-11-27,0.2,3,10:51,2,away,-10,Cooper Flagg makes 10-foot pullup jump shot,0.0215,0.21,0.0,0.22,0.21,8.5,1.78,0.1,-0.1
+dal-phx-2026-11-27,0.2,3,9:28,2,home,8,Dillon Brooks makes layup,0.0227,0.79,0.0,0.8,0.8,4.1,3.28,0.05,-0.07
+dal-phx-2026-11-27,0.2,3,8:53,2,home,10,Miles Bridges makes layup (Dillon Brooks assists),0.0198,0.82,0.0,0.83,0.8201,208.5,170.99,2.16,1.95
+dal-phx-2026-11-27,0.2,3,8:32,2,away,-12,Cooper Flagg makes tip shot,0.0196,0.17,0.0,0.18,0.1796,26.2,4.7,0.27,-0.26
+dal-phx-2026-11-27,0.2,3,8:22,2,home,10,Devin Booker makes layup,0.0197,0.82,0.0,0.83,0.8201,2.3,1.86,0.03,0.01
+dal-phx-2026-11-27,0.2,3,7:58,2,away,-12,Zaccharie Risacher makes driving layup (P.J. Washington assi,0.0199,0.17,0.0,0.18,0.16,1230.2,196.83,11.58,13.0
+dal-phx-2026-11-27,0.2,3,7:16,2,home,9,Miles Bridges makes 13-foot running dunk (Devin Booker assis,0.022,0.81,0.0,0.82,0.82,465.5,381.74,4.81,4.5
+dal-phx-2026-11-27,0.2,3,6:54,3,home,11,Miles Bridges makes 24-foot three point jumper (Oso Ighodaro,0.0303,0.85,0.0,0.87,0.8695,18.2,15.87,0.15,0.22
+dal-phx-2026-11-27,0.2,3,6:16,3,away,-16,Zaccharie Risacher makes 26-foot three point jumper (Walter ,0.0238,0.09,0.0,0.1,0.0915,1230.3,112.52,7.16,3.35
+dal-phx-2026-11-27,0.2,3,5:50,2,away,-13,Morez Johnson Jr. makes running layup (Cooper Flagg assists),0.017,0.12,0.0,0.13,0.13,82.1,10.67,0.65,0.8
+dal-phx-2026-11-27,0.2,3,5:12,2,home,11,Dillon Brooks makes 7-foot turnaround jump shot (Devin Booke,0.0184,0.86,0.0,0.87,0.87,0.7,0.63,0.01,-0.0
+dal-phx-2026-11-27,0.2,3,4:49,2,away,-13,Walter Clayton Jr. makes driving layup,0.0175,0.12,0.0,0.13,0.12,15.2,1.83,0.12,0.07
+dal-phx-2026-11-27,0.2,3,4:39,2,home,11,Devin Booker makes 12-foot two point shot,0.0169,0.87,0.0,0.88,0.88,244.3,214.99,1.81,3.07
+dal-phx-2026-11-27,0.2,3,4:13,2,home,14,Khaman Maluach makes 1-foot alley oop dunk (Collin Gillespie,0.0134,0.92,0.0,0.93,0.92,4.5,4.15,0.03,-0.01
+dal-phx-2026-11-27,0.2,3,3:07,3,home,16,Devin Booker makes 27-foot three point step back jumpshot (R,0.015,0.95,0.0,0.96,0.95,83.9,79.74,0.28,0.6
+dal-phx-2026-11-27,0.2,4,10:52,2,away,-14,Max Christie makes running layup (Naji Marshall assists),0.0129,0.06,0.0,0.06000000000000005,0.06,1.6,0.1,0.01,0.01
+dal-phx-2026-11-27,0.2,4,9:55,3,home,12,Collin Gillespie makes 25-foot three pointer (Jordan Goodwin,0.0245,0.93,0.0,0.94,0.9361,2558.3,2394.81,10.71,24.89
+dal-phx-2026-11-27,0.2,4,8:36,2,away,-13,Max Christie makes driving layup (Naji Marshall assists),0.0166,0.07,0.0,0.08,0.08,63.5,5.08,0.33,-0.65
+dal-phx-2026-11-27,0.2,4,8:23,2,home,11,Dillon Brooks makes 5-foot floating jump shot (Oso Ighodaro ,0.0157,0.93,0.0,0.94,0.93,80.3,74.64,0.37,0.89
+dal-phx-2026-11-27,0.2,4,6:17,3,away,-11,Max Christie makes 25-foot three point jumper (Naji Marshall,0.0318,0.06,0.0,0.08,0.0792,1459.9,115.58,7.45,22.96
+dal-phx-2026-11-27,0.2,4,5:53,2,away,-8,Cooper Flagg makes 1-foot dunk (Max Christie assists),0.0332,0.13,0.0,0.15,0.1427,563.3,80.36,4.83,2.12
+dal-phx-2026-11-27,0.2,4,4:20,2,home,6,Oso Ighodaro makes 1-foot dunk (Jordan Goodwin assists),0.0359,0.85,0.0,0.87,0.8515,2019.6,1719.7,17.88,66.96
+dal-phx-2026-11-27,0.2,4,3:26,3,away,-7,Naji Marshall makes 25-foot three point jumper (Cooper Flagg,0.0746,0.12,0.0,0.17,0.1239,3101.9,384.19,23.51,239.84
+dal-phx-2026-11-27,0.2,4,2:46,3,away,-4,Naji Marshall makes 25-foot three point jumper (Morez Johnso,0.1246,0.25,0.0,0.34,0.3048,530.1,161.59,7.83,56.25
+dal-phx-2026-11-27,0.2,4,2:27,2,home,1,Oso Ighodaro makes 1-foot driving dunk,0.08,0.64,0.0,0.7,0.6821,1218.4,831.04,18.45,21.64
+dal-phx-2026-11-27,0.2,4,1:50,2,away,-3,Naji Marshall makes 6-foot two point shot,0.0912,0.27,0.0,0.33,0.283,1794.0,507.7,25.47,85.76
+dal-phx-2026-11-27,0.2,4,1:37,2,home,1,Collin Gillespie makes 14-foot pullup jump shot,0.0916,0.69,-0.01,0.75,0.707,259.6,183.5,3.76,8.71
+dal-phx-2026-11-27,0.2,4,1:24,2,away,-3,Cooper Flagg makes 16-foot pullup jump shot,0.1011,0.25,-0.01,0.32,0.2626,925.1,242.94,12.49,54.48
+dal-phx-2026-11-27,0.2,4,56.0,2,away,-1,Cooper Flagg makes tip shot,0.1435,0.47,0.0,0.57,0.4835,638.8,308.85,11.08,28.24
+dal-phx-2026-11-27,0.2,4,23.9,2,away,1,Cooper Flagg makes 13-foot turnaround jump shot,0.1469,0.74,0.0,0.85,0.7733,292.6,226.25,3.57,33.51
+dal-phx-2026-11-27,0.6,1,11:16,2,away,-1,Daniel Gafford makes two point shot,0.0197,0.39,0.0,0.4,0.39,701.0,273.41,11.68,-4.67
+dal-phx-2026-11-27,0.6,1,10:59,2,away,1,Zaccharie Risacher makes 1-foot running dunk (Cooper Flagg a,0.02,0.41,0.0,0.42,0.4104,22.4,9.19,0.38,0.06
+dal-phx-2026-11-27,0.6,1,10:41,2,home,-3,Miles Bridges makes two point shot (Dillon Brooks assists),0.0201,0.57,0.0,0.58,0.57,0.2,0.13,0.01,-0.01
+dal-phx-2026-11-27,0.6,1,10:31,3,away,1,Caleb Martin makes 29-foot three point jumper (Zaccharie Ris,0.0343,0.42,0.0,0.44,0.4367,2171.3,948.23,37.39,-8.53
+dal-phx-2026-11-27,0.6,1,9:49,3,away,6,P.J. Washington makes 27-foot running jump shot (Caleb Marti,0.035,0.51,0.0,0.53,0.527,72.5,38.18,1.27,-1.05
+dal-phx-2026-11-27,0.6,1,9:17,2,away,7,Daniel Gafford makes 1-foot dunk (Cooper Flagg assists),0.0208,0.54,0.0,0.55,0.5201,10.9,5.66,0.2,-0.09
+dal-phx-2026-11-27,0.6,1,8:23,2,away,9,P.J. Washington makes 6-foot two point shot (Caleb Martin as,0.0208,0.55,0.0,0.56,0.5598,72.9,40.81,1.26,-0.15
+dal-phx-2026-11-27,0.6,1,8:15,2,away,11,Cooper Flagg makes 12-foot pullup jump shot,0.0206,0.57,0.0,0.58,0.58,3.5,2.03,0.06,0.02
+dal-phx-2026-11-27,0.6,1,7:54,2,home,-13,Jordan Goodwin makes two point shot (Devin Booker assists),0.0205,0.39,0.0,0.4,0.3903,12.6,4.93,0.22,0.15
+dal-phx-2026-11-27,0.6,1,7:11,3,home,-11,Collin Gillespie makes 28-foot running jump shot (Jordan Goo,0.0355,0.42,0.0,0.44,0.4321,13.3,5.75,0.23,0.21
+dal-phx-2026-11-27,0.6,1,6:34,2,home,-8,Collin Gillespie makes 17-foot step back jumpshot,0.0215,0.48,0.0,0.49,0.49,1.4,0.71,0.03,-0.02
+dal-phx-2026-11-27,0.6,1,5:51,2,home,-6,Collin Gillespie makes 13-foot pullup jump shot,0.0216,0.53,0.0,0.54,0.53,1464.6,776.24,25.54,-10.89
+dal-phx-2026-11-27,0.6,1,5:29,2,away,4,Naji Marshall makes 8-foot floating jump shot (Max Christie ,0.0217,0.47,0.0,0.48,0.4799,87.3,41.88,1.53,-1.52
+dal-phx-2026-11-27,0.6,1,4:54,2,home,-8,Devin Booker makes 11-foot pullup jump shot,0.0219,0.48,0.0,0.49,0.48,47.1,22.61,0.83,-0.36
+dal-phx-2026-11-27,0.6,1,4:16,3,home,-6,Jordan Goodwin makes 26-foot three point jumper (Ryan Dunn a,0.0372,0.52,0.0,0.54,0.5315,2585.2,1374.0,45.05,-10.14
+dal-phx-2026-11-27,0.6,1,3:48,2,home,-3,Khaman Maluach makes alley oop dunk (Jordan Goodwin assists),0.0219,0.56,0.01,0.57,0.57,487.1,277.65,8.36,1.38
+dal-phx-2026-11-27,0.6,1,3:14,2,away,1,Cooper Flagg makes 13-foot pullup jump shot (Naji Marshall a,0.0219,0.41,0.0,0.42,0.42,1.0,0.41,0.02,-0.01
+dal-phx-2026-11-27,0.6,1,2:58,3,home,-3,Devin Booker makes 28-foot three point jumper (Collin Gilles,0.0371,0.57,0.0,0.59,0.5899,75.5,44.53,1.28,-0.14
+dal-phx-2026-11-27,0.6,1,1:51,3,home,-2,Ryan Dunn makes 24-foot three point jumper (Devin Booker ass,0.0376,0.58,0.0,0.6,0.5848,3029.6,1771.77,51.49,39.93
+dal-phx-2026-11-27,0.6,2,11:50,2,away,-1,Walter Clayton Jr. makes driving layup (Caleb Martin assists,0.0226,0.39,0.0,0.4,0.3958,0.7,0.28,0.02,-0.02
+dal-phx-2026-11-27,0.6,2,11:40,3,home,-1,Luke Kennard makes 25-foot three point step back jumpshot (O,0.0382,0.59,0.0,0.61,0.6,419.7,251.79,7.06,1.34
+dal-phx-2026-11-27,0.6,2,11:09,2,home,2,Dillon Brooks makes 16-foot pullup jump shot (Oso Ighodaro a,0.0224,0.64,0.0,0.65,0.6499,7.0,4.54,0.12,-0.05
+dal-phx-2026-11-27,0.6,2,10:41,3,home,4,Jalen Green makes 25-foot three pointer,0.0355,0.68,0.0,0.7,0.69,0.1,0.07,0.01,-0.01
+dal-phx-2026-11-27,0.6,2,10:20,3,home,7,Jordan Goodwin makes 24-foot three point jumper (Oso Ighodar,0.034,0.74,0.0,0.76,0.75,0.0,0.0,0.01,-0.01
+dal-phx-2026-11-27,0.6,2,10:02,2,away,-10,Caleb Martin makes 10-foot pullup jump shot,0.0185,0.23,0.0,0.24,0.2325,79.9,18.58,1.0,-0.8
+dal-phx-2026-11-27,0.6,2,8:49,2,home,7,Jalen Green makes 18-foot pullup jump shot,0.0197,0.74,0.0,0.75,0.75,0.4,0.27,0.01,-0.01
+dal-phx-2026-11-27,0.6,2,8:11,2,home,9,Dillon Brooks makes 14-foot pullup jump shot,0.0181,0.78,0.0,0.79,0.7886,13.9,10.93,0.17,-0.01
+dal-phx-2026-11-27,0.6,2,7:47,2,away,-11,Naji Marshall makes layup (Morez Johnson Jr. assists),0.0182,0.21,0.0,0.22,0.2,77.5,15.5,0.87,0.44
+dal-phx-2026-11-27,0.6,2,7:32,3,home,9,Luke Kennard makes 24-foot three point jumper (Dillon Brooks,0.0305,0.78,0.0,0.8,0.78,143.2,111.69,1.73,3.43
+dal-phx-2026-11-27,0.6,2,7:18,2,away,-12,Zaccharie Risacher makes 2-foot layup (Cooper Flagg assists),0.0172,0.19,0.0,0.2,0.1992,2.7,0.54,0.04,-0.04
+dal-phx-2026-11-27,0.6,2,6:39,2,away,-7,P.J. Washington makes 1-foot running dunk (Cooper Flagg assi,0.0208,0.26,0.0,0.27,0.27,0.2,0.06,0.01,-0.01
+dal-phx-2026-11-27,0.6,2,6:14,2,home,5,Dillon Brooks makes 11-foot pullup jump shot,0.0217,0.71,0.0,0.72,0.71,3.0,2.1,0.05,-0.05
+dal-phx-2026-11-27,0.6,2,5:29,2,away,-7,Morez Johnson Jr. makes driving layup,0.022,0.28,0.0,0.29,0.286,0.4,0.12,0.01,-0.01
+dal-phx-2026-11-27,0.6,2,4:09,2,home,5,Miles Bridges makes 7-foot two point shot (Devin Booker assi,0.022,0.72,0.0,0.73,0.72,0.4,0.3,0.01,-0.01
+dal-phx-2026-11-27,0.6,2,2:35,2,away,-14,Walter Clayton Jr. makes driving layup,0.0165,0.15,0.0,0.16,0.16,28.8,4.61,0.28,-0.14
+dal-phx-2026-11-27,0.6,2,2:06,2,away,-12,Cooper Flagg makes two point shot,0.0192,0.19,0.0,0.2,0.2,411.2,82.25,4.61,-4.61
+dal-phx-2026-11-27,0.6,2,1:38,3,away,-10,Walter Clayton Jr. makes 26-foot three point jumper (Cooper ,0.0359,0.22,0.0,0.24,0.24,468.9,112.54,5.99,5.74
+dal-phx-2026-11-27,0.6,2,1:13,2,home,7,Devin Booker makes 6-foot two point shot,0.0224,0.74,0.0,0.75,0.7499,34.9,26.14,0.46,0.24
+dal-phx-2026-11-27,0.6,2,51.8,2,away,-9,Cooper Flagg makes 12-foot turnaround jump shot (Walter Clay,0.0222,0.24,0.0,0.25,0.2499,168.8,42.2,2.22,-2.21
+dal-phx-2026-11-27,0.6,2,24.0,2,home,7,Devin Booker makes driving layup (Oso Ighodaro assists),0.0223,0.75,0.0,0.76,0.7502,10.0,7.51,0.14,0.12
+dal-phx-2026-11-27,0.6,3,11:35,2,away,-10,Daniel Gafford makes alley oop dunk (Naji Marshall assists),0.0206,0.2,0.0,0.21,0.2004,9.5,1.91,0.11,0.08
+dal-phx-2026-11-27,0.6,3,11:18,2,home,8,Devin Booker makes 15-foot pullup jump shot,0.0209,0.78,0.0,0.79,0.7847,29.3,22.98,0.35,0.1
+dal-phx-2026-11-27,0.6,3,10:51,2,away,-10,Cooper Flagg makes 10-foot pullup jump shot,0.0215,0.21,0.0,0.22,0.21,8.5,1.78,0.1,-0.1
+dal-phx-2026-11-27,0.6,3,9:28,2,home,8,Dillon Brooks makes layup,0.0227,0.79,0.0,0.8,0.8,4.1,3.28,0.05,-0.07
+dal-phx-2026-11-27,0.6,3,8:53,2,home,10,Miles Bridges makes layup (Dillon Brooks assists),0.0198,0.82,0.0,0.83,0.8201,208.5,170.99,2.16,1.95
+dal-phx-2026-11-27,0.6,3,8:32,2,away,-12,Cooper Flagg makes tip shot,0.0196,0.17,0.0,0.18,0.1796,26.2,4.7,0.27,-0.26
+dal-phx-2026-11-27,0.6,3,8:22,2,home,10,Devin Booker makes layup,0.0197,0.82,0.0,0.83,0.8201,2.3,1.86,0.03,0.01
+dal-phx-2026-11-27,0.6,3,7:58,2,away,-12,Zaccharie Risacher makes driving layup (P.J. Washington assi,0.0199,0.17,0.0,0.18,0.16,1230.2,196.83,11.58,13.0
+dal-phx-2026-11-27,0.6,3,7:16,2,home,9,Miles Bridges makes 13-foot running dunk (Devin Booker assis,0.022,0.81,0.0,0.82,0.82,465.5,381.74,4.81,4.5
+dal-phx-2026-11-27,0.6,3,6:54,3,home,11,Miles Bridges makes 24-foot three point jumper (Oso Ighodaro,0.0303,0.85,0.0,0.87,0.8697,24.8,21.59,0.2,0.3
+dal-phx-2026-11-27,0.6,3,6:16,3,away,-16,Zaccharie Risacher makes 26-foot three point jumper (Walter ,0.0238,0.09,0.0,0.1,0.0915,1230.3,112.52,7.16,3.35
+dal-phx-2026-11-27,0.6,3,5:50,2,away,-13,Morez Johnson Jr. makes running layup (Cooper Flagg assists),0.017,0.12,0.0,0.13,0.13,82.1,10.67,0.65,0.8
+dal-phx-2026-11-27,0.6,3,5:12,2,home,11,Dillon Brooks makes 7-foot turnaround jump shot (Devin Booke,0.0184,0.86,0.0,0.87,0.87,0.7,0.63,0.01,-0.0
+dal-phx-2026-11-27,0.6,3,4:49,2,away,-13,Walter Clayton Jr. makes driving layup,0.0175,0.12,0.0,0.13,0.12,15.2,1.83,0.12,0.07
+dal-phx-2026-11-27,0.6,3,4:39,2,home,11,Devin Booker makes 12-foot two point shot,0.0169,0.87,0.0,0.88,0.88,244.3,214.99,1.81,3.07
+dal-phx-2026-11-27,0.6,3,4:13,2,home,14,Khaman Maluach makes 1-foot alley oop dunk (Collin Gillespie,0.0134,0.92,0.0,0.93,0.92,4.5,4.15,0.03,-0.01
+dal-phx-2026-11-27,0.6,3,3:07,3,home,16,Devin Booker makes 27-foot three point step back jumpshot (R,0.015,0.95,0.0,0.96,0.95,83.9,79.74,0.28,0.64
+dal-phx-2026-11-27,0.6,4,10:52,2,away,-14,Max Christie makes running layup (Naji Marshall assists),0.0129,0.06,0.0,0.06000000000000005,0.06,1.6,0.1,0.01,0.01
+dal-phx-2026-11-27,0.6,4,9:55,3,home,12,Collin Gillespie makes 25-foot three pointer (Jordan Goodwin,0.0245,0.93,0.0,0.94,0.9361,2551.8,2388.69,10.69,24.84
+dal-phx-2026-11-27,0.6,4,8:36,2,away,-13,Max Christie makes driving layup (Naji Marshall assists),0.0166,0.07,0.0,0.08,0.08,63.5,5.08,0.33,-0.65
+dal-phx-2026-11-27,0.6,4,8:23,2,home,11,Dillon Brooks makes 5-foot floating jump shot (Oso Ighodaro ,0.0157,0.93,0.0,0.94,0.93,80.2,74.58,0.37,0.89
+dal-phx-2026-11-27,0.6,4,6:17,3,away,-11,Max Christie makes 25-foot three point jumper (Naji Marshall,0.0318,0.06,0.0,0.08,0.0792,1459.9,115.58,7.45,22.96
+dal-phx-2026-11-27,0.6,4,5:53,2,away,-8,Cooper Flagg makes 1-foot dunk (Max Christie assists),0.0332,0.13,0.0,0.15,0.1427,563.3,80.36,4.83,2.12
+dal-phx-2026-11-27,0.6,4,4:20,2,home,6,Oso Ighodaro makes 1-foot dunk (Jordan Goodwin assists),0.0359,0.85,0.0,0.87,0.8515,2019.6,1719.7,17.88,65.36
+dal-phx-2026-11-27,0.6,4,3:26,3,away,-7,Naji Marshall makes 25-foot three point jumper (Cooper Flagg,0.0746,0.12,0.0,0.17,0.1239,3101.9,384.19,23.51,239.84
+dal-phx-2026-11-27,0.6,4,2:46,3,away,-4,Naji Marshall makes 25-foot three point jumper (Morez Johnso,0.1246,0.25,0.0,0.34,0.3048,530.1,161.59,7.83,56.25
+dal-phx-2026-11-27,0.6,4,2:27,2,home,1,Oso Ighodaro makes 1-foot driving dunk,0.08,0.64,0.0,0.7,0.6837,1338.7,915.31,20.22,21.67
+dal-phx-2026-11-27,0.6,4,1:50,2,away,-3,Naji Marshall makes 6-foot two point shot,0.0912,0.27,0.0,0.33,0.283,1794.0,507.7,25.47,85.76
+dal-phx-2026-11-27,0.6,4,1:37,2,home,1,Collin Gillespie makes 14-foot pullup jump shot,0.0916,0.69,-0.01,0.75,0.7113,223.6,159.05,3.21,6.56
+dal-phx-2026-11-27,0.6,4,1:24,2,away,-3,Cooper Flagg makes 16-foot pullup jump shot,0.1011,0.25,-0.01,0.32,0.2626,925.1,242.94,12.49,52.17
+dal-phx-2026-11-27,0.6,4,56.0,2,away,-1,Cooper Flagg makes tip shot,0.1435,0.47,0.0,0.57,0.4835,638.8,308.85,11.08,28.24
+dal-phx-2026-11-27,0.6,4,23.9,2,away,1,Cooper Flagg makes 13-foot turnaround jump shot,0.1469,0.74,0.0,0.85,0.7794,317.9,247.8,3.8,36.13
+lal-sas-2026-11-27,0.2,1,11:12,2,away,0,Luka Doncic makes 9-foot two point shot,0.0189,0.34,0.0,0.35,0.35,687.7,240.69,10.96,-4.09
+lal-sas-2026-11-27,0.2,1,11:05,2,home,-2,Julian Champagnie makes two point shot (Stephon Castle assis,0.019,0.64,0.0,0.65,0.6407,8.7,5.6,0.15,-0.02
+lal-sas-2026-11-27,0.2,1,10:29,2,home,0,Victor Wembanyama makes alley oop layup (Stephon Castle assi,0.0189,0.67,0.0,0.68,0.67,1325.4,888.03,20.52,-13.89
+lal-sas-2026-11-27,0.2,1,10:12,2,home,2,Stephon Castle makes running dunk (Devin Vassell assists),0.0184,0.68,0.0,0.69,0.68,500.1,340.06,7.62,1.52
+lal-sas-2026-11-27,0.2,1,9:10,2,away,-4,Luka Doncic makes 19-foot step back jumpshot (Walker Kessler,0.018,0.29,0.0,0.3,0.2949,0.5,0.15,0.01,-0.0
+lal-sas-2026-11-27,0.2,1,8:48,3,away,-2,Jake LaRavia makes 24-foot three point jumper (Luka Doncic a,0.0324,0.32,0.0,0.34,0.3318,2293.9,761.04,35.6,6.23
+lal-sas-2026-11-27,0.2,1,7:34,3,away,1,Jake LaRavia makes 24-foot three point jumper (Matisse Thybu,0.0345,0.37,0.0,0.39,0.39,1010.5,394.1,16.83,3.38
+lal-sas-2026-11-27,0.2,1,7:14,2,home,-4,Dylan Harper makes driving layup,0.0207,0.59,0.0,0.6,0.59,273.8,161.52,4.64,-1.9
+lal-sas-2026-11-27,0.2,1,6:51,2,away,2,Walker Kessler makes two point shot,0.0208,0.4,0.0,0.41,0.41,20.2,8.27,0.35,-0.35
+lal-sas-2026-11-27,0.2,1,6:21,2,away,4,Luka Doncic makes 6-foot driving floating jump shot,0.0213,0.44,0.0,0.45,0.4352,641.7,279.24,11.04,1.69
+lal-sas-2026-11-27,0.2,1,5:21,2,home,-6,Stephon Castle makes 1-foot running dunk (Julian Champagnie ,0.0217,0.54,0.0,0.55,0.541,181.9,98.39,3.17,1.31
+lal-sas-2026-11-27,0.2,1,4:58,2,away,4,Luka Doncic makes 14-foot two point shot (Walker Kessler ass,0.0218,0.45,0.0,0.46,0.45,25.3,11.36,0.44,-0.44
+lal-sas-2026-11-27,0.2,1,4:49,2,home,-6,Luke Kornet makes alley oop dunk (Stephon Castle assists),0.0217,0.55,0.0,0.56,0.5521,780.9,431.1,13.52,0.49
+lal-sas-2026-11-27,0.2,1,4:25,3,away,4,Quentin Grimes makes 24-foot three point jumper (Ziaire Will,0.0371,0.45,0.0,0.47,0.4611,3309.3,1525.97,57.57,-11.62
+lal-sas-2026-11-27,0.2,1,4:01,2,home,-7,Dylan Harper makes 8-foot pullup jump shot,0.0221,0.53,0.0,0.54,0.5379,639.6,344.03,11.13,-3.39
+lal-sas-2026-11-27,0.2,1,3:25,2,away,5,Luka Doncic makes 1-foot two point shot,0.0223,0.46,0.0,0.47,0.47,0.5,0.25,0.01,-0.0
+lal-sas-2026-11-27,0.2,1,59.2,2,away,9,Luka Doncic makes 11-foot pullup jump shot,0.0227,0.56,0.0,0.57,0.56,3.0,1.68,0.06,-0.08
+lal-sas-2026-11-27,0.2,1,25.8,2,away,11,Quentin Grimes makes 1-foot two point shot (Ziaire Williams ,0.0225,0.6,0.0,0.61,0.5984,719.7,430.67,12.11,-3.79
+lal-sas-2026-11-27,0.2,2,10:11,2,home,-14,Dylan Harper makes two point shot,0.0226,0.37,0.0,0.38,0.3777,965.4,364.61,15.89,-6.42
+lal-sas-2026-11-27,0.2,2,9:43,2,away,12,Jake LaRavia makes 9-foot pullup jump shot (Walker Kessler a,0.0227,0.63,0.0,0.64,0.6229,5.1,3.18,0.09,0.02
+lal-sas-2026-11-27,0.2,2,9:34,3,away,14,Collin Sexton makes 24-foot three point jumper (Matisse Thyb,0.037,0.66,0.0,0.68,0.6668,789.0,526.09,12.27,9.97
+lal-sas-2026-11-27,0.2,2,8:43,2,home,-17,De'Aaron Fox makes driving layup,0.0218,0.31,0.0,0.32,0.3095,431.2,133.43,6.45,-4.06
+lal-sas-2026-11-27,0.2,2,7:53,2,home,-17,Dylan Harper makes 11-foot pullup jump shot,0.0218,0.3,0.0,0.31,0.3009,398.1,119.79,5.87,-0.28
+lal-sas-2026-11-27,0.2,2,7:12,2,away,15,Collin Sexton makes tip shot,0.022,0.69,0.0,0.7,0.7,272.6,190.81,4.01,-1.28
+lal-sas-2026-11-27,0.2,2,6:35,2,home,-17,Luke Kornet makes dunk (Devin Vassell assists),0.0219,0.29,0.0,0.3,0.2867,1734.9,497.48,24.84,8.8
+lal-sas-2026-11-27,0.2,2,6:17,3,away,15,Sandro Mamukelashvili makes 24-foot three point jumper (Luka,0.0368,0.7,0.0,0.72,0.7077,201.4,142.52,2.92,2.58
+lal-sas-2026-11-27,0.2,2,5:48,2,away,18,Collin Sexton makes 5-foot driving floating jump shot (Ziair,0.0193,0.77,0.0,0.78,0.7792,1508.3,1175.24,18.17,-9.39
+lal-sas-2026-11-27,0.2,2,5:22,2,home,-20,Victor Wembanyama makes tip in dunk,0.0204,0.24,0.0,0.25,0.23,1213.2,279.03,15.04,-21.11
+lal-sas-2026-11-27,0.2,2,4:43,2,away,18,Collin Sexton makes 1-foot turnaround jump shot (Luka Doncic,0.0189,0.78,0.0,0.79,0.79,101.9,80.5,1.19,-1.95
+lal-sas-2026-11-27,0.2,2,4:07,2,home,-20,Julian Champagnie makes dunk (Stephon Castle assists),0.0199,0.22,0.0,0.23,0.22,778.7,171.33,9.36,3.71
+lal-sas-2026-11-27,0.2,2,3:10,2,away,17,Austin Reaves makes 11-foot step back jumpshot,0.0207,0.76,0.0,0.77,0.7694,170.1,130.89,2.12,-1.17
+lal-sas-2026-11-27,0.2,2,2:57,3,home,-19,Victor Wembanyama makes 24-foot three point jumper (Julian C,0.0358,0.23,0.0,0.25,0.2306,681.6,157.21,8.47,8.14
+lal-sas-2026-11-27,0.2,2,2:40,2,away,16,Luka Doncic makes 12-foot pullup jump shot,0.0213,0.75,0.0,0.76,0.7517,771.7,580.11,10.09,5.97
+lal-sas-2026-11-27,0.2,2,2:11,3,home,-18,Stephon Castle makes 24-foot running jump shot (Dylan Harper,0.0368,0.24,0.0,0.26,0.24,7619.0,1828.55,97.28,170.77
+lal-sas-2026-11-27,0.2,2,1:52,3,away,15,Luka Doncic makes 24-foot three point step back jumpshot,0.0376,0.73,0.0,0.75,0.7486,28.7,21.46,0.38,0.09
+lal-sas-2026-11-27,0.2,2,1:39,2,home,-18,Stephon Castle makes alley oop layup (Victor Wembanyama assi,0.0218,0.24,0.0,0.25,0.24,28.7,6.88,0.37,-0.23
+lal-sas-2026-11-27,0.2,3,11:18,3,away,14,Austin Reaves makes 26-foot three point jumper (Luka Doncic ,0.0407,0.72,0.0,0.75,0.7341,2280.9,1674.4,31.13,5.13
+lal-sas-2026-11-27,0.2,3,11:01,3,home,-17,Victor Wembanyama makes 25-foot three point jumper (De'Aaron,0.0406,0.25,0.0,0.28,0.2564,2223.8,570.22,29.68,48.66
+lal-sas-2026-11-27,0.2,3,10:38,2,home,-14,De'Aaron Fox makes driving layup,0.0263,0.31,0.0,0.32,0.32,55.3,17.7,0.85,-0.02
+lal-sas-2026-11-27,0.2,3,9:54,2,away,12,Luka Doncic makes driving layup (Walker Kessler assists),0.0269,0.67,0.0,0.69,0.6852,1114.0,763.31,16.82,-5.91
+lal-sas-2026-11-27,0.2,3,9:32,2,away,14,Luka Doncic makes 14-foot pullup jump shot,0.0247,0.73,0.0,0.74,0.7328,0.8,0.57,0.02,-0.01
+lal-sas-2026-11-27,0.2,3,9:16,2,home,-16,Stephon Castle makes 4-foot two point shot,0.0246,0.25,0.0,0.26,0.25,1116.5,279.14,14.66,14.9
+lal-sas-2026-11-27,0.2,3,6:35,2,away,7,Walker Kessler makes two point shot,0.0321,0.56,0.0,0.58,0.5584,1026.5,573.25,17.72,9.54
+lal-sas-2026-11-27,0.2,3,6:18,3,away,9,Austin Reaves makes 24-foot running jump shot (Luka Doncic a,0.0514,0.63,0.0,0.66,0.6495,390.8,253.84,6.23,3.74
+lal-sas-2026-11-27,0.2,3,5:56,2,home,-12,Dylan Harper makes tip shot,0.0304,0.33,0.0,0.35,0.3346,1398.0,467.72,21.79,-7.19
+lal-sas-2026-11-27,0.2,3,5:30,3,home,-10,Julian Champagnie makes 23-foot three point jumper (Dylan Ha,0.0546,0.37,0.0,0.41,0.37,19.3,7.14,0.32,0.75
+lal-sas-2026-11-27,0.2,3,3:47,2,away,7,Luka Doncic makes 14-foot jumper,0.0341,0.59,0.0,0.61,0.6081,1507.7,916.81,25.15,22.99
+lal-sas-2026-11-27,0.2,3,2:10,2,home,-9,De'Aaron Fox makes two point shot (Dylan Harper assists),0.0346,0.36,0.0,0.38,0.372,1459.0,542.76,23.86,30.64
+lal-sas-2026-11-27,0.2,3,2:05,2,home,-7,Victor Wembanyama makes two point shot,0.0366,0.41,0.0,0.43,0.4198,47.5,19.94,0.81,0.89
+lal-sas-2026-11-27,0.2,3,38.1,2,home,-5,De'Aaron Fox makes 7-foot driving floating jump shot,0.0394,0.49,0.0,0.51,0.48,1.2,0.56,0.03,0.01
+lal-sas-2026-11-27,0.2,4,10:07,2,away,-4,Collin Sexton makes 7-foot pullup jump shot,0.0367,0.26,0.0,0.28,0.2783,82.7,23.02,1.17,1.96
+lal-sas-2026-11-27,0.2,4,9:45,3,home,1,Carter Bryant makes 24-foot running pullup jump shot (Stepho,0.0672,0.66,0.0,0.71,0.6583,82.9,54.59,1.31,4.35
+lal-sas-2026-11-27,0.2,4,9:29,2,away,-4,Austin Reaves makes 15-foot pullup jump shot,0.0393,0.28,0.0,0.3,0.2804,899.6,252.23,12.71,26.32
+lal-sas-2026-11-27,0.2,4,7:52,3,home,2,Stephon Castle makes 26-foot three point jumper (Julian Cham,0.0722,0.68,0.0,0.73,0.6876,889.5,611.57,13.38,48.21
+lal-sas-2026-11-27,0.2,4,7:19,3,home,5,Stephon Castle makes 26-foot three point jumper (Luke Kornet,0.0576,0.8,-0.01,0.84,0.7979,9.9,7.92,0.12,0.47
+lal-sas-2026-11-27,0.2,4,7:03,3,away,-8,Quentin Grimes makes 24-foot three point jumper (Luka Doncic,0.0571,0.15,0.0,0.19,0.1643,6052.8,994.18,58.12,127.99
+lal-sas-2026-11-27,0.2,4,6:29,2,away,-5,Luka Doncic makes 13-foot fade away jump shot,0.0444,0.24,0.0,0.27,0.2455,3003.3,737.33,38.94,96.27
+lal-sas-2026-11-27,0.2,4,5:43,2,home,3,Victor Wembanyama makes 1-foot driving dunk (Stephon Castle ,0.0468,0.73,0.0,0.76,0.73,6849.3,5000.0,94.5,251.17
+lal-sas-2026-11-27,0.2,4,4:47,3,home,5,Devin Vassell makes 24-foot three point jumper (De'Aaron Fox,0.0612,0.83,0.0,0.87,0.83,2206.7,1831.59,21.8,127.51
+lal-sas-2026-11-27,0.2,4,4:28,3,away,-8,Austin Reaves makes 25-foot three point step back jumpshot (,0.0605,0.11,0.01,0.15,0.131,2394.4,313.75,19.03,62.3
+lal-sas-2026-11-27,0.2,4,3:17,3,away,-5,Austin Reaves makes 29-foot three point jumper (Luka Doncic ,0.1012,0.2,0.0,0.27,0.2449,1388.4,339.97,17.94,65.57
+lal-sas-2026-11-27,0.2,4,2:36,2,home,4,Dylan Harper makes 4-foot running pullup jump shot (Stephon ,0.0484,0.84,0.0,0.87,0.8532,1302.2,1110.98,11.41,30.06
+lal-sas-2026-11-27,0.2,4,2:19,2,away,-6,Luka Doncic makes 7-foot driving floating jump shot,0.0482,0.11,0.0,0.14,0.1129,1251.4,141.33,8.78,32.95
+lal-sas-2026-11-27,0.2,4,1:52,2,away,-4,Austin Reaves makes 5-foot running pullup jump shot,0.0784,0.2,0.0,0.25,0.2039,6146.7,1253.59,69.79,222.69
+lal-sas-2026-11-27,0.2,4,1:26,2,home,2,Victor Wembanyama makes tip shot,0.0653,0.83,0.0,0.87,0.8336,1748.0,1457.13,16.97,-23.24
+lal-sas-2026-11-27,0.2,4,1:17,2,away,-4,Luka Doncic makes 6-foot pullup jump shot,0.0854,0.16,0.01,0.22,0.1982,1170.6,232.03,13.01,18.33
+lal-sas-2026-11-27,0.2,4,43.4,3,home,3,Stephon Castle makes 25-foot three point step back jumpshot,0.0862,0.9,0.0,0.96,0.9249,5405.7,5000.0,26.22,324.5
+lal-sas-2026-11-27,0.6,1,11:12,2,away,0,Luka Doncic makes 9-foot two point shot,0.0189,0.34,0.0,0.35,0.35,687.7,240.69,10.96,-4.09
+lal-sas-2026-11-27,0.6,1,11:05,2,home,-2,Julian Champagnie makes two point shot (Stephon Castle assis,0.019,0.64,0.0,0.65,0.6407,8.7,5.6,0.15,-0.02
+lal-sas-2026-11-27,0.6,1,10:29,2,home,0,Victor Wembanyama makes alley oop layup (Stephon Castle assi,0.0189,0.67,0.0,0.68,0.67,1325.4,888.03,20.52,-13.89
+lal-sas-2026-11-27,0.6,1,10:12,2,home,2,Stephon Castle makes running dunk (Devin Vassell assists),0.0184,0.68,0.0,0.69,0.68,500.1,340.06,7.62,1.42
+lal-sas-2026-11-27,0.6,1,9:10,2,away,-4,Luka Doncic makes 19-foot step back jumpshot (Walker Kessler,0.018,0.29,0.0,0.3,0.2949,0.5,0.15,0.01,-0.0
+lal-sas-2026-11-27,0.6,1,8:48,3,away,-2,Jake LaRavia makes 24-foot three point jumper (Luka Doncic a,0.0324,0.32,0.0,0.34,0.3318,2293.9,761.04,35.6,6.23
+lal-sas-2026-11-27,0.6,1,7:34,3,away,1,Jake LaRavia makes 24-foot three point jumper (Matisse Thybu,0.0345,0.37,0.0,0.39,0.39,1010.5,394.1,16.83,3.38
+lal-sas-2026-11-27,0.6,1,7:14,2,home,-4,Dylan Harper makes driving layup,0.0207,0.59,0.0,0.6,0.59,319.6,188.56,5.42,-0.63
+lal-sas-2026-11-27,0.6,1,6:51,2,away,2,Walker Kessler makes two point shot,0.0208,0.4,0.01,0.41,0.41,19.7,8.06,0.34,-0.34
+lal-sas-2026-11-27,0.6,1,6:21,2,away,4,Luka Doncic makes 6-foot driving floating jump shot,0.0213,0.44,0.0,0.45,0.4352,641.7,279.24,11.04,3.25
+lal-sas-2026-11-27,0.6,1,5:21,2,home,-6,Stephon Castle makes 1-foot running dunk (Julian Champagnie ,0.0217,0.54,0.0,0.55,0.541,181.9,98.39,3.17,1.31
+lal-sas-2026-11-27,0.6,1,4:58,2,away,4,Luka Doncic makes 14-foot two point shot (Walker Kessler ass,0.0218,0.45,0.0,0.46,0.45,25.3,11.36,0.44,-0.44
+lal-sas-2026-11-27,0.6,1,4:49,2,home,-6,Luke Kornet makes alley oop dunk (Stephon Castle assists),0.0217,0.55,0.0,0.56,0.5521,780.9,431.1,13.52,0.49
+lal-sas-2026-11-27,0.6,1,4:25,3,away,4,Quentin Grimes makes 24-foot three point jumper (Ziaire Will,0.0371,0.45,0.0,0.47,0.4612,3353.7,1546.83,58.34,-12.17
+lal-sas-2026-11-27,0.6,1,4:01,2,home,-7,Dylan Harper makes 8-foot pullup jump shot,0.0221,0.53,0.0,0.54,0.5385,595.1,320.47,10.36,-12.44
+lal-sas-2026-11-27,0.6,1,3:25,2,away,5,Luka Doncic makes 1-foot two point shot,0.0223,0.46,0.0,0.47,0.47,0.5,0.25,0.01,-0.0
+lal-sas-2026-11-27,0.6,1,59.2,2,away,9,Luka Doncic makes 11-foot pullup jump shot,0.0227,0.56,0.0,0.57,0.56,3.0,1.68,0.06,-0.08
+lal-sas-2026-11-27,0.6,1,25.8,2,away,11,Quentin Grimes makes 1-foot two point shot (Ziaire Williams ,0.0225,0.6,-0.01,0.61,0.5985,677.0,405.17,11.39,-0.21
+lal-sas-2026-11-27,0.6,2,10:11,2,home,-14,Dylan Harper makes two point shot,0.0226,0.37,0.0,0.38,0.3785,873.5,330.61,14.39,-4.35
+lal-sas-2026-11-27,0.6,2,9:43,2,away,12,Jake LaRavia makes 9-foot pullup jump shot (Walker Kessler a,0.0227,0.63,0.0,0.64,0.6229,5.1,3.18,0.09,0.02
+lal-sas-2026-11-27,0.6,2,9:34,3,away,14,Collin Sexton makes 24-foot three point jumper (Matisse Thyb,0.037,0.66,0.0,0.68,0.6668,789.0,526.09,12.27,9.97
+lal-sas-2026-11-27,0.6,2,8:43,2,home,-17,De'Aaron Fox makes driving layup,0.0218,0.31,0.0,0.32,0.3095,431.2,133.43,6.45,-4.06
+lal-sas-2026-11-27,0.6,2,7:53,2,home,-17,Dylan Harper makes 11-foot pullup jump shot,0.0218,0.3,0.0,0.31,0.301,367.6,110.65,5.42,-0.28
+lal-sas-2026-11-27,0.6,2,7:12,2,away,15,Collin Sexton makes tip shot,0.022,0.69,0.0,0.7,0.7,272.6,190.81,4.01,-1.28
+lal-sas-2026-11-27,0.6,2,6:35,2,home,-17,Luke Kornet makes dunk (Devin Vassell assists),0.0219,0.29,0.0,0.3,0.2865,1620.8,464.38,23.2,8.79
+lal-sas-2026-11-27,0.6,2,6:17,3,away,15,Sandro Mamukelashvili makes 24-foot three point jumper (Luka,0.0368,0.7,0.0,0.72,0.7077,201.4,142.52,2.92,2.58
+lal-sas-2026-11-27,0.6,2,5:48,2,away,18,Collin Sexton makes 5-foot driving floating jump shot (Ziair,0.0193,0.77,0.0,0.78,0.7793,1493.4,1163.72,17.99,-9.43
+lal-sas-2026-11-27,0.6,2,5:22,2,home,-20,Victor Wembanyama makes tip in dunk,0.0204,0.24,0.0,0.25,0.23,1213.2,279.03,15.04,-21.11
+lal-sas-2026-11-27,0.6,2,4:43,2,away,18,Collin Sexton makes 1-foot turnaround jump shot (Luka Doncic,0.0189,0.78,0.01,0.79,0.79,100.4,79.31,1.17,-1.92
+lal-sas-2026-11-27,0.6,2,4:07,2,home,-20,Julian Champagnie makes dunk (Stephon Castle assists),0.0199,0.22,0.0,0.23,0.22,778.7,171.33,9.36,3.71
+lal-sas-2026-11-27,0.6,2,3:10,2,away,17,Austin Reaves makes 11-foot step back jumpshot,0.0207,0.76,0.0,0.77,0.7694,170.1,130.89,2.12,-1.17
+lal-sas-2026-11-27,0.6,2,2:57,3,home,-19,Victor Wembanyama makes 24-foot three point jumper (Julian C,0.0358,0.23,0.0,0.25,0.2306,681.6,157.21,8.47,8.14
+lal-sas-2026-11-27,0.6,2,2:40,2,away,16,Luka Doncic makes 12-foot pullup jump shot,0.0213,0.75,0.0,0.76,0.7517,771.7,580.11,10.09,5.97
+lal-sas-2026-11-27,0.6,2,2:11,3,home,-18,Stephon Castle makes 24-foot running jump shot (Dylan Harper,0.0368,0.24,0.0,0.26,0.24,7838.8,1881.32,100.09,175.66
+lal-sas-2026-11-27,0.6,2,1:52,3,away,15,Luka Doncic makes 24-foot three point step back jumpshot,0.0376,0.73,0.0,0.75,0.7486,28.7,21.46,0.38,0.09
+lal-sas-2026-11-27,0.6,2,1:39,2,home,-18,Stephon Castle makes alley oop layup (Victor Wembanyama assi,0.0218,0.24,0.0,0.25,0.24,28.7,6.88,0.37,-0.23
+lal-sas-2026-11-27,0.6,3,11:18,3,away,14,Austin Reaves makes 26-foot three point jumper (Luka Doncic ,0.0407,0.72,-0.01,0.75,0.736,2117.7,1558.56,28.78,0.95
+lal-sas-2026-11-27,0.6,3,11:01,3,home,-17,Victor Wembanyama makes 25-foot three point jumper (De'Aaron,0.0406,0.25,0.0,0.28,0.2558,2070.0,529.43,27.58,46.96
+lal-sas-2026-11-27,0.6,3,10:38,2,home,-14,De'Aaron Fox makes driving layup,0.0263,0.31,0.0,0.32,0.32,46.2,14.79,0.71,-0.02
+lal-sas-2026-11-27,0.6,3,9:54,2,away,12,Luka Doncic makes driving layup (Walker Kessler assists),0.0269,0.67,0.0,0.69,0.6852,1114.0,763.31,16.82,-5.91
+lal-sas-2026-11-27,0.6,3,9:32,2,away,14,Luka Doncic makes 14-foot pullup jump shot,0.0247,0.73,0.0,0.74,0.7328,0.8,0.57,0.02,-0.01
+lal-sas-2026-11-27,0.6,3,9:16,2,home,-16,Stephon Castle makes 4-foot two point shot,0.0246,0.25,0.0,0.26,0.25,1116.3,279.06,14.66,14.89
+lal-sas-2026-11-27,0.6,3,6:35,2,away,7,Walker Kessler makes two point shot,0.0321,0.56,0.0,0.58,0.5584,1026.5,573.25,17.72,12.11
+lal-sas-2026-11-27,0.6,3,6:18,3,away,9,Austin Reaves makes 24-foot running jump shot (Luka Doncic a,0.0514,0.63,0.0,0.66,0.6495,390.8,253.84,6.23,3.74
+lal-sas-2026-11-27,0.6,3,5:56,2,home,-12,Dylan Harper makes tip shot,0.0304,0.33,0.02,0.35,0.34,151.6,51.54,2.39,-1.63
+lal-sas-2026-11-27,0.6,3,5:30,3,home,-10,Julian Champagnie makes 23-foot three point jumper (Dylan Ha,0.0546,0.37,0.0,0.41,0.3915,1196.2,468.33,19.94,23.11
+lal-sas-2026-11-27,0.6,3,3:47,2,away,7,Luka Doncic makes 14-foot jumper,0.0341,0.59,0.0,0.61,0.6082,1496.1,909.98,24.96,22.6
+lal-sas-2026-11-27,0.6,3,2:10,2,home,-9,De'Aaron Fox makes two point shot (Dylan Harper assists),0.0346,0.36,0.0,0.38,0.3723,1513.9,563.63,24.76,27.9
+lal-sas-2026-11-27,0.6,3,2:05,2,home,-7,Victor Wembanyama makes two point shot,0.0366,0.41,0.0,0.43,0.4198,50.5,21.19,0.87,0.94
+lal-sas-2026-11-27,0.6,3,38.1,2,home,-5,De'Aaron Fox makes 7-foot driving floating jump shot,0.0394,0.49,0.0,0.51,0.48,1.2,0.59,0.03,0.01
+lal-sas-2026-11-27,0.6,4,10:07,2,away,-4,Collin Sexton makes 7-foot pullup jump shot,0.0367,0.26,0.01,0.28,0.28,68.5,19.17,0.97,1.5
+lal-sas-2026-11-27,0.6,4,9:45,3,home,1,Carter Bryant makes 24-foot running pullup jump shot (Stepho,0.0672,0.66,0.0,0.71,0.6641,68.0,45.16,1.07,3.86
+lal-sas-2026-11-27,0.6,4,9:29,2,away,-4,Austin Reaves makes 15-foot pullup jump shot,0.0393,0.28,0.0,0.3,0.2804,895.0,250.94,12.64,22.33
+lal-sas-2026-11-27,0.6,4,7:52,3,home,2,Stephon Castle makes 26-foot three point jumper (Julian Cham,0.0722,0.68,0.0,0.73,0.6884,884.5,608.87,13.29,56.17
+lal-sas-2026-11-27,0.6,4,7:19,3,home,5,Stephon Castle makes 26-foot three point jumper (Luke Kornet,0.0576,0.8,-0.01,0.84,0.7995,10.9,8.71,0.13,0.5
+lal-sas-2026-11-27,0.6,4,7:03,3,away,-8,Quentin Grimes makes 24-foot three point jumper (Luka Doncic,0.0571,0.15,0.0,0.19,0.1662,6494.5,1079.26,62.94,124.23
+lal-sas-2026-11-27,0.6,4,6:29,2,away,-5,Luka Doncic makes 13-foot fade away jump shot,0.0444,0.24,0.0,0.27,0.2455,3003.3,737.33,38.94,92.66
+lal-sas-2026-11-27,0.6,4,5:43,2,home,3,Victor Wembanyama makes 1-foot driving dunk (Stephon Castle ,0.0468,0.73,0.0,0.76,0.73,6849.3,5000.0,94.5,251.17
+lal-sas-2026-11-27,0.6,4,4:47,3,home,5,Devin Vassell makes 24-foot three point jumper (De'Aaron Fox,0.0612,0.83,0.0,0.87,0.8471,1601.4,1356.6,14.5,62.13
+lal-sas-2026-11-27,0.6,4,4:28,3,away,-8,Austin Reaves makes 25-foot three point step back jumpshot (,0.0605,0.11,0.0,0.15,0.131,2393.9,313.69,19.03,62.28
+lal-sas-2026-11-27,0.6,4,3:17,3,away,-5,Austin Reaves makes 29-foot three point jumper (Luka Doncic ,0.1012,0.2,0.0,0.27,0.2449,1388.4,339.97,17.94,58.62
+lal-sas-2026-11-27,0.6,4,2:36,2,home,4,Dylan Harper makes 4-foot running pullup jump shot (Stephon ,0.0484,0.84,0.0,0.87,0.8532,1302.2,1110.98,11.41,30.06
+lal-sas-2026-11-27,0.6,4,2:19,2,away,-6,Luka Doncic makes 7-foot driving floating jump shot,0.0482,0.11,0.0,0.14,0.1183,445.6,52.69,3.25,10.28
+lal-sas-2026-11-27,0.6,4,1:52,2,away,-4,Austin Reaves makes 5-foot running pullup jump shot,0.0784,0.2,0.0,0.25,0.2034,5927.8,1205.43,67.16,219.85
+lal-sas-2026-11-27,0.6,4,1:26,2,home,2,Victor Wembanyama makes tip shot,0.0653,0.83,0.0,0.87,0.8341,1808.6,1508.59,17.51,-34.02
+lal-sas-2026-11-27,0.6,4,1:17,2,away,-4,Luka Doncic makes 6-foot pullup jump shot,0.0854,0.16,0.02,0.22,0.2054,898.8,184.61,10.27,7.34
+lal-sas-2026-11-27,0.6,4,43.4,3,home,3,Stephon Castle makes 25-foot three point step back jumpshot,0.0862,0.9,0.0,0.96,0.925,5405.5,5000.0,26.21,324.34
+mem-min-2026-11-27,0.2,1,10:36,2,away,2,Cedric Coward makes 8-foot pullup jump shot,0.0205,0.47,0.0,0.48,0.48,1484.3,712.48,25.94,-11.1
+mem-min-2026-11-27,0.2,1,10:17,3,home,-4,Ayo Dosunmu makes 23-foot three point step back jumpshot,0.0348,0.51,0.0,0.53,0.5222,1655.8,864.61,28.92,17.17
+mem-min-2026-11-27,0.2,1,9:55,2,away,1,Zach Edey makes two point shot,0.0206,0.46,0.0,0.47,0.47,0.2,0.1,0.01,-0.01
+mem-min-2026-11-27,0.2,1,8:27,2,home,-3,Jaden McDaniels makes running dunk (Terrence Shannon Jr. ass,0.021,0.52,0.0,0.53,0.53,25.9,13.73,0.46,0.06
+mem-min-2026-11-27,0.2,1,8:14,3,away,1,Ty Jerome makes 30-foot three pointer,0.0356,0.49,0.0,0.51,0.4793,12.4,5.96,0.22,-0.09
+mem-min-2026-11-27,0.2,1,7:01,3,home,-4,Ayo Dosunmu makes 25-foot three point jumper (Terrence Shann,0.0361,0.51,0.0,0.53,0.5279,1747.7,922.62,30.49,-0.61
+mem-min-2026-11-27,0.2,1,5:32,2,away,0,Javon Small makes 13-foot two point shot,0.0216,0.44,0.0,0.45,0.45,0.5,0.23,0.01,-0.0
+mem-min-2026-11-27,0.2,1,5:04,2,home,-2,Jonathan Kuminga makes driving layup (Bones Hyland assists),0.0217,0.54,0.0,0.55,0.55,2.5,1.38,0.05,-0.02
+mem-min-2026-11-27,0.2,1,4:50,3,away,0,Javon Small makes 25-foot three point step back jumpshot (Qu,0.037,0.46,0.0,0.48,0.4777,1041.6,497.56,18.2,-15.78
+mem-min-2026-11-27,0.2,1,4:35,2,home,-3,Jonathan Kuminga makes driving layup (Rudy Gobert assists),0.0219,0.52,0.0,0.53,0.5202,97.7,50.8,1.71,-0.26
+mem-min-2026-11-27,0.2,1,4:22,3,away,1,Javon Small makes 25-foot three point jumper (Cam Spencer as,0.0373,0.47,0.0,0.49,0.4758,58.8,28.0,1.03,0.69
+mem-min-2026-11-27,0.2,1,4:08,3,home,-4,Bones Hyland makes 28-foot three pointer,0.0374,0.5,0.0,0.52,0.5103,1567.0,799.72,27.4,11.24
+mem-min-2026-11-27,0.2,1,3:47,2,away,1,Javon Small makes 2-foot layup (Quinten Post assists),0.0222,0.47,0.0,0.48,0.4766,12.5,5.96,0.22,0.01
+mem-min-2026-11-27,0.2,1,3:01,2,home,-7,Joan Beringer makes two point shot,0.0223,0.46,0.0,0.47,0.4587,317.5,145.66,5.52,-9.88
+mem-min-2026-11-27,0.2,1,2:18,3,away,5,Cam Spencer makes 25-foot three point jumper (Cedric Coward ,0.0377,0.56,0.0,0.58,0.5747,1008.2,579.48,17.25,-1.86
+mem-min-2026-11-27,0.2,1,1:45,3,away,8,Javon Small makes 25-foot three point jumper (Lawson Loverin,0.0364,0.62,0.0,0.64,0.6262,259.8,162.65,4.26,3.23
+mem-min-2026-11-27,0.2,1,34.1,3,home,-8,Trey Lyles makes 24-foot three point jumper (Bones Hyland as,0.0381,0.39,0.0,0.41,0.3936,7.2,2.85,0.13,0.17
+mem-min-2026-11-27,0.2,2,11:47,2,away,7,Ty Jerome makes driving layup,0.0227,0.59,0.0,0.6,0.599,5.3,3.2,0.09,-0.03
+mem-min-2026-11-27,0.2,2,11:07,2,home,-11,Terrence Shannon Jr. makes 10-foot driving floating jump sho,0.0221,0.35,0.0,0.36,0.3504,38.7,13.58,0.62,-0.05
+mem-min-2026-11-27,0.2,2,10:54,2,away,9,Ty Jerome makes driving layup,0.0219,0.66,0.0,0.67,0.6441,1.5,0.96,0.03,-0.01
+mem-min-2026-11-27,0.2,2,10:25,3,away,9,Ty Jerome makes 25-foot three pointer,0.0374,0.64,0.0,0.66,0.6522,2.8,1.84,0.05,0.0
+mem-min-2026-11-27,0.2,2,8:59,2,away,11,Ty Jerome makes 12-foot two point shot,0.0214,0.69,0.0,0.7,0.69,254.4,175.56,3.81,-1.27
+mem-min-2026-11-27,0.2,2,8:27,2,home,-12,Ayo Dosunmu makes running layup,0.0216,0.3,0.0,0.31,0.3046,10.9,3.33,0.17,0.06
+mem-min-2026-11-27,0.2,2,7:45,2,home,-10,Rudy Gobert makes alley oop layup (Ayo Dosunmu assists),0.0235,0.36,0.0,0.37,0.36,64.6,23.27,1.05,-0.4
+mem-min-2026-11-27,0.2,2,7:32,2,away,8,Javon Small makes 21-foot step back jumpshot,0.0231,0.65,0.0,0.66,0.64,40.4,25.85,0.66,-0.66
+mem-min-2026-11-27,0.2,2,7:11,2,home,-10,Jonathan Kuminga makes driving layup (Ayo Dosunmu assists),0.0238,0.36,0.0,0.37,0.36,28.1,10.13,0.46,-0.18
+mem-min-2026-11-27,0.2,2,6:58,2,away,8,Javon Small makes driving layup,0.0235,0.64,0.0,0.65,0.6454,1.3,0.85,0.03,-0.02
+mem-min-2026-11-27,0.2,2,5:52,3,away,9,Quinten Post makes 23-foot three point jumper (Javon Small a,0.0394,0.65,0.0,0.67,0.6644,1.3,0.89,0.03,0.01
+mem-min-2026-11-27,0.2,2,5:32,3,home,-12,Bones Hyland makes 27-foot three point jumper (Ayo Dosunmu a,0.0393,0.31,0.0,0.33,0.3107,43.0,13.36,0.65,1.04
+mem-min-2026-11-27,0.2,2,3:52,2,home,-10,Bones Hyland makes 1-foot two point shot,0.0242,0.33,0.0,0.34,0.3303,19.6,6.47,0.31,-0.02
+mem-min-2026-11-27,0.2,2,3:41,2,away,8,Cedric Coward makes driving layup,0.0243,0.66,0.0,0.67,0.6608,1.9,1.27,0.04,-0.02
+mem-min-2026-11-27,0.2,2,3:20,2,home,-10,Ayo Dosunmu makes two point shot,0.0245,0.33,0.0,0.34,0.3302,211.9,69.97,3.29,-0.16
+mem-min-2026-11-27,0.2,2,2:57,2,away,8,Cam Spencer makes 13-foot fade away jump shot,0.0246,0.66,0.0,0.67,0.6601,88.6,58.48,1.4,-0.52
+mem-min-2026-11-27,0.2,2,1:59,2,away,10,Lawson Lovering makes 11-foot floating jump shot (Kris Murra,0.0233,0.71,0.0,0.72,0.71,1329.9,944.24,19.17,4.1
+mem-min-2026-11-27,0.2,2,1:30,2,away,12,Cam Spencer makes 8-foot fade away jump shot (Jaylen Wells a,0.0216,0.75,0.0,0.76,0.76,0.9,0.66,0.02,0.0
+mem-min-2026-11-27,0.2,2,29.8,3,home,-14,Ayo Dosunmu makes 27-foot three point jumper (Jonathan Kumin,0.0367,0.22,0.0,0.24,0.2398,161.5,38.73,2.07,0.38
+mem-min-2026-11-27,0.2,2,11.5,2,away,11,Cedric Coward makes driving layup,0.0224,0.75,0.0,0.76,0.7591,9.1,6.93,0.12,-0.11
+mem-min-2026-11-27,0.2,2,1.1,2,home,-13,Ayo Dosunmu makes 1-foot two point shot,0.0231,0.24,0.0,0.25,0.24,875.2,210.06,11.18,-2.43
+mem-min-2026-11-27,0.2,3,11:32,2,home,-11,Terrence Shannon Jr. makes 9-foot driving floating jump shot,0.0247,0.28,0.0,0.29,0.28,1121.5,314.07,15.83,17.4
+mem-min-2026-11-27,0.2,3,11:05,2,away,9,Ty Jerome makes 10-foot fade away jump shot,0.0253,0.69,0.0,0.7,0.7,0.5,0.37,0.01,-0.0
+mem-min-2026-11-27,0.2,3,10:31,2,away,11,Cedric Coward makes 9-foot driving floating jump shot,0.0232,0.75,0.0,0.76,0.75,3700.9,2775.65,48.58,-2.32
+mem-min-2026-11-27,0.2,3,10:08,2,home,-13,Jaden McDaniels makes 6-foot two point shot (Ayo Dosunmu ass,0.0233,0.23,0.0,0.24,0.2307,1924.7,444.01,23.92,37.82
+mem-min-2026-11-27,0.2,3,9:32,2,home,-10,Ayo Dosunmu makes layup (Rudy Gobert assists),0.027,0.31,0.0,0.33,0.31,131.6,40.78,1.97,-3.94
+mem-min-2026-11-27,0.2,3,9:27,2,away,8,Ty Jerome makes 13-foot step back jumpshot,0.026,0.7,0.0,0.71,0.6914,377.8,261.21,5.65,1.38
+mem-min-2026-11-27,0.2,3,9:06,2,home,-10,Rudy Gobert makes 1-foot dunk,0.0265,0.29,0.0,0.3,0.2904,545.2,158.32,7.87,5.92
+mem-min-2026-11-27,0.2,3,8:41,3,home,-8,Jaden McDaniels makes 24-foot three point jumper (Ayo Dosunm,0.0493,0.35,0.0,0.38,0.3606,238.1,85.87,3.85,4.34
+mem-min-2026-11-27,0.2,3,8:23,2,away,5,Cedric Coward makes 4-foot driving floating jump shot,0.0296,0.61,0.0,0.63,0.6124,0.8,0.51,0.02,-0.01
+mem-min-2026-11-27,0.2,3,8:00,2,home,-7,Jonathan Kuminga makes 1-foot dunk (Terrence Shannon Jr. ass,0.0298,0.36,0.0,0.38,0.3601,87.3,31.43,1.41,0.82
+mem-min-2026-11-27,0.2,3,7:29,2,home,-5,Terrence Shannon Jr. makes 2-foot two point shot (Rudy Gober,0.0313,0.42,0.0,0.44,0.4376,624.2,273.13,10.76,-1.46
+mem-min-2026-11-27,0.2,3,6:10,3,home,-3,Ayo Dosunmu makes 28-foot three pointer (Rudy Gobert assists,0.0556,0.49,0.0,0.53,0.5159,256.7,132.45,4.49,1.68
+mem-min-2026-11-27,0.2,3,5:42,2,home,0,Jonathan Kuminga makes layup (Terrence Shannon Jr. assists),0.0326,0.57,0.0,0.59,0.5719,507.4,290.15,8.7,3.03
+mem-min-2026-11-27,0.2,3,5:17,3,away,-2,Jaylen Wells makes 23-foot three point jumper,0.0559,0.4,0.0,0.44,0.4051,125.2,50.7,2.12,5.4
+mem-min-2026-11-27,0.2,3,4:09,2,home,0,Jaden McDaniels makes 8-foot pullup jump shot,0.0337,0.59,0.0,0.61,0.5919,1299.8,769.26,21.98,17.44
+mem-min-2026-11-27,0.2,3,3:38,2,home,2,Jonathan Kuminga makes 1-foot running dunk (Jaden McDaniels ,0.033,0.63,0.01,0.65,0.65,602.0,391.33,9.59,12.06
+mem-min-2026-11-27,0.2,3,1:59,2,away,-4,Kris Murray makes running layup (Cedric Coward assists),0.0345,0.33,0.0,0.35,0.34,196.5,66.8,3.09,0.84
+mem-min-2026-11-27,0.2,3,1:42,2,away,-2,Taylor Hendricks makes 1-foot running dunk (Kris Murray assi,0.0372,0.41,0.0,0.43,0.4244,0.4,0.18,0.01,-0.0
+mem-min-2026-11-27,0.2,3,1:15,2,home,0,Jaden McDaniels makes 16-foot pullup jump shot (Bones Hyland,0.0378,0.56,0.0,0.58,0.5645,65.7,37.1,1.14,1.57
+mem-min-2026-11-27,0.2,3,1:01,2,away,-2,Cam Spencer makes driving layup,0.0379,0.4,0.0,0.42,0.4178,1.4,0.6,0.03,-0.02
+mem-min-2026-11-27,0.2,3,53.7,3,home,0,Bones Hyland makes 28-foot three point jumper (Jaden McDanie,0.0642,0.56,0.0,0.6,0.5734,118.9,68.15,2.04,4.09
+mem-min-2026-11-27,0.2,3,16.6,2,away,-3,Cedric Coward makes 5-foot driving floating jump shot,0.0384,0.37,0.0,0.39,0.3896,20.1,7.82,0.34,0.38
+mem-min-2026-11-27,0.2,3,14.0,2,away,-1,Cedric Coward makes layup,0.04,0.47,0.0,0.49,0.46,1000.0,460.0,17.39,-9.89
+mem-min-2026-11-27,0.2,4,11:27,3,away,1,Cam Spencer makes 23-foot three point jumper (Ty Jerome assi,0.0696,0.52,0.0,0.57,0.5511,1032.0,568.71,17.86,27.45
+mem-min-2026-11-27,0.2,4,10:46,2,away,4,Kris Murray makes running layup,0.0409,0.6,0.0,0.63,0.6215,0.7,0.44,0.02,0.0
+mem-min-2026-11-27,0.2,4,9:47,2,home,-6,Rudy Gobert makes 1-foot dunk (Trey Lyles assists),0.0387,0.3,0.0,0.32,0.306,186.5,57.05,2.78,4.68
+mem-min-2026-11-27,0.2,4,9:33,2,away,4,Cam Spencer makes 9-foot pullup jump shot (Ty Jerome assists,0.0406,0.66,0.0,0.69,0.6865,291.0,199.79,4.39,3.9
+mem-min-2026-11-27,0.2,4,9:12,2,home,-6,Terrence Shannon Jr. makes driving layup (Rudy Gobert assist,0.0406,0.29,0.0,0.32,0.3054,576.6,176.1,8.57,8.5
+mem-min-2026-11-27,0.2,4,8:44,2,away,4,Zach Edey makes 1-foot dunk (Cam Spencer assists),0.0424,0.66,0.0,0.69,0.6777,2026.6,1373.39,30.98,64.94
+mem-min-2026-11-27,0.2,4,8:21,2,home,-6,Terrence Shannon Jr. makes 4-foot driving floating jump shot,0.042,0.28,0.0,0.31,0.2881,631.0,181.79,9.06,11.08
+mem-min-2026-11-27,0.2,4,8:07,3,away,4,Olivier-Maxence Prosper makes 24-foot three point jumper (Ca,0.0706,0.68,0.0,0.73,0.7134,154.8,110.4,2.22,6.54
+mem-min-2026-11-27,0.2,4,7:01,2,away,7,Cam Spencer makes 12-foot step back jumpshot,0.0321,0.83,0.0,0.85,0.8405,2286.9,1922.24,21.46,23.06
+mem-min-2026-11-27,0.2,4,6:34,3,away,9,Cedric Coward makes 24-foot running jump shot (Jaylen Wells ,0.0363,0.9,0.0,0.92,0.904,478.7,432.74,2.91,17.48
+mem-min-2026-11-27,0.2,4,6:18,2,home,-12,Jonathan Kuminga makes 1-foot driving dunk,0.0174,0.06,0.0,0.07,0.0612,2825.0,172.77,11.36,-0.51
+mem-min-2026-11-27,0.2,4,5:34,2,away,10,Taylor Hendricks makes 1-foot two point shot (Cam Spencer as,0.0168,0.95,0.0,0.96,0.9409,297.4,279.88,1.16,3.8
+mem-min-2026-11-27,0.6,1,10:36,2,away,2,Cedric Coward makes 8-foot pullup jump shot,0.0205,0.47,0.0,0.48,0.48,1484.3,712.48,25.94,-11.1
+mem-min-2026-11-27,0.6,1,10:17,3,home,-4,Ayo Dosunmu makes 23-foot three point step back jumpshot,0.0348,0.51,0.0,0.53,0.5222,1655.8,864.61,28.92,17.17
+mem-min-2026-11-27,0.6,1,9:55,2,away,1,Zach Edey makes two point shot,0.0206,0.46,0.0,0.47,0.47,0.2,0.1,0.01,-0.01
+mem-min-2026-11-27,0.6,1,8:27,2,home,-3,Jaden McDaniels makes running dunk (Terrence Shannon Jr. ass,0.021,0.52,0.0,0.53,0.53,25.9,13.73,0.46,0.06
+mem-min-2026-11-27,0.6,1,8:14,3,away,1,Ty Jerome makes 30-foot three pointer,0.0356,0.49,0.0,0.51,0.4793,12.4,5.96,0.22,-0.09
+mem-min-2026-11-27,0.6,1,7:01,3,home,-4,Ayo Dosunmu makes 25-foot three point jumper (Terrence Shann,0.0361,0.51,0.0,0.53,0.5279,1747.7,922.62,30.49,-0.61
+mem-min-2026-11-27,0.6,1,5:32,2,away,0,Javon Small makes 13-foot two point shot,0.0216,0.44,0.0,0.45,0.45,0.5,0.23,0.01,-0.0
+mem-min-2026-11-27,0.6,1,5:04,2,home,-2,Jonathan Kuminga makes driving layup (Bones Hyland assists),0.0217,0.54,0.0,0.55,0.55,2.5,1.38,0.05,-0.02
+mem-min-2026-11-27,0.6,1,4:50,3,away,0,Javon Small makes 25-foot three point step back jumpshot (Qu,0.037,0.46,0.0,0.48,0.4777,1041.6,497.56,18.2,-15.78
+mem-min-2026-11-27,0.6,1,4:35,2,home,-3,Jonathan Kuminga makes driving layup (Rudy Gobert assists),0.0219,0.52,0.0,0.53,0.5202,97.7,50.8,1.71,-0.26
+mem-min-2026-11-27,0.6,1,4:22,3,away,1,Javon Small makes 25-foot three point jumper (Cam Spencer as,0.0373,0.47,0.0,0.49,0.4758,58.8,28.0,1.03,0.69
+mem-min-2026-11-27,0.6,1,4:08,3,home,-4,Bones Hyland makes 28-foot three pointer,0.0374,0.5,0.0,0.52,0.5103,1567.0,799.72,27.4,11.24
+mem-min-2026-11-27,0.6,1,3:47,2,away,1,Javon Small makes 2-foot layup (Quinten Post assists),0.0222,0.47,0.0,0.48,0.4766,12.5,5.96,0.22,0.01
+mem-min-2026-11-27,0.6,1,3:01,2,home,-7,Joan Beringer makes two point shot,0.0223,0.46,-0.01,0.47,0.4594,296.4,136.15,5.16,-9.42
+mem-min-2026-11-27,0.6,1,2:18,3,away,5,Cam Spencer makes 25-foot three point jumper (Cedric Coward ,0.0377,0.56,0.0,0.58,0.5747,1008.2,579.48,17.25,-1.86
+mem-min-2026-11-27,0.6,1,1:45,3,away,8,Javon Small makes 25-foot three point jumper (Lawson Loverin,0.0364,0.62,0.0,0.64,0.6262,259.8,162.65,4.26,3.23
+mem-min-2026-11-27,0.6,1,34.1,3,home,-8,Trey Lyles makes 24-foot three point jumper (Bones Hyland as,0.0381,0.39,0.0,0.41,0.3936,7.2,2.85,0.13,0.17
+mem-min-2026-11-27,0.6,2,11:47,2,away,7,Ty Jerome makes driving layup,0.0227,0.59,0.0,0.6,0.599,5.3,3.2,0.09,-0.0
+mem-min-2026-11-27,0.6,2,11:07,2,home,-11,Terrence Shannon Jr. makes 10-foot driving floating jump sho,0.0221,0.35,0.0,0.36,0.3504,38.7,13.58,0.62,-0.25
+mem-min-2026-11-27,0.6,2,10:54,2,away,9,Ty Jerome makes driving layup,0.0219,0.66,0.0,0.67,0.6441,1.5,0.96,0.03,-0.01
+mem-min-2026-11-27,0.6,2,10:25,3,away,9,Ty Jerome makes 25-foot three pointer,0.0374,0.64,0.0,0.66,0.6522,2.8,1.84,0.05,0.0
+mem-min-2026-11-27,0.6,2,8:59,2,away,11,Ty Jerome makes 12-foot two point shot,0.0214,0.69,0.0,0.7,0.69,254.4,175.56,3.81,-1.27
+mem-min-2026-11-27,0.6,2,8:27,2,home,-12,Ayo Dosunmu makes running layup,0.0216,0.3,0.0,0.31,0.3092,5.4,1.68,0.09,0.05
+mem-min-2026-11-27,0.6,2,7:45,2,home,-10,Rudy Gobert makes alley oop layup (Ayo Dosunmu assists),0.0235,0.36,0.0,0.37,0.361,12.8,4.6,0.21,-0.1
+mem-min-2026-11-27,0.6,2,7:32,2,away,8,Javon Small makes 21-foot step back jumpshot,0.0231,0.65,0.0,0.66,0.64,40.4,25.85,0.66,-0.66
+mem-min-2026-11-27,0.6,2,7:11,2,home,-10,Jonathan Kuminga makes driving layup (Ayo Dosunmu assists),0.0238,0.36,0.0,0.37,0.36,28.1,10.13,0.46,-0.18
+mem-min-2026-11-27,0.6,2,6:58,2,away,8,Javon Small makes driving layup,0.0235,0.64,0.0,0.65,0.6454,1.3,0.85,0.03,-0.02
+mem-min-2026-11-27,0.6,2,5:52,3,away,9,Quinten Post makes 23-foot three point jumper (Javon Small a,0.0394,0.65,0.0,0.67,0.6644,1.3,0.89,0.03,0.01
+mem-min-2026-11-27,0.6,2,5:32,3,home,-12,Bones Hyland makes 27-foot three point jumper (Ayo Dosunmu a,0.0393,0.31,0.0,0.33,0.3107,43.0,13.36,0.65,0.61
+mem-min-2026-11-27,0.6,2,3:52,2,home,-10,Bones Hyland makes 1-foot two point shot,0.0242,0.33,0.0,0.34,0.3303,19.6,6.47,0.31,-0.02
+mem-min-2026-11-27,0.6,2,3:41,2,away,8,Cedric Coward makes driving layup,0.0243,0.66,0.0,0.67,0.6608,1.9,1.27,0.04,-0.02
+mem-min-2026-11-27,0.6,2,3:20,2,home,-10,Ayo Dosunmu makes two point shot,0.0245,0.33,0.0,0.34,0.3302,211.9,69.97,3.29,-0.16
+mem-min-2026-11-27,0.6,2,2:57,2,away,8,Cam Spencer makes 13-foot fade away jump shot,0.0246,0.66,0.0,0.67,0.6601,88.6,58.48,1.4,-0.52
+mem-min-2026-11-27,0.6,2,1:59,2,away,10,Lawson Lovering makes 11-foot floating jump shot (Kris Murra,0.0233,0.71,0.0,0.72,0.71,1329.9,944.24,19.17,4.1
+mem-min-2026-11-27,0.6,2,1:30,2,away,12,Cam Spencer makes 8-foot fade away jump shot (Jaylen Wells a,0.0216,0.75,0.0,0.76,0.76,0.9,0.66,0.02,0.0
+mem-min-2026-11-27,0.6,2,29.8,3,home,-14,Ayo Dosunmu makes 27-foot three point jumper (Jonathan Kumin,0.0367,0.22,0.0,0.24,0.2399,160.5,38.51,2.05,0.37
+mem-min-2026-11-27,0.6,2,11.5,2,away,11,Cedric Coward makes driving layup,0.0224,0.75,0.0,0.76,0.7591,9.1,6.93,0.12,-0.11
+mem-min-2026-11-27,0.6,2,1.1,2,home,-13,Ayo Dosunmu makes 1-foot two point shot,0.0231,0.24,0.0,0.25,0.24,873.2,209.58,11.15,-2.42
+mem-min-2026-11-27,0.6,3,11:32,2,home,-11,Terrence Shannon Jr. makes 9-foot driving floating jump shot,0.0247,0.28,0.0,0.29,0.28,1121.5,314.07,15.83,17.73
+mem-min-2026-11-27,0.6,3,11:05,2,away,9,Ty Jerome makes 10-foot fade away jump shot,0.0253,0.69,0.0,0.7,0.7,0.5,0.37,0.01,-0.0
+mem-min-2026-11-27,0.6,3,10:31,2,away,11,Cedric Coward makes 9-foot driving floating jump shot,0.0232,0.75,0.0,0.76,0.75,3701.1,2775.86,48.58,6.93
+mem-min-2026-11-27,0.6,3,10:08,2,home,-13,Jaden McDaniels makes 6-foot two point shot (Ayo Dosunmu ass,0.0233,0.23,0.0,0.24,0.2307,1924.7,444.01,23.92,37.23
+mem-min-2026-11-27,0.6,3,9:32,2,home,-10,Ayo Dosunmu makes layup (Rudy Gobert assists),0.027,0.31,0.0,0.33,0.31,124.0,38.45,1.86,-3.72
+mem-min-2026-11-27,0.6,3,9:27,2,away,8,Ty Jerome makes 13-foot step back jumpshot,0.026,0.7,0.0,0.71,0.6914,377.8,261.21,5.65,1.38
+mem-min-2026-11-27,0.6,3,9:06,2,home,-10,Rudy Gobert makes 1-foot dunk,0.0265,0.29,0.02,0.3,0.2898,514.9,149.23,7.42,5.92
+mem-min-2026-11-27,0.6,3,8:41,3,home,-8,Jaden McDaniels makes 24-foot three point jumper (Ayo Dosunm,0.0493,0.35,0.0,0.38,0.3623,260.9,94.53,4.22,4.31
+mem-min-2026-11-27,0.6,3,8:23,2,away,5,Cedric Coward makes 4-foot driving floating jump shot,0.0296,0.61,0.0,0.63,0.6124,0.8,0.51,0.02,-0.01
+mem-min-2026-11-27,0.6,3,8:00,2,home,-7,Jonathan Kuminga makes 1-foot dunk (Terrence Shannon Jr. ass,0.0298,0.36,0.0,0.38,0.3601,87.3,31.43,1.41,0.82
+mem-min-2026-11-27,0.6,3,7:29,2,home,-5,Terrence Shannon Jr. makes 2-foot two point shot (Rudy Gober,0.0313,0.42,0.0,0.44,0.4376,624.2,273.13,10.76,0.1
+mem-min-2026-11-27,0.6,3,6:10,3,home,-3,Ayo Dosunmu makes 28-foot three pointer (Rudy Gobert assists,0.0556,0.49,0.0,0.53,0.5159,256.7,132.45,4.49,2.97
+mem-min-2026-11-27,0.6,3,5:42,2,home,0,Jonathan Kuminga makes layup (Terrence Shannon Jr. assists),0.0326,0.57,0.0,0.59,0.5719,507.4,290.15,8.7,3.03
+mem-min-2026-11-27,0.6,3,5:17,3,away,-2,Jaylen Wells makes 23-foot three point jumper,0.0559,0.4,0.0,0.44,0.4051,125.2,50.7,2.12,5.4
+mem-min-2026-11-27,0.6,3,4:09,2,home,0,Jaden McDaniels makes 8-foot pullup jump shot,0.0337,0.59,0.0,0.61,0.5919,1295.6,766.84,21.91,17.41
+mem-min-2026-11-27,0.6,3,3:38,2,home,2,Jonathan Kuminga makes 1-foot running dunk (Jaden McDaniels ,0.033,0.63,0.01,0.65,0.65,602.0,391.33,9.59,12.06
+mem-min-2026-11-27,0.6,3,1:59,2,away,-4,Kris Murray makes running layup (Cedric Coward assists),0.0345,0.33,0.0,0.35,0.34,196.5,66.8,3.09,0.84
+mem-min-2026-11-27,0.6,3,1:42,2,away,-2,Taylor Hendricks makes 1-foot running dunk (Kris Murray assi,0.0372,0.41,0.0,0.43,0.4244,0.4,0.18,0.01,-0.0
+mem-min-2026-11-27,0.6,3,1:15,2,home,0,Jaden McDaniels makes 16-foot pullup jump shot (Bones Hyland,0.0378,0.56,0.0,0.58,0.5645,65.7,37.1,1.14,1.57
+mem-min-2026-11-27,0.6,3,1:01,2,away,-2,Cam Spencer makes driving layup,0.0379,0.4,0.0,0.42,0.4178,1.4,0.6,0.03,-0.02
+mem-min-2026-11-27,0.6,3,53.7,3,home,0,Bones Hyland makes 28-foot three point jumper (Jaden McDanie,0.0642,0.56,0.0,0.6,0.5734,118.9,68.15,2.04,4.09
+mem-min-2026-11-27,0.6,3,16.6,2,away,-3,Cedric Coward makes 5-foot driving floating jump shot,0.0384,0.37,0.0,0.39,0.3896,20.1,7.82,0.34,0.38
+mem-min-2026-11-27,0.6,3,14.0,2,away,-1,Cedric Coward makes layup,0.04,0.47,-0.01,0.49,0.45,692.7,311.72,12.01,-1.62
+mem-min-2026-11-27,0.6,4,11:27,3,away,1,Cam Spencer makes 23-foot three point jumper (Ty Jerome assi,0.0696,0.52,0.0,0.57,0.5511,1032.0,568.71,17.86,27.45
+mem-min-2026-11-27,0.6,4,10:46,2,away,4,Kris Murray makes running layup,0.0409,0.6,0.0,0.63,0.6215,0.7,0.44,0.02,0.0
+mem-min-2026-11-27,0.6,4,9:47,2,home,-6,Rudy Gobert makes 1-foot dunk (Trey Lyles assists),0.0387,0.3,0.0,0.32,0.3062,178.5,54.67,2.66,4.43
+mem-min-2026-11-27,0.6,4,9:33,2,away,4,Cam Spencer makes 9-foot pullup jump shot (Ty Jerome assists,0.0406,0.66,0.0,0.69,0.6865,291.0,199.79,4.39,3.9
+mem-min-2026-11-27,0.6,4,9:12,2,home,-6,Terrence Shannon Jr. makes driving layup (Rudy Gobert assist,0.0406,0.29,0.0,0.32,0.3084,481.4,148.48,7.19,5.59
+mem-min-2026-11-27,0.6,4,8:44,2,away,4,Zach Edey makes 1-foot dunk (Cam Spencer assists),0.0424,0.66,0.0,0.69,0.6777,2026.6,1373.39,30.98,64.94
+mem-min-2026-11-27,0.6,4,8:21,2,home,-6,Terrence Shannon Jr. makes 4-foot driving floating jump shot,0.042,0.28,0.0,0.31,0.2881,631.0,181.79,9.06,11.08
+mem-min-2026-11-27,0.6,4,8:07,3,away,4,Olivier-Maxence Prosper makes 24-foot three point jumper (Ca,0.0706,0.68,0.0,0.73,0.7134,154.8,110.4,2.22,6.93
+mem-min-2026-11-27,0.6,4,7:01,2,away,7,Cam Spencer makes 12-foot step back jumpshot,0.0321,0.83,0.0,0.85,0.8405,2286.9,1922.24,21.46,23.06
+mem-min-2026-11-27,0.6,4,6:34,3,away,9,Cedric Coward makes 24-foot running jump shot (Jaylen Wells ,0.0363,0.9,0.0,0.92,0.904,478.7,432.74,2.91,17.48
+mem-min-2026-11-27,0.6,4,6:18,2,home,-12,Jonathan Kuminga makes 1-foot driving dunk,0.0174,0.06,0.0,0.07,0.0622,2202.9,137.12,9.0,-2.93
+mem-min-2026-11-27,0.6,4,5:34,2,away,10,Taylor Hendricks makes 1-foot two point shot (Cam Spencer as,0.0168,0.95,0.0,0.96,0.9409,297.4,279.88,1.16,3.8
+nop-lac-2026-11-27,0.2,1,10:49,2,away,0,Zion Williamson makes 2-foot two point shot (Herbert Jones a,0.0205,0.49,0.0,0.5,0.5,12.0,6.02,0.22,-0.22
+nop-lac-2026-11-27,0.2,1,10:39,2,home,-2,Rui Hachimura makes 16-foot step back jumpshot,0.0205,0.5,0.0,0.51,0.5001,38.0,18.99,0.67,0.08
+nop-lac-2026-11-27,0.2,1,10:06,3,home,0,Darius Garland makes 26-foot three point jumper (Rui Hachimu,0.0348,0.53,0.0,0.55,0.5496,545.9,300.03,9.46,1.65
+nop-lac-2026-11-27,0.2,1,9:35,2,home,3,Derrick Jones Jr. makes 3-foot layup (Darius Garland assists,0.0203,0.58,0.0,0.59,0.5884,4.0,2.33,0.07,-0.02
+nop-lac-2026-11-27,0.2,1,9:00,3,home,5,Rui Hachimura makes 24-foot three point jumper (Darius Garla,0.0335,0.62,0.0,0.64,0.62,631.6,391.61,10.42,2.21
+nop-lac-2026-11-27,0.2,1,8:17,2,home,8,Brandon Ingram makes 13-foot pullup jump shot (Darius Garlan,0.019,0.67,0.0,0.68,0.67,4.0,2.68,0.07,-0.03
+nop-lac-2026-11-27,0.2,1,8:03,2,away,-10,Yves Missi makes 2-foot dunk (Herbert Jones assists),0.0194,0.34,0.0,0.35,0.33,8.0,2.64,0.13,-0.13
+nop-lac-2026-11-27,0.2,1,7:26,2,away,-10,Zion Williamson makes layup (Yves Missi assists),0.0192,0.32,0.0,0.33,0.32,70.5,22.56,1.08,-0.55
+nop-lac-2026-11-27,0.2,1,7:10,3,home,8,Rui Hachimura makes 24-foot three point jumper (Brandon Ingr,0.0321,0.68,0.0,0.7,0.6797,1098.1,746.35,16.74,5.59
+nop-lac-2026-11-27,0.2,1,5:46,2,away,-11,Jeremiah Fears makes 1-foot running dunk (Trendon Watford as,0.0189,0.29,0.0,0.3,0.3,2005.0,601.5,29.48,-29.48
+nop-lac-2026-11-27,0.2,1,5:02,3,home,9,Darius Garland makes 26-foot running pullup jump shot,0.032,0.69,0.0,0.71,0.7,4706.0,3294.08,69.19,-21.99
+nop-lac-2026-11-27,0.2,1,4:43,3,away,-12,Trey Murphy III makes 27-foot three point jumper (Jeremiah F,0.0327,0.31,0.0,0.33,0.29,52.3,15.18,0.76,-0.23
+nop-lac-2026-11-27,0.2,1,4:21,2,away,-9,Derik Queen makes layup (Jeremiah Fears assists),0.02,0.32,0.0,0.33,0.33,7.5,2.48,0.12,-0.01
+nop-lac-2026-11-27,0.2,1,4:03,2,home,7,Yanic Konan Niederhauser makes 1-foot alley oop dunk (Darius,0.0202,0.66,0.0,0.67,0.6673,15.8,10.51,0.25,-0.13
+nop-lac-2026-11-27,0.2,1,3:48,3,away,-9,Trey Murphy III makes 31-foot three point jumper (Jeremiah F,0.0346,0.32,0.0,0.34,0.34,7.5,2.55,0.12,0.11
+nop-lac-2026-11-27,0.2,1,3:30,3,home,6,Max Strus makes 25-foot jump bank shot (Kris Dunn assists),0.0349,0.64,0.0,0.66,0.64,119.6,76.54,1.93,2.39
+nop-lac-2026-11-27,0.2,1,2:21,2,away,-5,Zion Williamson makes 5-foot driving floating jump shot (Der,0.0221,0.4,0.0,0.41,0.41,1.5,0.6,0.03,-0.01
+nop-lac-2026-11-27,0.2,1,1:30,2,away,-3,Zion Williamson makes driving dunk (Saddiq Bey assists),0.0227,0.44,0.0,0.45,0.45,0.1,0.05,0.01,-0.01
+nop-lac-2026-11-27,0.2,1,42.3,3,away,0,Jordan Poole makes 27-foot running jump shot (Derik Queen as,0.0391,0.49,0.0,0.51,0.5099,122.0,62.21,2.14,1.53
+nop-lac-2026-11-27,0.2,2,10:40,3,away,1,Herbert Jones makes 26-foot three point jumper (Zion William,0.0401,0.52,0.0,0.55,0.5414,63.1,34.18,1.1,0.7
+nop-lac-2026-11-27,0.2,2,9:15,3,home,-4,Brook Lopez makes 26-foot three point jumper,0.0409,0.44,0.0,0.47,0.4403,12.4,5.47,0.22,0.15
+nop-lac-2026-11-27,0.2,2,8:52,3,home,-1,Rui Hachimura makes 25-foot running jump shot (Kris Dunn ass,0.0414,0.49,0.0,0.52,0.5,170.8,85.4,2.99,4.7
+nop-lac-2026-11-27,0.2,2,8:28,2,home,2,Brook Lopez makes 3-foot two point shot (Darius Garland assi,0.0239,0.59,0.0,0.6,0.5885,3.5,2.06,0.06,-0.02
+nop-lac-2026-11-27,0.2,2,6:41,2,away,-9,Jordan Poole makes tip shot,0.0217,0.28,0.0,0.29,0.29,0.5,0.15,0.01,-0.0
+nop-lac-2026-11-27,0.2,2,6:30,2,home,7,Darius Garland makes driving layup (Brandon Ingram assists),0.0216,0.73,0.0,0.74,0.7,0.5,0.38,0.01,-0.0
+nop-lac-2026-11-27,0.2,2,5:55,2,away,-9,Trey Murphy III makes running layup (Saddiq Bey assists),0.0215,0.27,0.0,0.28,0.28,0.7,0.2,0.02,-0.01
+nop-lac-2026-11-27,0.2,2,4:08,2,away,-10,Saddiq Bey makes driving layup (Yves Missi assists),0.0217,0.27,0.0,0.28,0.26,0.7,0.18,0.01,-0.0
+nop-lac-2026-11-27,0.2,2,3:45,2,away,-8,Saddiq Bey makes two point shot (Jordan Poole assists),0.0227,0.28,0.0,0.29,0.29,1217.5,353.07,17.55,24.96
+nop-lac-2026-11-27,0.2,2,3:32,2,home,6,Darius Garland makes 15-foot pullup jump shot,0.0237,0.68,0.0,0.69,0.6879,16.8,11.54,0.26,0.11
+nop-lac-2026-11-27,0.2,2,3:09,2,away,-8,Zion Williamson makes 4-foot driving floating jump shot (Jor,0.0237,0.3,0.0,0.31,0.31,0.3,0.11,0.01,-0.01
+nop-lac-2026-11-27,0.2,2,2:51,2,home,6,Brandon Ingram makes 6-foot pullup jump shot (Darius Garland,0.0237,0.69,0.0,0.7,0.69,5.6,3.84,0.09,-0.01
+nop-lac-2026-11-27,0.2,2,2:24,2,away,-8,Zion Williamson makes 4-foot two point shot (Yves Missi assi,0.024,0.3,0.0,0.31,0.3002,59.7,17.92,0.88,-0.29
+nop-lac-2026-11-27,0.2,2,1:52,3,away,-6,Jordan Poole makes 29-foot running jump shot (Zion Williamso,0.0429,0.34,0.0,0.37,0.3558,121.2,43.14,1.95,1.89
+nop-lac-2026-11-27,0.2,2,30.7,2,away,0,Zion Williamson makes driving layup (Yves Missi assists),0.0283,0.5,0.0,0.52,0.52,1320.4,686.59,23.07,-16.47
+nop-lac-2026-11-27,0.2,2,4.4,2,away,2,Saddiq Bey makes driving layup,0.0281,0.56,0.0,0.58,0.58,902.3,523.32,15.39,-6.35
+nop-lac-2026-11-27,0.2,3,11:44,2,away,4,Zion Williamson makes dunk (Herbert Jones assists),0.028,0.58,0.0,0.6,0.5995,262.3,157.25,4.41,-4.28
+nop-lac-2026-11-27,0.2,3,11:27,2,home,-6,Brandon Ingram makes dunk (Rui Hachimura assists),0.0281,0.39,0.0,0.41,0.3973,307.8,122.31,5.16,11.06
+nop-lac-2026-11-27,0.2,3,10:22,3,away,2,Trey Murphy III makes 26-foot three point step back jumpshot,0.0498,0.53,0.0,0.56,0.5486,1391.6,763.37,24.13,-1.27
+nop-lac-2026-11-27,0.2,3,10:10,3,home,-5,Rui Hachimura makes 23-foot three point jumper (Brandon Ingr,0.0501,0.44,0.0,0.47,0.4586,1161.0,532.43,20.17,22.12
+nop-lac-2026-11-27,0.2,3,8:56,2,home,-3,Darius Garland makes tip shot,0.0306,0.52,0.0,0.54,0.52,241.9,125.77,4.23,-5.44
+nop-lac-2026-11-27,0.2,3,8:36,2,away,1,Zion Williamson makes driving dunk,0.0309,0.49,0.0,0.51,0.5,1648.7,824.33,28.86,-20.62
+nop-lac-2026-11-27,0.2,3,8:10,2,away,3,Jeremiah Fears makes running layup,0.0309,0.54,0.01,0.56,0.5593,11.0,6.14,0.19,-0.05
+nop-lac-2026-11-27,0.2,3,6:57,2,home,-7,Derrick Jones Jr. makes 1-foot two point shot (Brook Lopez a,0.031,0.38,0.0,0.4,0.38,325.8,123.8,5.38,1.12
+nop-lac-2026-11-27,0.2,3,6:46,2,away,5,Zion Williamson makes 6-foot two point shot,0.0307,0.61,0.0,0.63,0.6288,1863.1,1171.51,30.45,21.89
+nop-lac-2026-11-27,0.2,3,6:19,2,home,-7,Brandon Ingram makes 15-foot two point shot (Max Strus assis,0.031,0.36,0.0,0.38,0.3769,391.6,147.58,6.44,-5.23
+nop-lac-2026-11-27,0.2,3,5:24,2,home,-5,Derrick Jones Jr. makes 1-foot alley oop dunk (Kris Dunn ass,0.0329,0.42,0.0,0.44,0.4253,3149.0,1339.22,53.88,8.19
+nop-lac-2026-11-27,0.2,3,4:43,2,away,3,Herbert Jones makes driving layup (Trendon Watford assists),0.0336,0.56,0.0,0.58,0.57,103.9,59.21,1.79,0.29
+nop-lac-2026-11-27,0.2,3,4:11,2,home,-5,Kris Dunn makes 2-foot two point shot,0.034,0.4,0.0,0.42,0.4035,71.5,28.84,1.21,1.05
+nop-lac-2026-11-27,0.2,3,3:41,3,home,-3,Max Strus makes 25-foot three point jumper (Isaiah Jackson a,0.0598,0.48,0.0,0.52,0.5077,936.8,475.59,16.37,18.57
+nop-lac-2026-11-27,0.2,3,2:36,2,home,-2,Keaton Wagler makes driving layup,0.0367,0.5,0.0,0.52,0.4991,333.3,166.35,5.83,6.35
+nop-lac-2026-11-27,0.2,3,2:18,2,away,0,Derik Queen makes two point shot,0.037,0.47,0.0,0.49,0.48,95.6,45.9,1.68,0.23
+nop-lac-2026-11-27,0.2,3,2:02,2,home,-2,Isaiah Jackson makes layup (Max Strus assists),0.0374,0.5,0.0,0.52,0.5097,25.2,12.83,0.45,0.19
+nop-lac-2026-11-27,0.2,3,1:30,3,home,-3,Max Strus makes 23-foot three point jumper (Rui Hachimura as,0.0645,0.46,0.0,0.5,0.4913,343.7,168.86,6.01,7.28
+nop-lac-2026-11-27,0.2,3,42.9,2,away,1,Derik Queen makes two point shot (Trendon Watford assists),0.0392,0.52,0.0,0.54,0.5111,39.7,20.31,0.7,1.24
+nop-lac-2026-11-27,0.2,4,10:33,2,home,-3,Isaiah Jackson makes tip shot,0.0429,0.45,0.0,0.48,0.4354,1055.5,459.56,18.16,18.79
+nop-lac-2026-11-27,0.2,4,10:19,2,away,1,Derik Queen makes 4-foot floating jump shot (Saddiq Bey assi,0.0433,0.54,0.0,0.57,0.5311,1295.0,687.73,22.58,21.42
+nop-lac-2026-11-27,0.2,4,9:58,2,home,-3,Isaiah Jackson makes two point shot,0.0441,0.47,0.0,0.5,0.4797,158.9,76.22,2.78,-4.32
+nop-lac-2026-11-27,0.2,4,9:36,2,away,1,Derik Queen makes 1-foot two point shot,0.0448,0.53,0.0,0.56,0.5445,85.6,46.6,1.49,2.04
+nop-lac-2026-11-27,0.2,4,8:28,2,away,2,Zion Williamson makes two point shot,0.0458,0.6,0.0,0.63,0.5876,3887.2,2284.25,65.81,156.07
+nop-lac-2026-11-27,0.2,4,7:58,2,home,-4,Isaiah Jackson makes dunk (Kris Dunn assists),0.0473,0.36,0.0,0.39,0.3874,1785.1,691.46,29.65,1.85
+nop-lac-2026-11-27,0.2,4,7:42,3,away,2,Jordan Poole makes 25-foot three point jumper (Zion Williams,0.08,0.6,0.0,0.65,0.638,34.3,21.89,0.56,1.39
+nop-lac-2026-11-27,0.2,4,6:08,2,away,3,Trey Murphy III makes 6-foot driving floating jump shot,0.0493,0.68,0.0,0.71,0.68,2651.0,1802.72,40.38,65.92
+nop-lac-2026-11-27,0.2,4,5:29,2,away,5,Jeremiah Fears makes driving layup,0.0406,0.8,0.0,0.83,0.8175,72.6,59.33,0.76,0.51
+nop-lac-2026-11-27,0.2,4,5:16,3,home,-7,Derrick Jones Jr. makes 26-foot three point jumper (Darius G,0.0735,0.18,0.0,0.23,0.1983,1372.4,272.11,15.22,48.91
+nop-lac-2026-11-27,0.2,4,3:47,2,away,4,Trey Murphy III makes driving layup,0.0497,0.78,0.0,0.81,0.8041,56.4,45.33,0.63,0.83
+nop-lac-2026-11-27,0.2,4,3:15,2,away,4,Trey Murphy III makes 1-foot dunk (Zion Williamson assists),0.0525,0.79,0.0,0.82,0.8151,876.1,714.15,9.24,26.57
+nop-lac-2026-11-27,0.2,4,2:51,2,home,-6,Darius Garland makes 17-foot pullup jump shot,0.0516,0.15,0.0,0.18,0.1635,3894.8,636.92,37.27,17.44
+nop-lac-2026-11-27,0.2,4,2:21,2,away,4,Jeremiah Fears makes driving layup,0.0527,0.83,0.0,0.86,0.836,239.8,200.46,2.3,9.56
+nop-lac-2026-11-27,0.2,4,42.3,2,away,3,Trey Murphy III makes 5-foot driving floating jump shot (Zio,0.0623,0.89,0.0,0.93,0.9216,994.4,916.46,5.02,18.22
+nop-lac-2026-11-27,0.2,4,34.6,2,home,-5,Brandon Ingram makes driving layup,0.0731,0.06,0.0,0.11,0.0694,1944.7,134.91,8.77,-7.55
+nop-lac-2026-11-27,0.6,1,10:49,2,away,0,Zion Williamson makes 2-foot two point shot (Herbert Jones a,0.0205,0.49,0.0,0.5,0.5,12.0,6.02,0.22,-0.34
+nop-lac-2026-11-27,0.6,1,10:39,2,home,-2,Rui Hachimura makes 16-foot step back jumpshot,0.0205,0.5,0.0,0.51,0.5001,38.0,18.99,0.67,0.08
+nop-lac-2026-11-27,0.6,1,10:06,3,home,0,Darius Garland makes 26-foot three point jumper (Rui Hachimu,0.0348,0.53,0.0,0.55,0.5496,545.9,300.03,9.46,1.65
+nop-lac-2026-11-27,0.6,1,9:35,2,home,3,Derrick Jones Jr. makes 3-foot layup (Darius Garland assists,0.0203,0.58,0.0,0.59,0.59,3.3,1.96,0.06,-0.03
+nop-lac-2026-11-27,0.6,1,9:00,3,home,5,Rui Hachimura makes 24-foot three point jumper (Darius Garla,0.0335,0.62,0.0,0.64,0.62,632.3,392.04,10.43,5.36
+nop-lac-2026-11-27,0.6,1,8:17,2,home,8,Brandon Ingram makes 13-foot pullup jump shot (Darius Garlan,0.019,0.67,0.0,0.68,0.67,4.0,2.68,0.07,-0.03
+nop-lac-2026-11-27,0.6,1,8:03,2,away,-10,Yves Missi makes 2-foot dunk (Herbert Jones assists),0.0194,0.34,0.0,0.35,0.33,8.0,2.64,0.13,-0.13
+nop-lac-2026-11-27,0.6,1,7:26,2,away,-10,Zion Williamson makes layup (Yves Missi assists),0.0192,0.32,0.0,0.33,0.32,70.5,22.56,1.08,-0.55
+nop-lac-2026-11-27,0.6,1,7:10,3,home,8,Rui Hachimura makes 24-foot three point jumper (Brandon Ingr,0.0321,0.68,0.0,0.7,0.6797,1098.1,746.35,16.74,5.59
+nop-lac-2026-11-27,0.6,1,5:46,2,away,-11,Jeremiah Fears makes 1-foot running dunk (Trendon Watford as,0.0189,0.29,0.0,0.3,0.3,2005.0,601.5,29.48,-29.48
+nop-lac-2026-11-27,0.6,1,5:02,3,home,9,Darius Garland makes 26-foot running pullup jump shot,0.032,0.69,0.0,0.71,0.7,4705.8,3294.05,69.18,24.94
+nop-lac-2026-11-27,0.6,1,4:43,3,away,-12,Trey Murphy III makes 27-foot three point jumper (Jeremiah F,0.0327,0.31,0.0,0.33,0.29,52.3,15.18,0.76,-0.23
+nop-lac-2026-11-27,0.6,1,4:21,2,away,-9,Derik Queen makes layup (Jeremiah Fears assists),0.02,0.32,0.0,0.33,0.33,7.5,2.48,0.12,-0.01
+nop-lac-2026-11-27,0.6,1,4:03,2,home,7,Yanic Konan Niederhauser makes 1-foot alley oop dunk (Darius,0.0202,0.66,0.0,0.67,0.6673,15.8,10.51,0.25,-0.13
+nop-lac-2026-11-27,0.6,1,3:48,3,away,-9,Trey Murphy III makes 31-foot three point jumper (Jeremiah F,0.0346,0.32,0.0,0.34,0.34,7.5,2.55,0.12,0.11
+nop-lac-2026-11-27,0.6,1,3:30,3,home,6,Max Strus makes 25-foot jump bank shot (Kris Dunn assists),0.0349,0.64,0.0,0.66,0.64,119.8,76.67,1.94,2.39
+nop-lac-2026-11-27,0.6,1,2:21,2,away,-5,Zion Williamson makes 5-foot driving floating jump shot (Der,0.0221,0.4,0.0,0.41,0.41,1.5,0.6,0.03,-0.01
+nop-lac-2026-11-27,0.6,1,1:30,2,away,-3,Zion Williamson makes driving dunk (Saddiq Bey assists),0.0227,0.44,0.0,0.45,0.45,0.1,0.05,0.01,-0.01
+nop-lac-2026-11-27,0.6,1,42.3,3,away,0,Jordan Poole makes 27-foot running jump shot (Derik Queen as,0.0391,0.49,0.01,0.51,0.51,120.8,61.63,2.12,1.51
+nop-lac-2026-11-27,0.6,2,10:40,3,away,1,Herbert Jones makes 26-foot three point jumper (Zion William,0.0401,0.52,0.0,0.55,0.5414,63.1,34.18,1.1,0.7
+nop-lac-2026-11-27,0.6,2,9:15,3,home,-4,Brook Lopez makes 26-foot three point jumper,0.0409,0.44,0.0,0.47,0.446,16.6,7.39,0.29,0.19
+nop-lac-2026-11-27,0.6,2,8:52,3,home,-1,Rui Hachimura makes 25-foot running jump shot (Kris Dunn ass,0.0414,0.49,0.0,0.52,0.5,165.6,82.79,2.9,4.55
+nop-lac-2026-11-27,0.6,2,8:28,2,home,2,Brook Lopez makes 3-foot two point shot (Darius Garland assi,0.0239,0.59,0.0,0.6,0.5882,3.4,1.99,0.06,-0.02
+nop-lac-2026-11-27,0.6,2,6:41,2,away,-9,Jordan Poole makes tip shot,0.0217,0.28,0.0,0.29,0.29,0.5,0.15,0.01,-0.0
+nop-lac-2026-11-27,0.6,2,6:30,2,home,7,Darius Garland makes driving layup (Brandon Ingram assists),0.0216,0.73,0.0,0.74,0.7,0.5,0.38,0.01,-0.0
+nop-lac-2026-11-27,0.6,2,5:55,2,away,-9,Trey Murphy III makes running layup (Saddiq Bey assists),0.0215,0.27,0.0,0.28,0.28,0.7,0.2,0.02,-0.01
+nop-lac-2026-11-27,0.6,2,4:08,2,away,-10,Saddiq Bey makes driving layup (Yves Missi assists),0.0217,0.27,0.0,0.28,0.26,0.7,0.18,0.01,-0.0
+nop-lac-2026-11-27,0.6,2,3:32,2,home,6,Darius Garland makes 15-foot pullup jump shot,0.0237,0.68,0.0,0.69,0.68,1.4,0.94,0.03,-0.0
+nop-lac-2026-11-27,0.6,2,3:09,2,away,-8,Zion Williamson makes 4-foot driving floating jump shot (Jor,0.0237,0.3,0.0,0.31,0.31,0.3,0.11,0.01,-0.01
+nop-lac-2026-11-27,0.6,2,2:51,2,home,6,Brandon Ingram makes 6-foot pullup jump shot (Darius Garland,0.0237,0.69,0.0,0.7,0.69,0.3,0.24,0.01,-0.0
+nop-lac-2026-11-27,0.6,2,2:24,2,away,-8,Zion Williamson makes 4-foot two point shot (Yves Missi assi,0.024,0.3,0.0,0.31,0.3002,59.7,17.92,0.88,-0.29
+nop-lac-2026-11-27,0.6,2,1:52,3,away,-6,Jordan Poole makes 29-foot running jump shot (Zion Williamso,0.0429,0.34,0.0,0.37,0.3558,121.2,43.14,1.95,1.89
+nop-lac-2026-11-27,0.6,2,30.7,2,away,0,Zion Williamson makes driving layup (Yves Missi assists),0.0283,0.5,0.0,0.52,0.52,1320.4,686.59,23.07,-16.47
+nop-lac-2026-11-27,0.6,2,4.4,2,away,2,Saddiq Bey makes driving layup,0.0281,0.56,0.0,0.58,0.58,902.3,523.32,15.39,-6.35
+nop-lac-2026-11-27,0.6,3,11:44,2,away,4,Zion Williamson makes dunk (Herbert Jones assists),0.028,0.58,0.0,0.6,0.5995,262.3,157.25,4.41,-4.28
+nop-lac-2026-11-27,0.6,3,11:27,2,home,-6,Brandon Ingram makes dunk (Rui Hachimura assists),0.0281,0.39,0.0,0.41,0.3973,307.8,122.31,5.16,11.06
+nop-lac-2026-11-27,0.6,3,10:22,3,away,2,Trey Murphy III makes 26-foot three point step back jumpshot,0.0498,0.53,0.0,0.56,0.5486,1391.6,763.37,24.13,-1.27
+nop-lac-2026-11-27,0.6,3,10:10,3,home,-5,Rui Hachimura makes 23-foot three point jumper (Brandon Ingr,0.0501,0.44,0.0,0.47,0.4586,1161.0,532.43,20.17,22.12
+nop-lac-2026-11-27,0.6,3,8:56,2,home,-3,Darius Garland makes tip shot,0.0306,0.52,0.0,0.54,0.52,579.6,301.37,10.13,-13.03
+nop-lac-2026-11-27,0.6,3,8:36,2,away,1,Zion Williamson makes driving dunk,0.0309,0.49,0.0,0.51,0.5,1648.7,824.33,28.86,-20.62
+nop-lac-2026-11-27,0.6,3,8:10,2,away,3,Jeremiah Fears makes running layup,0.0309,0.54,0.01,0.56,0.5593,11.0,6.14,0.19,-0.05
+nop-lac-2026-11-27,0.6,3,6:57,2,home,-7,Derrick Jones Jr. makes 1-foot two point shot (Brook Lopez a,0.031,0.38,0.0,0.4,0.3817,355.7,135.79,5.88,0.62
+nop-lac-2026-11-27,0.6,3,6:46,2,away,5,Zion Williamson makes 6-foot two point shot,0.0307,0.61,0.0,0.63,0.6288,1863.1,1171.51,30.45,21.89
+nop-lac-2026-11-27,0.6,3,6:19,2,home,-7,Brandon Ingram makes 15-foot two point shot (Max Strus assis,0.031,0.36,0.0,0.38,0.3769,391.6,147.58,6.44,-5.23
+nop-lac-2026-11-27,0.6,3,5:24,2,home,-5,Derrick Jones Jr. makes 1-foot alley oop dunk (Kris Dunn ass,0.0329,0.42,0.0,0.44,0.4253,3149.0,1339.22,53.88,8.19
+nop-lac-2026-11-27,0.6,3,4:43,2,away,3,Herbert Jones makes driving layup (Trendon Watford assists),0.0336,0.56,0.0,0.58,0.57,103.9,59.21,1.79,0.29
+nop-lac-2026-11-27,0.6,3,4:11,2,home,-5,Kris Dunn makes 2-foot two point shot,0.034,0.4,0.0,0.42,0.4035,71.5,28.84,1.21,1.05
+nop-lac-2026-11-27,0.6,3,3:41,3,home,-3,Max Strus makes 25-foot three point jumper (Isaiah Jackson a,0.0598,0.48,0.0,0.52,0.5077,936.8,475.59,16.37,18.57
+nop-lac-2026-11-27,0.6,3,2:36,2,home,-2,Keaton Wagler makes driving layup,0.0367,0.5,0.0,0.52,0.4991,333.3,166.35,5.83,6.35
+nop-lac-2026-11-27,0.6,3,2:18,2,away,0,Derik Queen makes two point shot,0.037,0.47,0.0,0.49,0.48,95.6,45.9,1.68,0.23
+nop-lac-2026-11-27,0.6,3,2:02,2,home,-2,Isaiah Jackson makes layup (Max Strus assists),0.0374,0.5,0.0,0.52,0.5097,25.2,12.83,0.45,0.19
+nop-lac-2026-11-27,0.6,3,1:30,3,home,-3,Max Strus makes 23-foot three point jumper (Rui Hachimura as,0.0645,0.46,0.0,0.5,0.4913,343.7,168.86,6.01,7.28
+nop-lac-2026-11-27,0.6,3,42.9,2,away,1,Derik Queen makes two point shot (Trendon Watford assists),0.0392,0.52,0.0,0.54,0.5111,39.7,20.31,0.7,1.24
+nop-lac-2026-11-27,0.6,4,10:33,2,home,-3,Isaiah Jackson makes tip shot,0.0429,0.45,0.0,0.48,0.4263,173.6,73.98,2.98,4.22
+nop-lac-2026-11-27,0.6,4,10:19,2,away,1,Derik Queen makes 4-foot floating jump shot (Saddiq Bey assi,0.0433,0.54,-0.01,0.57,0.5298,1214.5,643.51,21.18,21.57
+nop-lac-2026-11-27,0.6,4,9:58,2,home,-3,Isaiah Jackson makes two point shot,0.0441,0.47,0.0,0.5,0.4737,415.3,196.75,7.25,-8.79
+nop-lac-2026-11-27,0.6,4,9:36,2,away,1,Derik Queen makes 1-foot two point shot,0.0448,0.53,0.0,0.56,0.5445,85.6,46.6,1.49,2.04
+nop-lac-2026-11-27,0.6,4,8:28,2,away,2,Zion Williamson makes two point shot,0.0458,0.6,0.0,0.63,0.5876,3887.2,2284.25,65.81,156.07
+nop-lac-2026-11-27,0.6,4,7:58,2,home,-4,Isaiah Jackson makes dunk (Kris Dunn assists),0.0473,0.36,0.0,0.39,0.3874,1785.1,691.46,29.65,1.85
+nop-lac-2026-11-27,0.6,4,7:42,3,away,2,Jordan Poole makes 25-foot three point jumper (Zion Williams,0.08,0.6,0.0,0.65,0.638,34.3,21.89,0.56,1.39
+nop-lac-2026-11-27,0.6,4,6:08,2,away,3,Trey Murphy III makes 6-foot driving floating jump shot,0.0493,0.68,0.0,0.71,0.68,2651.0,1802.72,40.38,65.92
+nop-lac-2026-11-27,0.6,4,5:29,2,away,5,Jeremiah Fears makes driving layup,0.0406,0.8,0.0,0.83,0.8175,72.6,59.33,0.76,0.51
+nop-lac-2026-11-27,0.6,4,5:16,3,home,-7,Derrick Jones Jr. makes 26-foot three point jumper (Darius G,0.0735,0.18,0.0,0.23,0.1991,1328.3,264.4,14.78,46.24
+nop-lac-2026-11-27,0.6,4,3:47,2,away,4,Trey Murphy III makes driving layup,0.0497,0.78,0.0,0.81,0.8041,56.4,45.33,0.63,0.55
+nop-lac-2026-11-27,0.6,4,3:15,2,away,4,Trey Murphy III makes 1-foot dunk (Zion Williamson assists),0.0525,0.79,0.0,0.82,0.8151,876.1,714.15,9.24,26.57
+nop-lac-2026-11-27,0.6,4,2:51,2,home,-6,Darius Garland makes 17-foot pullup jump shot,0.0516,0.15,0.0,0.18,0.1635,3894.8,636.92,37.27,17.44
+nop-lac-2026-11-27,0.6,4,2:21,2,away,4,Jeremiah Fears makes driving layup,0.0527,0.83,0.0,0.86,0.8364,224.4,187.69,2.15,8.94
+nop-lac-2026-11-27,0.6,4,42.3,2,away,3,Trey Murphy III makes 5-foot driving floating jump shot (Zio,0.0623,0.89,0.0,0.93,0.9229,957.0,883.21,4.76,16.43
+nop-lac-2026-11-27,0.6,4,34.6,2,home,-5,Brandon Ingram makes driving layup,0.0731,0.06,0.0,0.11,0.0705,1741.4,122.71,7.97,-8.78

@@ -1,0 +1,4538 @@
+[
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 734.9966666666668,
+  "valid": -215.24249999999992,
+  "train_p10": -730.4150000000002,
+  "valid_p10": -477.8069999999999,
+  "entries": 21.333333333333336,
+  "rov_train": 0.31143640630417946,
+  "rov_valid": -0.1893486049074006
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 734.9966666666668,
+  "valid": -215.24249999999992,
+  "train_p10": -730.4150000000002,
+  "valid_p10": -477.8069999999999,
+  "entries": 21.333333333333336,
+  "rov_train": 0.31143640630417946,
+  "rov_valid": -0.1893486049074006
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 734.9966666666668,
+  "valid": -215.21999999999994,
+  "train_p10": -730.4150000000002,
+  "valid_p10": -477.8069999999999,
+  "entries": 21.270833333333336,
+  "rov_train": 0.31143640630417946,
+  "rov_valid": -0.19035341904484981
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 734.9966666666668,
+  "valid": -215.21999999999994,
+  "train_p10": -730.4150000000002,
+  "valid_p10": -477.8069999999999,
+  "entries": 21.270833333333336,
+  "rov_train": 0.31143640630417946,
+  "rov_valid": -0.19035341904484981
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 732.8891666666668,
+  "valid": -215.24249999999992,
+  "train_p10": -732.9440000000002,
+  "valid_p10": -477.8069999999999,
+  "entries": 21.291666666666664,
+  "rov_train": 0.31055821004410133,
+  "rov_valid": -0.1893486049074006
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 732.8891666666668,
+  "valid": -215.21999999999994,
+  "train_p10": -732.9440000000002,
+  "valid_p10": -477.8069999999999,
+  "entries": 21.229166666666664,
+  "rov_train": 0.31055821004410133,
+  "rov_valid": -0.19035341904484981
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 695.66,
+  "valid": -186.8462499999999,
+  "train_p10": -730.5040000000001,
+  "valid_p10": -431.8239999999999,
+  "entries": 19.645833333333336,
+  "rov_train": 0.3284274633771149,
+  "rov_valid": -0.18052210920913103
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 695.66,
+  "valid": -186.8462499999999,
+  "train_p10": -730.5040000000001,
+  "valid_p10": -431.8239999999999,
+  "entries": 19.645833333333336,
+  "rov_train": 0.3284274633771149,
+  "rov_valid": -0.18052210920913103
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 695.66,
+  "valid": -186.8237499999999,
+  "train_p10": -730.5040000000001,
+  "valid_p10": -431.8239999999999,
+  "entries": 19.583333333333336,
+  "rov_train": 0.3284274633771149,
+  "rov_valid": -0.18157377136810535
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 695.66,
+  "valid": -186.8237499999999,
+  "train_p10": -730.5040000000001,
+  "valid_p10": -431.8239999999999,
+  "entries": 19.583333333333336,
+  "rov_train": 0.3284274633771149,
+  "rov_valid": -0.18157377136810535
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 693.5525000000001,
+  "valid": -186.8462499999999,
+  "train_p10": -733.0330000000001,
+  "valid_p10": -431.8239999999999,
+  "entries": 19.604166666666664,
+  "rov_train": 0.32744988491727817,
+  "rov_valid": -0.18052210920913103
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 693.5525000000001,
+  "valid": -186.8237499999999,
+  "train_p10": -733.0330000000001,
+  "valid_p10": -431.8239999999999,
+  "entries": 19.541666666666664,
+  "rov_train": 0.32744988491727817,
+  "rov_valid": -0.18157377136810535
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 403.71833333333353,
+  "valid": -176.25999999999996,
+  "train_p10": -237.31499999999988,
+  "valid_p10": -396.3599999999999,
+  "entries": 13.958333333333334,
+  "rov_train": 0.24300960276726644,
+  "rov_valid": -0.17477831681916547
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 403.71833333333353,
+  "valid": -176.25999999999996,
+  "train_p10": -237.31499999999988,
+  "valid_p10": -396.3599999999999,
+  "entries": 13.958333333333334,
+  "rov_train": 0.24300960276726644,
+  "rov_valid": -0.17477831681916547
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 403.71833333333353,
+  "valid": -176.25999999999996,
+  "train_p10": -237.31499999999988,
+  "valid_p10": -396.3599999999999,
+  "entries": 13.958333333333334,
+  "rov_train": 0.24300960276726644,
+  "rov_valid": -0.17477831681916547
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 375.9866666666669,
+  "valid": -297.955,
+  "train_p10": -238.1739999999999,
+  "valid_p10": -591.2119999999999,
+  "entries": 12.8125,
+  "rov_train": 0.22478423784131735,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 375.9866666666669,
+  "valid": -297.955,
+  "train_p10": -238.1739999999999,
+  "valid_p10": -591.2119999999999,
+  "entries": 12.8125,
+  "rov_train": 0.22478423784131735,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 375.9866666666669,
+  "valid": -297.955,
+  "train_p10": -238.1739999999999,
+  "valid_p10": -591.2119999999999,
+  "entries": 12.8125,
+  "rov_train": 0.22478423784131735,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 367.21583333333365,
+  "valid": -176.25999999999996,
+  "train_p10": -237.31499999999988,
+  "valid_p10": -396.3599999999999,
+  "entries": 13.625,
+  "rov_train": 0.2505808762901256,
+  "rov_valid": -0.17477831681916547
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 367.21583333333365,
+  "valid": -176.25999999999996,
+  "train_p10": -237.31499999999988,
+  "valid_p10": -396.3599999999999,
+  "entries": 13.625,
+  "rov_train": 0.2505808762901256,
+  "rov_valid": -0.17477831681916547
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 367.21583333333365,
+  "valid": -176.25999999999996,
+  "train_p10": -237.31499999999988,
+  "valid_p10": -396.3599999999999,
+  "entries": 13.625,
+  "rov_train": 0.2505808762901256,
+  "rov_valid": -0.17477831681916547
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 339.4691666666669,
+  "valid": -297.955,
+  "train_p10": -238.1739999999999,
+  "valid_p10": -591.2119999999999,
+  "entries": 12.479166666666668,
+  "rov_train": 0.22988039377788078,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 339.4691666666669,
+  "valid": -297.955,
+  "train_p10": -238.1739999999999,
+  "valid_p10": -591.2119999999999,
+  "entries": 12.479166666666668,
+  "rov_train": 0.22988039377788078,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 339.4691666666669,
+  "valid": -297.955,
+  "train_p10": -238.1739999999999,
+  "valid_p10": -591.2119999999999,
+  "entries": 12.479166666666668,
+  "rov_train": 0.22988039377788078,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 271.451666666667,
+  "valid": -297.955,
+  "train_p10": -530.0090000000001,
+  "valid_p10": -591.2119999999999,
+  "entries": 14.020833333333334,
+  "rov_train": 0.1422269688167082,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 271.451666666667,
+  "valid": -297.955,
+  "train_p10": -530.0090000000001,
+  "valid_p10": -591.2119999999999,
+  "entries": 14.020833333333334,
+  "rov_train": 0.1422269688167082,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 271.451666666667,
+  "valid": -297.955,
+  "train_p10": -530.0090000000001,
+  "valid_p10": -591.2119999999999,
+  "entries": 14.020833333333334,
+  "rov_train": 0.1422269688167082,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 271.451666666667,
+  "valid": -297.955,
+  "train_p10": -530.0090000000001,
+  "valid_p10": -591.2119999999999,
+  "entries": 14.020833333333334,
+  "rov_train": 0.1422269688167082,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 271.451666666667,
+  "valid": -297.955,
+  "train_p10": -530.0090000000001,
+  "valid_p10": -591.2119999999999,
+  "entries": 14.020833333333334,
+  "rov_train": 0.1422269688167082,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 271.451666666667,
+  "valid": -297.955,
+  "train_p10": -530.0090000000001,
+  "valid_p10": -591.2119999999999,
+  "entries": 14.020833333333334,
+  "rov_train": 0.1422269688167082,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 236.15083333333357,
+  "valid": -297.955,
+  "train_p10": -530.8100000000001,
+  "valid_p10": -591.2119999999999,
+  "entries": 13.354166666666666,
+  "rov_train": 0.1383162069727953,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 236.15083333333357,
+  "valid": -297.955,
+  "train_p10": -530.8100000000001,
+  "valid_p10": -591.2119999999999,
+  "entries": 13.354166666666666,
+  "rov_train": 0.1383162069727953,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 236.15083333333357,
+  "valid": -297.955,
+  "train_p10": -530.8100000000001,
+  "valid_p10": -591.2119999999999,
+  "entries": 13.354166666666666,
+  "rov_train": 0.1383162069727953,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 236.15083333333357,
+  "valid": -297.955,
+  "train_p10": -530.8100000000001,
+  "valid_p10": -591.2119999999999,
+  "entries": 13.354166666666666,
+  "rov_train": 0.1383162069727953,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 236.15083333333357,
+  "valid": -297.955,
+  "train_p10": -530.8100000000001,
+  "valid_p10": -591.2119999999999,
+  "entries": 13.354166666666666,
+  "rov_train": 0.1383162069727953,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "hold",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 236.15083333333357,
+  "valid": -297.955,
+  "train_p10": -530.8100000000001,
+  "valid_p10": -591.2119999999999,
+  "entries": 13.354166666666666,
+  "rov_train": 0.1383162069727953,
+  "rov_valid": -0.3435496168353206
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 139.9741666666666,
+  "valid": 137.5187499999999,
+  "train_p10": -24.1800000000001,
+  "valid_p10": 26.26099999999983,
+  "entries": 14.229166666666666,
+  "rov_train": 0.06496265504961275,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 139.9741666666666,
+  "valid": 137.5187499999999,
+  "train_p10": -24.1800000000001,
+  "valid_p10": 26.26099999999983,
+  "entries": 14.229166666666666,
+  "rov_train": 0.06496265504961275,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 139.9741666666666,
+  "valid": 137.5187499999999,
+  "train_p10": -24.1800000000001,
+  "valid_p10": 26.26099999999983,
+  "entries": 14.229166666666666,
+  "rov_train": 0.06496265504961275,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 139.9741666666666,
+  "valid": 137.5187499999999,
+  "train_p10": -24.1800000000001,
+  "valid_p10": 26.26099999999983,
+  "entries": 14.229166666666666,
+  "rov_train": 0.06496265504961275,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 139.9741666666666,
+  "valid": 137.5187499999999,
+  "train_p10": -24.1800000000001,
+  "valid_p10": 26.26099999999983,
+  "entries": 14.229166666666666,
+  "rov_train": 0.06496265504961275,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 139.9741666666666,
+  "valid": 137.5187499999999,
+  "train_p10": -24.1800000000001,
+  "valid_p10": 26.26099999999983,
+  "entries": 14.229166666666666,
+  "rov_train": 0.06496265504961275,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 139.7441666666666,
+  "valid": 146.83874999999995,
+  "train_p10": -8.056,
+  "valid_p10": -11.16799999999999,
+  "entries": 13.020833333333334,
+  "rov_train": 0.07283039321367858,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 139.7441666666666,
+  "valid": 146.83874999999995,
+  "train_p10": -8.056,
+  "valid_p10": -11.16799999999999,
+  "entries": 13.020833333333334,
+  "rov_train": 0.07283039321367858,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 139.7441666666666,
+  "valid": 146.83874999999995,
+  "train_p10": -8.056,
+  "valid_p10": -11.16799999999999,
+  "entries": 13.020833333333334,
+  "rov_train": 0.07283039321367858,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 139.6691666666666,
+  "valid": 146.83874999999995,
+  "train_p10": -2.9210000000000305,
+  "valid_p10": -11.16799999999999,
+  "entries": 14.229166666666666,
+  "rov_train": 0.06482110314570097,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 139.6691666666666,
+  "valid": 146.83874999999995,
+  "train_p10": -2.9210000000000305,
+  "valid_p10": -11.16799999999999,
+  "entries": 14.229166666666666,
+  "rov_train": 0.06482110314570097,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 139.6691666666666,
+  "valid": 146.83874999999995,
+  "train_p10": -2.9210000000000305,
+  "valid_p10": -11.16799999999999,
+  "entries": 14.229166666666666,
+  "rov_train": 0.06482110314570097,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 139.6691666666666,
+  "valid": 146.83874999999995,
+  "train_p10": -2.9210000000000305,
+  "valid_p10": -11.16799999999999,
+  "entries": 14.229166666666666,
+  "rov_train": 0.06482110314570097,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 139.6691666666666,
+  "valid": 146.83874999999995,
+  "train_p10": -2.9210000000000305,
+  "valid_p10": -11.16799999999999,
+  "entries": 14.229166666666666,
+  "rov_train": 0.06482110314570097,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 139.6691666666666,
+  "valid": 146.83874999999995,
+  "train_p10": -2.9210000000000305,
+  "valid_p10": -11.16799999999999,
+  "entries": 14.229166666666666,
+  "rov_train": 0.06482110314570097,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 139.04083333333327,
+  "valid": 140.71499999999995,
+  "train_p10": -8.056,
+  "valid_p10": -3.7279999999999767,
+  "entries": 14.208333333333334,
+  "rov_train": 0.07155416491907916,
+  "rov_valid": 0.13953211648251937
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 139.04083333333327,
+  "valid": 140.71499999999995,
+  "train_p10": -8.056,
+  "valid_p10": -3.7279999999999767,
+  "entries": 14.208333333333334,
+  "rov_train": 0.07155416491907916,
+  "rov_valid": 0.13953211648251937
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 139.04083333333327,
+  "valid": 140.71499999999995,
+  "train_p10": -8.056,
+  "valid_p10": -3.7279999999999767,
+  "entries": 14.208333333333334,
+  "rov_train": 0.07155416491907916,
+  "rov_valid": 0.13953211648251937
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 137.0058333333333,
+  "valid": 137.98875,
+  "train_p10": -24.12399999999999,
+  "valid_p10": 7.027999999999878,
+  "entries": 14.208333333333334,
+  "rov_train": 0.07050689900359637,
+  "rov_valid": 0.1368287839837775
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 137.0058333333333,
+  "valid": 137.98875,
+  "train_p10": -24.12399999999999,
+  "valid_p10": 7.027999999999878,
+  "entries": 14.208333333333334,
+  "rov_train": 0.07050689900359637,
+  "rov_valid": 0.1368287839837775
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 137.0058333333333,
+  "valid": 137.98875,
+  "train_p10": -24.12399999999999,
+  "valid_p10": 7.027999999999878,
+  "entries": 14.208333333333334,
+  "rov_train": 0.07050689900359637,
+  "rov_valid": 0.1368287839837775
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 134.6383333333333,
+  "valid": 137.5187499999999,
+  "train_p10": -24.671999999999993,
+  "valid_p10": 26.26099999999983,
+  "entries": 13.020833333333334,
+  "rov_train": 0.07016938876375994,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 134.6383333333333,
+  "valid": 137.5187499999999,
+  "train_p10": -24.671999999999993,
+  "valid_p10": 26.26099999999983,
+  "entries": 13.020833333333334,
+  "rov_train": 0.07016938876375994,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 134.6383333333333,
+  "valid": 137.5187499999999,
+  "train_p10": -24.671999999999993,
+  "valid_p10": 26.26099999999983,
+  "entries": 13.020833333333334,
+  "rov_train": 0.07016938876375994,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 124.86250000000014,
+  "valid": 143.31750000000005,
+  "train_p10": 6.1369999999998495,
+  "valid_p10": 7.32999999999987,
+  "entries": 22.125,
+  "rov_train": 0.04044571673826699,
+  "rov_valid": 0.1260762567049556
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 124.86250000000014,
+  "valid": 143.31750000000005,
+  "train_p10": 6.1369999999998495,
+  "valid_p10": 7.32999999999987,
+  "entries": 22.125,
+  "rov_train": 0.04044571673826699,
+  "rov_valid": 0.1260762567049556
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 124.86250000000014,
+  "valid": 143.32875000000007,
+  "train_p10": 6.1369999999998495,
+  "valid_p10": 7.32999999999987,
+  "entries": 22.0625,
+  "rov_train": 0.04044571673826699,
+  "rov_valid": 0.12676850483191401
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 124.86250000000014,
+  "valid": 143.32875000000007,
+  "train_p10": 6.1369999999998495,
+  "valid_p10": 7.32999999999987,
+  "entries": 22.0625,
+  "rov_train": 0.04044571673826699,
+  "rov_valid": 0.12676850483191401
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 124.82916666666682,
+  "valid": 143.31750000000005,
+  "train_p10": 6.1369999999998495,
+  "valid_p10": 7.32999999999987,
+  "entries": 22.083333333333336,
+  "rov_train": 0.040436392888572203,
+  "rov_valid": 0.1260762567049556
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 124.82916666666682,
+  "valid": 143.32875000000007,
+  "train_p10": 6.1369999999998495,
+  "valid_p10": 7.32999999999987,
+  "entries": 22.020833333333336,
+  "rov_train": 0.040436392888572203,
+  "rov_valid": 0.12676850483191401
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 117.49583333333327,
+  "valid": 146.83874999999995,
+  "train_p10": -3.164000000000027,
+  "valid_p10": -11.16799999999999,
+  "entries": 13.5625,
+  "rov_train": 0.0602141821812656,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 117.49583333333327,
+  "valid": 146.83874999999995,
+  "train_p10": -3.164000000000027,
+  "valid_p10": -11.16799999999999,
+  "entries": 13.5625,
+  "rov_train": 0.0602141821812656,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 117.49583333333327,
+  "valid": 146.83874999999995,
+  "train_p10": -3.164000000000027,
+  "valid_p10": -11.16799999999999,
+  "entries": 13.5625,
+  "rov_train": 0.0602141821812656,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 117.49583333333327,
+  "valid": 146.83874999999995,
+  "train_p10": -3.164000000000027,
+  "valid_p10": -11.16799999999999,
+  "entries": 13.5625,
+  "rov_train": 0.0602141821812656,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 117.49583333333327,
+  "valid": 146.83874999999995,
+  "train_p10": -3.164000000000027,
+  "valid_p10": -11.16799999999999,
+  "entries": 13.5625,
+  "rov_train": 0.0602141821812656,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 117.49583333333327,
+  "valid": 146.83874999999995,
+  "train_p10": -3.164000000000027,
+  "valid_p10": -11.16799999999999,
+  "entries": 13.5625,
+  "rov_train": 0.0602141821812656,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 116.91999999999994,
+  "valid": 146.83874999999995,
+  "train_p10": -8.056,
+  "valid_p10": -11.16799999999999,
+  "entries": 12.6875,
+  "rov_train": 0.06794935374887638,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 116.91999999999994,
+  "valid": 146.83874999999995,
+  "train_p10": -8.056,
+  "valid_p10": -11.16799999999999,
+  "entries": 12.6875,
+  "rov_train": 0.06794935374887638,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 116.91999999999994,
+  "valid": 146.83874999999995,
+  "train_p10": -8.056,
+  "valid_p10": -11.16799999999999,
+  "entries": 12.6875,
+  "rov_train": 0.06794935374887638,
+  "rov_valid": 0.1693087758187559
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 116.21666666666658,
+  "valid": 140.71499999999995,
+  "train_p10": -8.056,
+  "valid_p10": -3.7279999999999767,
+  "entries": 13.875,
+  "rov_train": 0.06659650141540244,
+  "rov_valid": 0.13953211648251937
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 116.21666666666658,
+  "valid": 140.71499999999995,
+  "train_p10": -8.056,
+  "valid_p10": -3.7279999999999767,
+  "entries": 13.875,
+  "rov_train": 0.06659650141540244,
+  "rov_valid": 0.13953211648251937
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 116.21666666666658,
+  "valid": 140.71499999999995,
+  "train_p10": -8.056,
+  "valid_p10": -3.7279999999999767,
+  "entries": 13.875,
+  "rov_train": 0.06659650141540244,
+  "rov_valid": 0.13953211648251937
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 114.75083333333328,
+  "valid": 137.5187499999999,
+  "train_p10": -24.1800000000001,
+  "valid_p10": 26.26099999999983,
+  "entries": 13.5625,
+  "rov_train": 0.05880742650833331,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 114.75083333333328,
+  "valid": 137.5187499999999,
+  "train_p10": -24.1800000000001,
+  "valid_p10": 26.26099999999983,
+  "entries": 13.5625,
+  "rov_train": 0.05880742650833331,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 114.75083333333328,
+  "valid": 137.5187499999999,
+  "train_p10": -24.1800000000001,
+  "valid_p10": 26.26099999999983,
+  "entries": 13.5625,
+  "rov_train": 0.05880742650833331,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 114.75083333333328,
+  "valid": 137.5187499999999,
+  "train_p10": -24.1800000000001,
+  "valid_p10": 26.26099999999983,
+  "entries": 13.5625,
+  "rov_train": 0.05880742650833331,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 114.75083333333328,
+  "valid": 137.5187499999999,
+  "train_p10": -24.1800000000001,
+  "valid_p10": 26.26099999999983,
+  "entries": 13.5625,
+  "rov_train": 0.05880742650833331,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 114.75083333333328,
+  "valid": 137.5187499999999,
+  "train_p10": -24.1800000000001,
+  "valid_p10": 26.26099999999983,
+  "entries": 13.5625,
+  "rov_train": 0.05880742650833331,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 112.4283333333333,
+  "valid": 137.98875,
+  "train_p10": -24.12399999999999,
+  "valid_p10": 7.027999999999878,
+  "entries": 13.875,
+  "rov_train": 0.06442564457161629,
+  "rov_valid": 0.1368287839837775
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 112.4283333333333,
+  "valid": 137.98875,
+  "train_p10": -24.12399999999999,
+  "valid_p10": 7.027999999999878,
+  "entries": 13.875,
+  "rov_train": 0.06442564457161629,
+  "rov_valid": 0.1368287839837775
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 112.4283333333333,
+  "valid": 137.98875,
+  "train_p10": -24.12399999999999,
+  "valid_p10": 7.027999999999878,
+  "entries": 13.875,
+  "rov_train": 0.06442564457161629,
+  "rov_valid": 0.1368287839837775
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 110.06083333333329,
+  "valid": 137.5187499999999,
+  "train_p10": -24.671999999999993,
+  "valid_p10": 26.26099999999983,
+  "entries": 12.6875,
+  "rov_train": 0.06396307302482718,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 110.06083333333329,
+  "valid": 137.5187499999999,
+  "train_p10": -24.671999999999993,
+  "valid_p10": 26.26099999999983,
+  "entries": 12.6875,
+  "rov_train": 0.06396307302482718,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 110.06083333333329,
+  "valid": 137.5187499999999,
+  "train_p10": -24.671999999999993,
+  "valid_p10": 26.26099999999983,
+  "entries": 12.6875,
+  "rov_train": 0.06396307302482718,
+  "rov_valid": 0.15856258116216276
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 100.6650000000002,
+  "valid": 63.54875000000004,
+  "train_p10": 5.08799999999999,
+  "valid_p10": 14.483999999999966,
+  "entries": 13.020833333333334,
+  "rov_train": 0.052463524651750325,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 100.6650000000002,
+  "valid": 63.54875000000004,
+  "train_p10": 5.08799999999999,
+  "valid_p10": 14.483999999999966,
+  "entries": 13.020833333333334,
+  "rov_train": 0.052463524651750325,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 100.6650000000002,
+  "valid": 63.54875000000004,
+  "train_p10": 5.08799999999999,
+  "valid_p10": 14.483999999999966,
+  "entries": 13.020833333333334,
+  "rov_train": 0.052463524651750325,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 98.49833333333352,
+  "valid": 62.27125,
+  "train_p10": 5.08799999999999,
+  "valid_p10": 0.0419999999999483,
+  "entries": 14.208333333333334,
+  "rov_train": 0.050689900359638586,
+  "rov_valid": 0.061747783168191656
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 98.49833333333352,
+  "valid": 62.27125,
+  "train_p10": 5.08799999999999,
+  "valid_p10": 0.0419999999999483,
+  "entries": 14.208333333333334,
+  "rov_train": 0.050689900359638586,
+  "rov_valid": 0.061747783168191656
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 98.49833333333352,
+  "valid": 62.27125,
+  "train_p10": 5.08799999999999,
+  "valid_p10": 0.0419999999999483,
+  "entries": 14.208333333333334,
+  "rov_train": 0.050689900359638586,
+  "rov_valid": 0.061747783168191656
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 97.6358333333334,
+  "valid": 137.89,
+  "train_p10": -5.852000000000143,
+  "valid_p10": 7.32999999999987,
+  "entries": 20.354166666666664,
+  "rov_train": 0.034932954952370955,
+  "rov_valid": 0.13322286981326673
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 97.6358333333334,
+  "valid": 137.89,
+  "train_p10": -5.852000000000143,
+  "valid_p10": 7.32999999999987,
+  "entries": 20.354166666666664,
+  "rov_train": 0.034932954952370955,
+  "rov_valid": 0.13322286981326673
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 97.6358333333334,
+  "valid": 137.90124999999998,
+  "train_p10": -5.852000000000143,
+  "valid_p10": 7.32999999999987,
+  "entries": 20.291666666666664,
+  "rov_train": 0.034932954952370955,
+  "rov_valid": 0.13402605417606672
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 97.6358333333334,
+  "valid": 137.90124999999998,
+  "train_p10": -5.852000000000143,
+  "valid_p10": 7.32999999999987,
+  "entries": 20.291666666666664,
+  "rov_train": 0.034932954952370955,
+  "rov_valid": 0.13402605417606672
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 97.60250000000008,
+  "valid": 137.89,
+  "train_p10": -5.852000000000143,
+  "valid_p10": 7.32999999999987,
+  "entries": 20.3125,
+  "rov_train": 0.03492243434619319,
+  "rov_valid": 0.13322286981326673
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 97.60250000000008,
+  "valid": 137.90124999999998,
+  "train_p10": -5.852000000000143,
+  "valid_p10": 7.32999999999987,
+  "entries": 20.25,
+  "rov_train": 0.03492243434619319,
+  "rov_valid": 0.13402605417606672
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 95.36916666666686,
+  "valid": 63.54875000000004,
+  "train_p10": 5.299999999999939,
+  "valid_p10": 14.483999999999966,
+  "entries": 14.229166666666666,
+  "rov_train": 0.04426126923326834,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 95.36916666666686,
+  "valid": 63.54875000000004,
+  "train_p10": 5.299999999999939,
+  "valid_p10": 14.483999999999966,
+  "entries": 14.229166666666666,
+  "rov_train": 0.04426126923326834,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 95.36916666666686,
+  "valid": 63.54875000000004,
+  "train_p10": 5.299999999999939,
+  "valid_p10": 14.483999999999966,
+  "entries": 14.229166666666666,
+  "rov_train": 0.04426126923326834,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 95.36916666666686,
+  "valid": 63.54875000000004,
+  "train_p10": 5.299999999999939,
+  "valid_p10": 14.483999999999966,
+  "entries": 14.229166666666666,
+  "rov_train": 0.04426126923326834,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 95.36916666666686,
+  "valid": 63.54875000000004,
+  "train_p10": 5.299999999999939,
+  "valid_p10": 14.483999999999966,
+  "entries": 14.229166666666666,
+  "rov_train": 0.04426126923326834,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 95.36916666666686,
+  "valid": 63.54875000000004,
+  "train_p10": 5.299999999999939,
+  "valid_p10": 14.483999999999966,
+  "entries": 14.229166666666666,
+  "rov_train": 0.04426126923326834,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 89.16916666666675,
+  "valid": 141.78499999999997,
+  "train_p10": -22.620999999999903,
+  "valid_p10": -4.004999999999992,
+  "entries": 22.083333333333336,
+  "rov_train": 0.02888491170103068,
+  "rov_valid": 0.12472811803800736
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 89.16916666666675,
+  "valid": 141.83874999999998,
+  "train_p10": -22.620999999999903,
+  "valid_p10": -4.004999999999992,
+  "entries": 22.020833333333336,
+  "rov_train": 0.02888491170103068,
+  "rov_valid": 0.12545065986222328
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 89.13500000000009,
+  "valid": 141.78499999999997,
+  "train_p10": -22.620999999999903,
+  "valid_p10": -4.004999999999992,
+  "entries": 22.125,
+  "rov_train": 0.028872791762662345,
+  "rov_valid": 0.12472811803800736
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 89.13500000000009,
+  "valid": 141.78499999999997,
+  "train_p10": -22.620999999999903,
+  "valid_p10": -4.004999999999992,
+  "entries": 22.125,
+  "rov_train": 0.028872791762662345,
+  "rov_valid": 0.12472811803800736
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 89.13500000000009,
+  "valid": 141.83874999999998,
+  "train_p10": -22.620999999999903,
+  "valid_p10": -4.004999999999992,
+  "entries": 22.0625,
+  "rov_train": 0.028872791762662345,
+  "rov_valid": 0.12545065986222328
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 89.13500000000009,
+  "valid": 141.83874999999998,
+  "train_p10": -22.620999999999903,
+  "valid_p10": -4.004999999999992,
+  "entries": 22.0625,
+  "rov_train": 0.028872791762662345,
+  "rov_valid": 0.12545065986222328
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 89.05250000000022,
+  "valid": 63.54875000000004,
+  "train_p10": 5.08799999999999,
+  "valid_p10": 14.483999999999966,
+  "entries": 12.6875,
+  "rov_train": 0.05175384728636531,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 89.05250000000022,
+  "valid": 63.54875000000004,
+  "train_p10": 5.08799999999999,
+  "valid_p10": 14.483999999999966,
+  "entries": 12.6875,
+  "rov_train": 0.05175384728636531,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 89.05250000000022,
+  "valid": 63.54875000000004,
+  "train_p10": 5.08799999999999,
+  "valid_p10": 14.483999999999966,
+  "entries": 12.6875,
+  "rov_train": 0.05175384728636531,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 88.86666666666692,
+  "valid": 79.52624999999999,
+  "train_p10": -0.5290000000000189,
+  "valid_p10": 19.814,
+  "entries": 13.020833333333334,
+  "rov_train": 0.0463145935269016,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 88.86666666666692,
+  "valid": 79.52624999999999,
+  "train_p10": -0.5290000000000189,
+  "valid_p10": 19.814,
+  "entries": 13.020833333333334,
+  "rov_train": 0.0463145935269016,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 88.86666666666692,
+  "valid": 79.52624999999999,
+  "train_p10": -0.5290000000000189,
+  "valid_p10": 19.814,
+  "entries": 13.020833333333334,
+  "rov_train": 0.0463145935269016,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 87.86750000000022,
+  "valid": 79.52624999999999,
+  "train_p10": 0.23399999999988974,
+  "valid_p10": 19.814,
+  "entries": 14.229166666666666,
+  "rov_train": 0.04077971120317581,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 87.86750000000022,
+  "valid": 79.52624999999999,
+  "train_p10": 0.23399999999988974,
+  "valid_p10": 19.814,
+  "entries": 14.229166666666666,
+  "rov_train": 0.04077971120317581,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 87.86750000000022,
+  "valid": 79.52624999999999,
+  "train_p10": 0.23399999999988974,
+  "valid_p10": 19.814,
+  "entries": 14.229166666666666,
+  "rov_train": 0.04077971120317581,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 87.86750000000022,
+  "valid": 79.52624999999999,
+  "train_p10": 0.23399999999988974,
+  "valid_p10": 19.814,
+  "entries": 14.229166666666666,
+  "rov_train": 0.04077971120317581,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 87.86750000000022,
+  "valid": 79.52624999999999,
+  "train_p10": 0.23399999999988974,
+  "valid_p10": 19.814,
+  "entries": 14.229166666666666,
+  "rov_train": 0.04077971120317581,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 87.86750000000022,
+  "valid": 79.52624999999999,
+  "train_p10": 0.23399999999988974,
+  "valid_p10": 19.814,
+  "entries": 14.229166666666666,
+  "rov_train": 0.04077971120317581,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 86.88583333333354,
+  "valid": 62.27125,
+  "train_p10": 5.08799999999999,
+  "valid_p10": 0.0419999999999483,
+  "entries": 13.875,
+  "rov_train": 0.04978883570252492,
+  "rov_valid": 0.061747783168191656
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 86.88583333333354,
+  "valid": 62.27125,
+  "train_p10": 5.08799999999999,
+  "valid_p10": 0.0419999999999483,
+  "entries": 13.875,
+  "rov_train": 0.04978883570252492,
+  "rov_valid": 0.061747783168191656
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 86.88583333333354,
+  "valid": 62.27125,
+  "train_p10": 5.08799999999999,
+  "valid_p10": 0.0419999999999483,
+  "entries": 13.875,
+  "rov_train": 0.04978883570252492,
+  "rov_valid": 0.061747783168191656
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 86.07250000000028,
+  "valid": 71.11250000000001,
+  "train_p10": -0.5290000000000189,
+  "valid_p10": 19.18400000000002,
+  "entries": 14.208333333333334,
+  "rov_train": 0.04429523120903905,
+  "rov_valid": 0.07051471153297917
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 86.07250000000028,
+  "valid": 71.11250000000001,
+  "train_p10": -0.5290000000000189,
+  "valid_p10": 19.18400000000002,
+  "entries": 14.208333333333334,
+  "rov_train": 0.04429523120903905,
+  "rov_valid": 0.07051471153297917
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 86.07250000000028,
+  "valid": 71.11250000000001,
+  "train_p10": -0.5290000000000189,
+  "valid_p10": 19.18400000000002,
+  "entries": 14.208333333333334,
+  "rov_train": 0.04429523120903905,
+  "rov_valid": 0.07051471153297917
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 85.37083333333334,
+  "valid": 62.48375000000003,
+  "train_p10": 4.855999999999938,
+  "valid_p10": -0.03500000000002146,
+  "entries": 22.125,
+  "rov_train": 0.027653495186383402,
+  "rov_valid": 0.05496689033012905
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 85.37083333333334,
+  "valid": 62.48375000000003,
+  "train_p10": 4.855999999999938,
+  "valid_p10": -0.03500000000002146,
+  "entries": 22.125,
+  "rov_train": 0.027653495186383402,
+  "rov_valid": 0.05496689033012905
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 85.37083333333334,
+  "valid": 62.476250000000036,
+  "train_p10": 4.855999999999938,
+  "valid_p10": -0.03500000000002146,
+  "entries": 22.0625,
+  "rov_train": 0.027653495186383402,
+  "rov_valid": 0.055257726031971044
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 85.37083333333334,
+  "valid": 62.476250000000036,
+  "train_p10": 4.855999999999938,
+  "valid_p10": -0.03500000000002146,
+  "entries": 22.0625,
+  "rov_train": 0.027653495186383402,
+  "rov_valid": 0.055257726031971044
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 85.36083333333333,
+  "valid": 62.48375000000003,
+  "train_p10": 4.855999999999938,
+  "valid_p10": -0.03500000000002146,
+  "entries": 22.083333333333336,
+  "rov_train": 0.027651263611970435,
+  "rov_valid": 0.05496689033012905
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 85.36083333333333,
+  "valid": 62.476250000000036,
+  "train_p10": 4.855999999999938,
+  "valid_p10": -0.03500000000002146,
+  "entries": 22.020833333333336,
+  "rov_train": 0.027651263611970435,
+  "rov_valid": 0.055257726031971044
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 83.31666666666688,
+  "valid": 63.54875000000004,
+  "train_p10": 5.182999999999943,
+  "valid_p10": 14.483999999999966,
+  "entries": 13.5625,
+  "rov_train": 0.042698066842674944,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 83.31666666666688,
+  "valid": 63.54875000000004,
+  "train_p10": 5.182999999999943,
+  "valid_p10": 14.483999999999966,
+  "entries": 13.5625,
+  "rov_train": 0.042698066842674944,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 83.31666666666688,
+  "valid": 63.54875000000004,
+  "train_p10": 5.182999999999943,
+  "valid_p10": 14.483999999999966,
+  "entries": 13.5625,
+  "rov_train": 0.042698066842674944,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 83.31666666666688,
+  "valid": 63.54875000000004,
+  "train_p10": 5.182999999999943,
+  "valid_p10": 14.483999999999966,
+  "entries": 13.5625,
+  "rov_train": 0.042698066842674944,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 83.31666666666688,
+  "valid": 63.54875000000004,
+  "train_p10": 5.182999999999943,
+  "valid_p10": 14.483999999999966,
+  "entries": 13.5625,
+  "rov_train": 0.042698066842674944,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 83.31666666666688,
+  "valid": 63.54875000000004,
+  "train_p10": 5.182999999999943,
+  "valid_p10": 14.483999999999966,
+  "entries": 13.5625,
+  "rov_train": 0.042698066842674944,
+  "rov_valid": 0.07327330876428854
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 77.93750000000023,
+  "valid": 79.52624999999999,
+  "train_p10": -0.5290000000000189,
+  "valid_p10": 19.814,
+  "entries": 12.6875,
+  "rov_train": 0.04529424185599617,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 77.93750000000023,
+  "valid": 79.52624999999999,
+  "train_p10": -0.5290000000000189,
+  "valid_p10": 19.814,
+  "entries": 12.6875,
+  "rov_train": 0.04529424185599617,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 77.93750000000023,
+  "valid": 79.52624999999999,
+  "train_p10": -0.5290000000000189,
+  "valid_p10": 19.814,
+  "entries": 12.6875,
+  "rov_train": 0.04529424185599617,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 77.4216666666669,
+  "valid": 79.52624999999999,
+  "train_p10": 0.10399999999989429,
+  "valid_p10": 19.814,
+  "entries": 13.5625,
+  "rov_train": 0.039677001381131824,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 77.4216666666669,
+  "valid": 79.52624999999999,
+  "train_p10": 0.10399999999989429,
+  "valid_p10": 19.814,
+  "entries": 13.5625,
+  "rov_train": 0.039677001381131824,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 77.4216666666669,
+  "valid": 79.52624999999999,
+  "train_p10": 0.10399999999989429,
+  "valid_p10": 19.814,
+  "entries": 13.5625,
+  "rov_train": 0.039677001381131824,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 77.4216666666669,
+  "valid": 79.52624999999999,
+  "train_p10": 0.10399999999989429,
+  "valid_p10": 19.814,
+  "entries": 13.5625,
+  "rov_train": 0.039677001381131824,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 77.4216666666669,
+  "valid": 79.52624999999999,
+  "train_p10": 0.10399999999989429,
+  "valid_p10": 19.814,
+  "entries": 13.5625,
+  "rov_train": 0.039677001381131824,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 77.4216666666669,
+  "valid": 79.52624999999999,
+  "train_p10": 0.10399999999989429,
+  "valid_p10": 19.814,
+  "entries": 13.5625,
+  "rov_train": 0.039677001381131824,
+  "rov_valid": 0.0916957685417258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 75.14333333333359,
+  "valid": 71.11250000000001,
+  "train_p10": -0.5290000000000189,
+  "valid_p10": 19.18400000000002,
+  "entries": 13.875,
+  "rov_train": 0.04305994353671083,
+  "rov_valid": 0.07051471153297917
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 75.14333333333359,
+  "valid": 71.11250000000001,
+  "train_p10": -0.5290000000000189,
+  "valid_p10": 19.18400000000002,
+  "entries": 13.875,
+  "rov_train": 0.04305994353671083,
+  "rov_valid": 0.07051471153297917
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 75.14333333333359,
+  "valid": 71.11250000000001,
+  "train_p10": -0.5290000000000189,
+  "valid_p10": 19.18400000000002,
+  "entries": 13.875,
+  "rov_train": 0.04305994353671083,
+  "rov_valid": 0.07051471153297917
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 72.37000000000005,
+  "valid": 62.326250000000016,
+  "train_p10": 4.738999999999929,
+  "valid_p10": -0.03500000000002146,
+  "entries": 20.354166666666664,
+  "rov_train": 0.025893136398724023,
+  "rov_valid": 0.06021670817099947
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 72.37000000000005,
+  "valid": 62.326250000000016,
+  "train_p10": 4.738999999999929,
+  "valid_p10": -0.03500000000002146,
+  "entries": 20.354166666666664,
+  "rov_train": 0.025893136398724023,
+  "rov_valid": 0.06021670817099947
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 72.37000000000005,
+  "valid": 62.31875000000002,
+  "train_p10": 4.738999999999929,
+  "valid_p10": -0.03500000000002146,
+  "entries": 20.291666666666664,
+  "rov_train": 0.025893136398724023,
+  "rov_valid": 0.06056751598469748
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 72.37000000000005,
+  "valid": 62.31875000000002,
+  "train_p10": 4.738999999999929,
+  "valid_p10": -0.03500000000002146,
+  "entries": 20.291666666666664,
+  "rov_train": 0.025893136398724023,
+  "rov_valid": 0.06056751598469748
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 72.36000000000004,
+  "valid": 62.326250000000016,
+  "train_p10": 4.738999999999929,
+  "valid_p10": -0.03500000000002146,
+  "entries": 20.3125,
+  "rov_train": 0.025890600643329202,
+  "rov_valid": 0.06021670817099947
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 90.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 72.36000000000004,
+  "valid": 62.31875000000002,
+  "train_p10": 4.738999999999929,
+  "valid_p10": -0.03500000000002146,
+  "entries": 20.25,
+  "rov_train": 0.025890600643329202,
+  "rov_valid": 0.06056751598469748
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 70.74083333333355,
+  "valid": 36.800000000000026,
+  "train_p10": -23.45000000000003,
+  "valid_p10": -30.4900000000001,
+  "entries": 14.208333333333334,
+  "rov_train": 0.03640514180975452,
+  "rov_valid": 0.03649065051029896
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 70.74083333333355,
+  "valid": 36.800000000000026,
+  "train_p10": -23.45000000000003,
+  "valid_p10": -30.4900000000001,
+  "entries": 14.208333333333334,
+  "rov_train": 0.03640514180975452,
+  "rov_valid": 0.03649065051029896
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 70.74083333333355,
+  "valid": 36.800000000000026,
+  "train_p10": -23.45000000000003,
+  "valid_p10": -30.4900000000001,
+  "entries": 14.208333333333334,
+  "rov_train": 0.03640514180975452,
+  "rov_valid": 0.03649065051029896
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 70.71583333333358,
+  "valid": 52.45375,
+  "train_p10": -23.45000000000003,
+  "valid_p10": -11.91900000000014,
+  "entries": 13.020833333333334,
+  "rov_train": 0.03685493334676805,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 70.71583333333358,
+  "valid": 52.45375,
+  "train_p10": -23.45000000000003,
+  "valid_p10": -11.91900000000014,
+  "entries": 13.020833333333334,
+  "rov_train": 0.03685493334676805,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 70.71583333333358,
+  "valid": 52.45375,
+  "train_p10": -23.45000000000003,
+  "valid_p10": -11.91900000000014,
+  "entries": 13.020833333333334,
+  "rov_train": 0.03685493334676805,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 68.24166666666667,
+  "valid": 70.93749999999999,
+  "train_p10": -4.744000000000082,
+  "valid_p10": 19.107000000000028,
+  "entries": 22.083333333333336,
+  "rov_train": 0.02210578599849911,
+  "rov_valid": 0.06240364547251929
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 68.24166666666667,
+  "valid": 70.92999999999999,
+  "train_p10": -4.744000000000082,
+  "valid_p10": 19.107000000000028,
+  "entries": 22.020833333333336,
+  "rov_train": 0.02210578599849911,
+  "rov_valid": 0.06273472731554317
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 68.22833333333334,
+  "valid": 70.93749999999999,
+  "train_p10": -4.744000000000082,
+  "valid_p10": 19.107000000000028,
+  "entries": 22.125,
+  "rov_train": 0.02210066147581585,
+  "rov_valid": 0.06240364547251929
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 68.22833333333334,
+  "valid": 70.93749999999999,
+  "train_p10": -4.744000000000082,
+  "valid_p10": 19.107000000000028,
+  "entries": 22.125,
+  "rov_train": 0.02210066147581585,
+  "rov_valid": 0.06240364547251929
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 68.22833333333334,
+  "valid": 70.92999999999999,
+  "train_p10": -4.744000000000082,
+  "valid_p10": 19.107000000000028,
+  "entries": 22.0625,
+  "rov_train": 0.02210066147581585,
+  "rov_valid": 0.06273472731554317
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 68.22833333333334,
+  "valid": 70.92999999999999,
+  "train_p10": -4.744000000000082,
+  "valid_p10": 19.107000000000028,
+  "entries": 22.0625,
+  "rov_train": 0.02210066147581585,
+  "rov_valid": 0.06273472731554317
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 65.40333333333358,
+  "valid": 52.45375,
+  "train_p10": -29.90699999999997,
+  "valid_p10": -11.91900000000014,
+  "entries": 14.229166666666666,
+  "rov_train": 0.0303539880508536,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 65.40333333333358,
+  "valid": 52.45375,
+  "train_p10": -29.90699999999997,
+  "valid_p10": -11.91900000000014,
+  "entries": 14.229166666666666,
+  "rov_train": 0.0303539880508536,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 65.40333333333358,
+  "valid": 52.45375,
+  "train_p10": -29.90699999999997,
+  "valid_p10": -11.91900000000014,
+  "entries": 14.229166666666666,
+  "rov_train": 0.0303539880508536,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 65.40333333333358,
+  "valid": 52.45375,
+  "train_p10": -29.90699999999997,
+  "valid_p10": -11.91900000000014,
+  "entries": 14.229166666666666,
+  "rov_train": 0.0303539880508536,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 65.40333333333358,
+  "valid": 52.45375,
+  "train_p10": -29.90699999999997,
+  "valid_p10": -11.91900000000014,
+  "entries": 14.229166666666666,
+  "rov_train": 0.0303539880508536,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 65.40333333333358,
+  "valid": 52.45375,
+  "train_p10": -29.90699999999997,
+  "valid_p10": -11.91900000000014,
+  "entries": 14.229166666666666,
+  "rov_train": 0.0303539880508536,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 65.04916666666672,
+  "valid": 140.18749999999994,
+  "train_p10": -48.448000000000086,
+  "valid_p10": -4.004999999999992,
+  "entries": 20.3125,
+  "rov_train": 0.02327476501310156,
+  "rov_valid": 0.1354426068746633
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 65.04916666666672,
+  "valid": 140.24124999999995,
+  "train_p10": -48.448000000000086,
+  "valid_p10": -4.004999999999992,
+  "entries": 20.25,
+  "rov_train": 0.02327476501310156,
+  "rov_valid": 0.13630029727953383
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 65.01500000000006,
+  "valid": 140.18749999999994,
+  "train_p10": -48.448000000000086,
+  "valid_p10": -4.004999999999992,
+  "entries": 20.354166666666664,
+  "rov_train": 0.023261603744134902,
+  "rov_valid": 0.1354426068746633
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 65.01500000000006,
+  "valid": 140.18749999999994,
+  "train_p10": -48.448000000000086,
+  "valid_p10": -4.004999999999992,
+  "entries": 20.354166666666664,
+  "rov_train": 0.023261603744134902,
+  "rov_valid": 0.1354426068746633
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 65.01500000000006,
+  "valid": 140.24124999999995,
+  "train_p10": -48.448000000000086,
+  "valid_p10": -4.004999999999992,
+  "entries": 20.291666666666664,
+  "rov_train": 0.023261603744134902,
+  "rov_valid": 0.13630029727953383
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 65.01500000000006,
+  "valid": 140.24124999999995,
+  "train_p10": -48.448000000000086,
+  "valid_p10": -4.004999999999992,
+  "entries": 20.291666666666664,
+  "rov_train": 0.023261603744134902,
+  "rov_valid": 0.13630029727953383
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 59.908333333333566,
+  "valid": 36.800000000000026,
+  "train_p10": -23.45000000000003,
+  "valid_p10": -30.4900000000001,
+  "entries": 13.875,
+  "rov_train": 0.034329718103781034,
+  "rov_valid": 0.03649065051029896
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 59.908333333333566,
+  "valid": 36.800000000000026,
+  "train_p10": -23.45000000000003,
+  "valid_p10": -30.4900000000001,
+  "entries": 13.875,
+  "rov_train": 0.034329718103781034,
+  "rov_valid": 0.03649065051029896
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 59.908333333333566,
+  "valid": 36.800000000000026,
+  "train_p10": -23.45000000000003,
+  "valid_p10": -30.4900000000001,
+  "entries": 13.875,
+  "rov_train": 0.034329718103781034,
+  "rov_valid": 0.03649065051029896
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 59.88333333333359,
+  "valid": 52.45375,
+  "train_p10": -23.45000000000003,
+  "valid_p10": -11.91900000000014,
+  "entries": 12.6875,
+  "rov_train": 0.034801862814989454,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 59.88333333333359,
+  "valid": 52.45375,
+  "train_p10": -23.45000000000003,
+  "valid_p10": -11.91900000000014,
+  "entries": 12.6875,
+  "rov_train": 0.034801862814989454,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 59.88333333333359,
+  "valid": 52.45375,
+  "train_p10": -23.45000000000003,
+  "valid_p10": -11.91900000000014,
+  "entries": 12.6875,
+  "rov_train": 0.034801862814989454,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 56.89583333333334,
+  "valid": 70.77999999999999,
+  "train_p10": -4.861000000000084,
+  "valid_p10": 19.107000000000028,
+  "entries": 20.3125,
+  "rov_train": 0.020357480639894284,
+  "rov_valid": 0.06838432609604045
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 56.89583333333334,
+  "valid": 70.7725,
+  "train_p10": -4.861000000000084,
+  "valid_p10": 19.107000000000028,
+  "entries": 20.25,
+  "rov_train": 0.020357480639894284,
+  "rov_valid": 0.06878370514535354
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 56.882500000000014,
+  "valid": 70.77999999999999,
+  "train_p10": -4.861000000000084,
+  "valid_p10": 19.107000000000028,
+  "entries": 20.354166666666664,
+  "rov_train": 0.020351890717153775,
+  "rov_valid": 0.06838432609604045
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 56.882500000000014,
+  "valid": 70.77999999999999,
+  "train_p10": -4.861000000000084,
+  "valid_p10": 19.107000000000028,
+  "entries": 20.354166666666664,
+  "rov_train": 0.020351890717153775,
+  "rov_valid": 0.06838432609604045
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 56.882500000000014,
+  "valid": 70.7725,
+  "train_p10": -4.861000000000084,
+  "valid_p10": 19.107000000000028,
+  "entries": 20.291666666666664,
+  "rov_train": 0.020351890717153775,
+  "rov_valid": 0.06878370514535354
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 30.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 56.882500000000014,
+  "valid": 70.7725,
+  "train_p10": -4.861000000000084,
+  "valid_p10": 19.107000000000028,
+  "entries": 20.291666666666664,
+  "rov_train": 0.020351890717153775,
+  "rov_valid": 0.06878370514535354
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 54.880833333333584,
+  "valid": 52.45375,
+  "train_p10": -30.03699999999998,
+  "valid_p10": -11.91900000000014,
+  "entries": 13.5625,
+  "rov_train": 0.028125290938768244,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 54.880833333333584,
+  "valid": 52.45375,
+  "train_p10": -30.03699999999998,
+  "valid_p10": -11.91900000000014,
+  "entries": 13.5625,
+  "rov_train": 0.028125290938768244,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 54.880833333333584,
+  "valid": 52.45375,
+  "train_p10": -30.03699999999998,
+  "valid_p10": -11.91900000000014,
+  "entries": 13.5625,
+  "rov_train": 0.028125290938768244,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": 54.880833333333584,
+  "valid": 52.45375,
+  "train_p10": -30.03699999999998,
+  "valid_p10": -11.91900000000014,
+  "entries": 13.5625,
+  "rov_train": 0.028125290938768244,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": 54.880833333333584,
+  "valid": 52.45375,
+  "train_p10": -30.03699999999998,
+  "valid_p10": -11.91900000000014,
+  "entries": 13.5625,
+  "rov_train": 0.028125290938768244,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": 54.880833333333584,
+  "valid": 52.45375,
+  "train_p10": -30.03699999999998,
+  "valid_p10": -11.91900000000014,
+  "entries": 13.5625,
+  "rov_train": 0.028125290938768244,
+  "rov_valid": 0.06048049441719621
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 4.000833333333406,
+  "valid": 35.91250000000004,
+  "train_p10": -55.84100000000031,
+  "valid_p10": -31.75700000000009,
+  "entries": 22.083333333333336,
+  "rov_train": 0.0012960053557063884,
+  "rov_valid": 0.031592189152871916
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": 4.000833333333406,
+  "valid": 36.00250000000004,
+  "train_p10": -55.84100000000031,
+  "valid_p10": -31.75700000000009,
+  "entries": 22.020833333333336,
+  "rov_train": 0.0012960053557063884,
+  "rov_valid": 0.03184276075254258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 3.943333333333406,
+  "valid": 35.91250000000004,
+  "train_p10": -55.84100000000031,
+  "valid_p10": -31.75700000000009,
+  "entries": 22.125,
+  "rov_train": 0.0012773326099074496,
+  "rov_valid": 0.031592189152871916
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 3.943333333333406,
+  "valid": 35.91250000000004,
+  "train_p10": -55.84100000000031,
+  "valid_p10": -31.75700000000009,
+  "entries": 22.125,
+  "rov_train": 0.0012773326099074496,
+  "rov_valid": 0.031592189152871916
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": 3.943333333333406,
+  "valid": 36.00250000000004,
+  "train_p10": -55.84100000000031,
+  "valid_p10": -31.75700000000009,
+  "entries": 22.0625,
+  "rov_train": 0.0012773326099074496,
+  "rov_valid": 0.03184276075254258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": 3.943333333333406,
+  "valid": 36.00250000000004,
+  "train_p10": -55.84100000000031,
+  "valid_p10": -31.75700000000009,
+  "entries": 22.0625,
+  "rov_train": 0.0012773326099074496,
+  "rov_valid": 0.03184276075254258
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": -0.35000000000002035,
+  "valid": 98.87749999999994,
+  "train_p10": -30.41000000000002,
+  "valid_p10": -28.519000000000098,
+  "entries": 13.020833333333334,
+  "rov_train": -0.00018240931434077034,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": -0.35000000000002035,
+  "valid": 98.87749999999994,
+  "train_p10": -30.41000000000002,
+  "valid_p10": -28.519000000000098,
+  "entries": 13.020833333333334,
+  "rov_train": -0.00018240931434077034,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": -0.35000000000002035,
+  "valid": 98.87749999999994,
+  "train_p10": -30.41000000000002,
+  "valid_p10": -28.519000000000098,
+  "entries": 13.020833333333334,
+  "rov_train": -0.00018240931434077034,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": -1.1675000000000704,
+  "valid": 81.28874999999998,
+  "train_p10": -30.41000000000002,
+  "valid_p10": -52.2610000000001,
+  "entries": 14.208333333333334,
+  "rov_train": -0.000600827005565727,
+  "rov_valid": 0.08060541757252886
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": -1.1675000000000704,
+  "valid": 81.28874999999998,
+  "train_p10": -30.41000000000002,
+  "valid_p10": -52.2610000000001,
+  "entries": 14.208333333333334,
+  "rov_train": -0.000600827005565727,
+  "rov_valid": 0.08060541757252886
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": -1.1675000000000704,
+  "valid": 81.28874999999998,
+  "train_p10": -30.41000000000002,
+  "valid_p10": -52.2610000000001,
+  "entries": 14.208333333333334,
+  "rov_train": -0.000600827005565727,
+  "rov_valid": 0.08060541757252886
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": -7.441666666666593,
+  "valid": 35.75500000000004,
+  "train_p10": -67.1630000000001,
+  "valid_p10": -31.75700000000009,
+  "entries": 20.3125,
+  "rov_train": -0.0026626481452106062,
+  "rov_valid": 0.034544808979428215
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": -7.441666666666593,
+  "valid": 35.84500000000003,
+  "train_p10": -67.1630000000001,
+  "valid_p10": -31.75700000000009,
+  "entries": 20.25,
+  "rov_train": -0.0026626481452106062,
+  "rov_valid": 0.03483771112982019
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": -7.499166666666594,
+  "valid": 35.75500000000004,
+  "train_p10": -67.1630000000001,
+  "valid_p10": -31.75700000000009,
+  "entries": 20.354166666666664,
+  "rov_train": -0.0026831137954506368,
+  "rov_valid": 0.034544808979428215
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": -7.499166666666594,
+  "valid": 35.75500000000004,
+  "train_p10": -67.1630000000001,
+  "valid_p10": -31.75700000000009,
+  "entries": 20.354166666666664,
+  "rov_train": -0.0026831137954506368,
+  "rov_valid": 0.034544808979428215
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": -7.499166666666594,
+  "valid": 35.84500000000003,
+  "train_p10": -67.1630000000001,
+  "valid_p10": -31.75700000000009,
+  "entries": 20.291666666666664,
+  "rov_train": -0.0026831137954506368,
+  "rov_valid": 0.03483771112982019
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 0.5,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": -7.499166666666594,
+  "valid": 35.84500000000003,
+  "train_p10": -67.1630000000001,
+  "valid_p10": -31.75700000000009,
+  "entries": 20.291666666666664,
+  "rov_train": -0.0026831137954506368,
+  "rov_valid": 0.03483771112982019
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": -10.491666666666697,
+  "valid": 98.87749999999994,
+  "train_p10": -35.76700000000001,
+  "valid_p10": -28.519000000000098,
+  "entries": 14.229166666666666,
+  "rov_train": -0.00486923079303102,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": -10.491666666666697,
+  "valid": 98.87749999999994,
+  "train_p10": -35.76700000000001,
+  "valid_p10": -28.519000000000098,
+  "entries": 14.229166666666666,
+  "rov_train": -0.00486923079303102,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": -10.491666666666697,
+  "valid": 98.87749999999994,
+  "train_p10": -35.76700000000001,
+  "valid_p10": -28.519000000000098,
+  "entries": 14.229166666666666,
+  "rov_train": -0.00486923079303102,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": -10.491666666666697,
+  "valid": 98.87749999999994,
+  "train_p10": -35.76700000000001,
+  "valid_p10": -28.519000000000098,
+  "entries": 14.229166666666666,
+  "rov_train": -0.00486923079303102,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": -10.491666666666697,
+  "valid": 98.87749999999994,
+  "train_p10": -35.76700000000001,
+  "valid_p10": -28.519000000000098,
+  "entries": 14.229166666666666,
+  "rov_train": -0.00486923079303102,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": -10.491666666666697,
+  "valid": 98.87749999999994,
+  "train_p10": -35.76700000000001,
+  "valid_p10": -28.519000000000098,
+  "entries": 14.229166666666666,
+  "rov_train": -0.00486923079303102,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": -12.069166666666689,
+  "valid": 98.87749999999994,
+  "train_p10": -35.1989999999999,
+  "valid_p10": -28.519000000000098,
+  "entries": 12.6875,
+  "rov_train": -0.007014129963115657,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": -12.069166666666689,
+  "valid": 98.87749999999994,
+  "train_p10": -35.1989999999999,
+  "valid_p10": -28.519000000000098,
+  "entries": 12.6875,
+  "rov_train": -0.007014129963115657,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": -12.069166666666689,
+  "valid": 98.87749999999994,
+  "train_p10": -35.1989999999999,
+  "valid_p10": -28.519000000000098,
+  "entries": 12.6875,
+  "rov_train": -0.007014129963115657,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": -12.88666666666674,
+  "valid": 81.28874999999998,
+  "train_p10": -35.13600000000016,
+  "valid_p10": -52.2610000000001,
+  "entries": 13.875,
+  "rov_train": -0.007384542506007384,
+  "rov_valid": 0.08060541757252886
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": -12.88666666666674,
+  "valid": 81.28874999999998,
+  "train_p10": -35.13600000000016,
+  "valid_p10": -52.2610000000001,
+  "entries": 13.875,
+  "rov_train": -0.007384542506007384,
+  "rov_valid": 0.08060541757252886
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.04,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": -12.88666666666674,
+  "valid": 81.28874999999998,
+  "train_p10": -35.13600000000016,
+  "valid_p10": -52.2610000000001,
+  "entries": 13.875,
+  "rov_train": -0.007384542506007384,
+  "rov_valid": 0.08060541757252886
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": -21.55083333333336,
+  "valid": 98.87749999999994,
+  "train_p10": -36.908,
+  "valid_p10": -28.519000000000098,
+  "entries": 13.5625,
+  "rov_train": -0.011044355937371627,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": -21.55083333333336,
+  "valid": 98.87749999999994,
+  "train_p10": -36.908,
+  "valid_p10": -28.519000000000098,
+  "entries": 13.5625,
+  "rov_train": -0.011044355937371627,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": -21.55083333333336,
+  "valid": 98.87749999999994,
+  "train_p10": -36.908,
+  "valid_p10": -28.519000000000098,
+  "entries": 13.5625,
+  "rov_train": -0.011044355937371627,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.02
+  },
+  "train": -21.55083333333336,
+  "valid": 98.87749999999994,
+  "train_p10": -36.908,
+  "valid_p10": -28.519000000000098,
+  "entries": 13.5625,
+  "rov_train": -0.011044355937371627,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.02
+  },
+  "train": -21.55083333333336,
+  "valid": 98.87749999999994,
+  "train_p10": -36.908,
+  "valid_p10": -28.519000000000098,
+  "entries": 13.5625,
+  "rov_train": -0.011044355937371627,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.02
+  },
+  "train": -21.55083333333336,
+  "valid": 98.87749999999994,
+  "train_p10": -36.908,
+  "valid_p10": -28.519000000000098,
+  "entries": 13.5625,
+  "rov_train": -0.011044355937371627,
+  "rov_valid": 0.11400824701258375
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": -114.07583333333338,
+  "valid": 75.70374999999996,
+  "train_p10": -210.32300000000032,
+  "valid_p10": -53.60700000000005,
+  "entries": 22.083333333333336,
+  "rov_train": -0.03695302419245992,
+  "rov_valid": 0.0665965106740473
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": -114.07583333333338,
+  "valid": 75.87124999999995,
+  "train_p10": -210.32300000000032,
+  "valid_p10": -53.60700000000005,
+  "entries": 22.020833333333336,
+  "rov_train": -0.03695302419245992,
+  "rov_valid": 0.06710506386351897
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": -114.13333333333338,
+  "valid": 75.70374999999996,
+  "train_p10": -210.32300000000032,
+  "valid_p10": -53.60700000000005,
+  "entries": 22.125,
+  "rov_train": -0.03697030309655983,
+  "rov_valid": 0.0665965106740473
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": -114.13333333333338,
+  "valid": 75.70374999999996,
+  "train_p10": -210.32300000000032,
+  "valid_p10": -53.60700000000005,
+  "entries": 22.125,
+  "rov_train": -0.03697030309655983,
+  "rov_valid": 0.0665965106740473
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": -114.13333333333338,
+  "valid": 75.87124999999995,
+  "train_p10": -210.32300000000032,
+  "valid_p10": -53.60700000000005,
+  "entries": 22.0625,
+  "rov_train": -0.03697030309655983,
+  "rov_valid": 0.06710506386351897
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": true,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": -114.13333333333338,
+  "valid": 75.87124999999995,
+  "train_p10": -210.32300000000032,
+  "valid_p10": -53.60700000000005,
+  "entries": 22.0625,
+  "rov_train": -0.03697030309655983,
+  "rov_valid": 0.06710506386351897
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": -124.63250000000006,
+  "valid": 80.10874999999997,
+  "train_p10": -238.62700000000038,
+  "valid_p10": -53.60700000000005,
+  "entries": 20.3125,
+  "rov_train": -0.04459384030790114,
+  "rov_valid": 0.07739732810322378
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.3,
+   "min_edge": 0.01
+  },
+  "train": -124.63250000000006,
+  "valid": 80.27624999999996,
+  "train_p10": -238.62700000000038,
+  "valid_p10": -53.60700000000005,
+  "entries": 20.25,
+  "rov_train": -0.04459384030790114,
+  "rov_valid": 0.07802038800628329
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": -124.69000000000007,
+  "valid": 80.10874999999997,
+  "train_p10": -238.62700000000038,
+  "valid_p10": -53.60700000000005,
+  "entries": 20.354166666666664,
+  "rov_train": -0.0446126181782078,
+  "rov_valid": 0.07739732810322378
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.0,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": -124.69000000000007,
+  "valid": 80.10874999999997,
+  "train_p10": -238.62700000000038,
+  "valid_p10": -53.60700000000005,
+  "entries": 20.354166666666664,
+  "rov_train": -0.0446126181782078,
+  "rov_valid": 0.07739732810322378
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 0.6,
+   "min_edge": 0.01
+  },
+  "train": -124.69000000000007,
+  "valid": 80.27624999999996,
+  "train_p10": -238.62700000000038,
+  "valid_p10": -53.60700000000005,
+  "entries": 20.291666666666664,
+  "rov_train": -0.0446126181782078,
+  "rov_valid": 0.07802038800628329
+ },
+ {
+  "params": {
+   "exit": "maker_taker",
+   "target_frac": 1.0,
+   "H": 12.0,
+   "min_move": 0.02,
+   "trade_ft": false,
+   "chase": 1.0,
+   "min_edge": 0.01
+  },
+  "train": -124.69000000000007,
+  "valid": 80.27624999999996,
+  "train_p10": -238.62700000000038,
+  "valid_p10": -53.60700000000005,
+  "entries": 20.291666666666664,
+  "rov_train": -0.0446126181782078,
+  "rov_valid": 0.07802038800628329
+ }
+]

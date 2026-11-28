@@ -15,24 +15,24 @@ fair_after, jump = expected_price_after(
     home_margin_before=None,     # optional, not needed: the price already encodes it
     possession_hint=None,        # who the market thought had the ball; None = the scorer (normal)
 )
-# -> (0.7345, 0.1845)   jump is signed (+ = home up). Away contract: 1 - fair_after, -jump.
+# -> (0.6719, 0.1219)   jump is signed (+ = home up). Away contract: 1 - fair_after, -jump.
 
 trade_plan(0.55, True, 2, 4, 120.0, capture=0.6, contracts=100)
-# -> {'buy': 'home', 'pre_c': 55.0, 'fair_after_c': 73.4, 'jump_c': 18.45, 'limit_c': 66,
-#     'exit_target_c': 73.4, 'edge_at_limit_c': 5.9, 'go': True}
+# -> {'buy': 'home', 'pre_c': 55.0, 'fair_after_c': 67.2, 'jump_c': 12.19, 'limit_c': 62,
+#     'exit_target_c': 67.2, 'edge_at_limit_c': 3.54, 'go': True}
 ```
 
 * Stdlib only (`statistics.NormalDist`), **~1 µs per call**; parameters load from `params.json`
   (override path with env `FV_PARAMS`).
-* `jump_table.json` (36 KB) is the same model precomputed for a phone/JS client:
+* `jump_table.json` (52 KB) is the same model precomputed for a phone/JS client:
   `table[pts][i_minutes_left][pre_c-1]` = jump in cents of the scorer's contract, rows at
   `minutes_left` (48 … 0, dense in the last 2 min). `lookup_jump()` shows the bilinear interpolation.
-  Median interpolation error vs the function 0.004c, p99 < 0.8c (worst in the final seconds, where
-  you should call the function instead; porting it needs only Phi and Phi^-1).
+  Interpolation error vs the function: median 0.004c, p99 0.05c, max 0.14c. Porting the function itself
+  needs only Phi and Phi^-1.
 
 ## The model
 
-**Level model** (fitted to Kalshi 1-minute mids, 55 games):
+**Level model** (fitted to Kalshi 1-minute mids, 90 games, Nov 15-27 2026):
 
 ```
 D(T)  = sigma * (T + c)^alpha               market-implied st.dev. of the rest-of-game margin (points)
@@ -54,11 +54,11 @@ Fitted parameters (`params.json`):
 
 | param | value | meaning |
 |---|---|---|
-| sigma, c, alpha | 0.2207, 23.3 s, 0.586 | D(T): 23.6 pts at tip, 15.8 at half, 10.6 with 12 min left, 7.2 at 6 min, 4.1 at 2 min, 3.0 at 1 min |
+| sigma, c, alpha | 0.2355, 25.0 s, 0.575 | D(T): 23.1 pts at tip, 15.6 at half, 10.6 with 12 min left, 7.2 at 6 min, 4.1 at 2 min, 3.0 at 1 min |
 | k | 1.02 | pregame strength drifts out linearly with time (k≈1 = consistent with the pregame price) |
-| h | 0.50 | having the ball is worth ~0.5 pt vs unknown (≈1 pt swing between teams) |
-| eff_points 1 / 2 / 3 | 0.53 / 1.69 / 2.61 | market reaction to a FT / 2 / 3 (live-price definition) |
-| late_factor | 0.78 | reaction shrinks ×0.78 by 3:00 left in Q4 (linear from 6:00) and in OT |
+| h | 0.48 | having the ball is worth ~0.5 pt vs unknown (≈1 pt swing between teams) |
+| eff_points 1 / 2 / 3 | 0.52 / 1.67 / 2.61 | market reaction to a FT / 2 / 3 (live-price definition) |
+| late_factor | 0.79 | reaction shrinks ×0.79 by 3:00 left in Q4 (linear from 6:00) and in OT |
 
 Why `eff_points` < points: the market already prices that the scoring team had the ball (a possession
 is worth ~1 point) and most of a free throw's value when the foul is called (FT% ≈ 78%). The purely
@@ -70,11 +70,11 @@ Typical jumps (scorer at 50c, cents):
 
 | pts | Q1 12:00 | Q2 6:00 | Q3 6:00 | Q4 6:00 | Q4 2:00 | Q4 0:30 |
 |---|---|---|---|---|---|---|
-| FT | 0.9 | 1.2 | 1.6 | 2.9 | 3.2 | 5.6 |
-| 2 | 2.9 | 3.8 | 5.0 | 9.3 | 9.9 | 17.0 |
-| 3 | 4.4 | 5.8 | 7.7 | 14.1 | 14.9 | 24.4 |
+| FT | 0.9 | 1.2 | 1.6 | 2.9 | 4.0 | 6.9 |
+| 2 | 2.9 | 3.8 | 5.0 | 9.1 | 12.5 | 21.2 |
+| 3 | 4.5 | 5.8 | 7.8 | 14.1 | 19.1 | 30.8 |
 
-At 80c the jumps are ~65% of these. Early-game FTs and 2s (1-3c) are below or near Kalshi's taker
+Scorer at 80c: 2s 2.0 / 2.5 / 3.3 / 5.8 / 7.7 / 11.9, 3s 3.0 / 3.9 / 5.0 / 8.5 / 11.0 / 15.7. Early-game FTs and 2s (1-3c) are below or near Kalshi's taker
 fee (0.07·P·(1−P) rounded up to the cent per order: 1.75c/contract at 50c), so `trade_plan` returns
 `go=False` there.
 
@@ -92,21 +92,21 @@ fee (0.07·P·(1−P) rounded up to the cent per order: 1.75c/contract at 50c), 
 
 ## Calibration evidence
 
-### Level model vs Kalshi mids (3,313 rows, 55 games; 5-fold cross-validation by game)
+### Level model vs Kalshi mids (5,249 rows, 90 games; 5-fold cross-validation by game)
 
 | variant | CV MAE | CV RMSE | bias |
 |---|---|---|---|
-| **probit, free alpha (used)** | **1.83c** | 2.70c | −0.16c |
-| probit, alpha = 0.5 (pure Brownian) | 2.06c | 2.90c | −0.21c |
-| no possession term | 2.08c | 3.22c | −0.08c |
-| logistic link | 1.95c | 2.85c | −0.17c |
-| *ESPN winprobability vs Kalshi mid, same rows* | *5.31c* | *6.95c* | *+0.09c* (corr 0.974) |
+| **probit, free alpha (used)** | **1.95c** | 2.88c | −0.03c |
+| probit, alpha = 0.5 (pure Brownian) | 2.10c | 2.99c | −0.05c |
+| no possession term | 2.15c | 3.28c | +0.06c |
+| logistic link | 2.05c | 3.00c | −0.05c |
+| *ESPN winprobability vs Kalshi mid, same rows* | *5.08c* | *6.67c* | *−0.24c* (corr 0.977) |
 
-MAE by time left: 1.15c (Q1), 1.46c (Q2), 1.98c (Q3), 2.14c (Q4 > 5 min), 2.57c (2–5 min), 4.11c (< 2 min).
-Row-level Brier on the final result: Kalshi mid 0.1768, model 0.1762 (the same, as intended).
+In-sample MAE by time left: 1.30c (Q1), 1.56c (Q2), 2.00c (Q3), 2.34c (Q4 > 5 min), 2.82c (2–5 min),
+4.92c (< 2 min). Row-level Brier on the final result: Kalshi mid 0.1911, model 0.1919 (about the same, as intended).
 
 The market behaves as if margins were noisier than the textbook Brownian motion (sigma·sqrt(2880) ≈ 13–16
-pts; ESPN's own curve fits D(2880) ≈ 18). Kalshi's D(T) is larger early and shrinks faster (alpha 0.59).
+pts; ESPN's own curve fits D(2880) ≈ 16). Kalshi's D(T) is larger early and shrinks faster (alpha 0.575).
 ESPN's win probability is a poor proxy for the Kalshi price (MAE 5.3c), so the app should anchor on
 the live Kalshi price, not on ESPN.
 
@@ -117,31 +117,32 @@ eff_points are fitted **leave-one-game-out** (the held-out game never informs it
 
 | before-price definition | model | n | corr | MAE | bias (scorer view) | slope real~pred |
 |---|---|---|---|---|---|---|
-| live: median fill [t0−12, t0−4] (what the app sees at the tap) | **empirical (default)** | 375 | **0.912** | **1.58c** | −0.03c | 1.00 |
-| | structural level model only | 375 | 0.844 | 2.15c | −0.73c | 1.18 |
+| live: median fill [t0−12, t0−4] (what the app sees at the tap) | **empirical (default)** | 375 | **0.912** | **1.58c** | −0.05c | 1.00 |
+| | structural level model only | 375 | 0.856 | 2.06c | −1.12c | 1.17 |
 | | ESPN Δwin-prob (benchmark) | 375 | 0.816 | 2.12c | −0.34c | 1.10 |
-| task window: median fill [t0−60, t0−8] | **empirical** (refit on this window) | 396 | **0.911** | **1.74c** | −0.08c | 1.02 |
-| | structural level model only | 396 | 0.857 | 2.36c | −1.18c | 1.33 |
+| task window: median fill [t0−60, t0−8] | **empirical** (refit on this window) | 396 | **0.911** | **1.75c** | −0.10c | 1.03 |
+| | structural level model only | 396 | 0.868 | 2.27c | −1.46c | 1.32 |
 | | ESPN Δwin-prob | 396 | 0.814 | 2.40c | −0.84c | 1.24 |
 
 corr is on signed home-dollar moves; bias "scorer view" = mean(predicted − realized) with both signed
 in the scorer's favour (+ = model over-predicts the jump size). Correlation of jump *size* alone
-(scorer view): 0.77 (empirical) vs 0.69 (structural) vs 0.63 (ESPN). Direction right on 96.7% of
+(scorer view): 0.77 (empirical) vs 0.65 (structural) vs 0.63 (ESPN). Direction right on 96.7% of
 scores with a > 0.5c move (the misses are mostly FTs).
 
-LAL@SAS alone (live window, held out): n=92, corr 0.912, MAE 1.51c, bias +0.17c (ESPN: corr 0.795,
-MAE 2.17c). Every held-out game: corr 0.91–0.93, MAE 1.46–1.80c.
+LAL@SAS alone (live window, held out): n=92, corr 0.913, MAE 1.50c, bias +0.16c (ESPN: corr 0.795,
+MAE 2.17c). Task window: corr 0.896, MAE 1.81c, bias +0.40c (ESPN: 0.799, 2.48c).
+Every held-out game (live): corr 0.91–0.93, MAE 1.46–1.80c.
 
-By score type (live, LOO): FT n=86 MAE 1.72c, bias −0.01c (size corr 0.18: FT moves are small and
-noisy); 2s n=204 MAE 1.69c, bias −0.08c; 3s n=85 MAE 1.20c, bias +0.05c, size corr 0.86.
-By time: 1st half MAE 1.07c, 2nd half > 6 min 1.59c, last 6 min + OT 3.00c (bias +0.49c; n=59).
+By score type (live, LOO): FT n=86 MAE 1.72c, bias −0.04c (size corr 0.18: FT moves are small and
+noisy); 2s n=204 MAE 1.68c, bias −0.10c; 3s n=85 MAE 1.20c, bias +0.05c, size corr 0.86.
+By time: 1st half MAE 1.07c, 2nd half > 6 min 1.58c, last 6 min + OT 2.97c (bias +0.41c; n=59).
 
-eff_points per game (live): 2s 1.44–1.94, 3s 2.39–2.93, FTs 0.42–1.21. That spread is the game-to-game
+eff_points per game (live): 2s 1.43–1.91, 3s 2.38–2.89, FTs 0.42–1.21. That spread is the game-to-game
 uncertainty; the pooled values are what the app uses.
 
-**Robustness:** refitting the level model **without** the five Nov 27 games (45 games) gives sigma 0.215,
-alpha 0.589, h 0.48, and the same jump validation (live: corr 0.911, MAE 1.57c; task window: corr
-0.910, MAE 1.75c). `validation_holdout_nov27.json`.
+**Robustness:** refitting the level model **without** the five Nov 27 games (79 games) gives sigma 0.230,
+alpha 0.578, h 0.45, and the same jump validation (live: corr 0.912, MAE 1.58c; task window: corr
+0.911, MAE 1.74c). `validation_holdout_nov27.json`.
 
 ## How the app should use it
 
@@ -170,7 +171,7 @@ python model/calibrate.py --exclude 26NOV27 --out /tmp/p.json && \
 
 ## Caveats
 
-* Jumps are validated on 5 games from one night (≈ 380 scores). The level fit uses 55 games.
+* Jumps are validated on 5 games from one night (≈ 380 scores). The level fit uses 90 games.
 * "realized" is a 20–60 s median. It includes what happened next (the opponent's possession) and
   ignores how fast you could actually exit.
 * The candle mid is a 1-minute close and can be stale. Rows with wide spreads were dropped.
