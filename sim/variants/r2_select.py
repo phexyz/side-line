@@ -35,6 +35,7 @@ class Params(_RP):
     early_frac: float = 1.0
     q4_cap: float = 0.0
     q4_tl: float = 720.0
+    late_period: int = 4            # plays in periods >= late_period (and clock <= q4_tl in that period) are "late"
     q4_usd: float = 0.0             # cap_usd for late plays (<=0: same)
     q4_exp: float = 0.0             # max_exposure_usd for late plays (<=0: same)
     max_age: float = 1e9
@@ -51,7 +52,8 @@ class SelectRest(RestEntry):
         self.last_tap = None            # (t, open-dict, extra orders, qty bought, side)
 
     def _late(self, press):
-        return press.period >= 4 and parse_clock(press.clock) <= self.p.q4_tl
+        p = self.p
+        return press.period > p.late_period or (press.period == p.late_period and parse_clock(press.clock) <= p.q4_tl)
 
     def _dead(self, press):
         p = self.p
