@@ -83,13 +83,62 @@ def _game(name):
     return _GAME_CACHE[name]
 
 
+STRICT = False      # module-level switches so evaluate.py --strict can flip them for every run
+REACT = 0.5         # strict timing: the basket can't be earlier than first market evidence - REACT
+
+
+def _first_evidence(g, t0, s):
+    """First fill that shows the market reacting to the play: same-direction taker paying >= 1c over the
+    last same-direction price seen 6 s before the stamp, inside [t0-6, t0+4]."""
+    import bisect as _b
+    BP = g.P if s == 1 else 1.0 - g.P
+    i0 = _b.bisect_right(g.T, t0 - 6.0) - 1
+    ref = None
+    while i0 >= 0 and g.T[i0] >= t0 - 66:
+        if g.D[i0] == s:
+            ref = BP[i0]
+            break
+        i0 -= 1
+    if ref is None:
+        return None
+    lo, hi = _b.bisect_right(g.T, t0 - 6.0), _b.bisect_right(g.T, t0 + 4.0)
+    for j in range(lo, hi):
+        if g.D[j] == s and BP[j] >= ref + 0.01 - 1e-9:
+            return float(g.T[j])
+    return None
+
+
+def _strict_timing(g, presses):
+    """Shift each press later if its assumed event time precedes first market evidence - REACT."""
+    from datetime import datetime
+    stamps = {p["id"]: (p["t0"], p["s"]) for p in g.plays}
+    for pr in presses:
+        if pr.play_id not in stamps:
+            continue
+        t0, s = stamps[pr.play_id]
+        if pr.t_event < t0 - 6.0:          # not timed off this play (e.g. placebo presses): leave alone
+            continue
+        fe = _first_evidence(g, t0, s)
+        if fe is None:
+            continue
+        delta = (fe - REACT) - pr.t_event
+        if delta > 0:
+            pr.t_event += delta
+            pr.t_press += delta
+            pr.t_server += delta
+    presses.sort(key=lambda x: x.t_server)
+    return presses
+
+
 def run_one(game: str, params: Params, profile="optimized", seed=0, share=0.5, ioc_window=3.0,
             strategy_cls=RefStrategy, relay_lat=RELAY_LAT, keep_log=False) -> dict:
     g = _game(game)
-    ex = Exchange(g, share=share, ioc_window=ioc_window, seed=seed)
+    ex = Exchange(g, share=share, ioc_window=ioc_window, seed=seed, strict=STRICT)
     bx = GuardedBroker(ex)
     strat = strategy_cls(params)
     presses = simulate_presses(game, profile, seed)
+    if STRICT:
+        presses = _strict_timing(g, presses)
     from types import SimpleNamespace
     HIDDEN = ("t_event", "truth_team", "truth_points", "kind")      # ground truth: never shown to the engine
     views = [SimpleNamespace(**{k: v for k, v in pr.to_dict().items() if k not in HIDDEN}) for pr in presses]

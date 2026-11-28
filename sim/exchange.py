@@ -65,7 +65,14 @@ class RestingOrder:
 
 class Exchange:
     def __init__(self, game: Game | str, share: float = 0.5, ioc_window: float = 3.0,
-                 queue: float = 0.5, seed: int = 0):
+                 queue: float = 0.5, seed: int = 0, strict: bool = False):
+        """strict=True (conservative, from the backtest review):
+          * IOC: a later fill at price p only counts as liquidity resting at our arrival if no taker in the
+            same direction paid MORE than p before it inside the window (otherwise that ask at p was
+            provably posted after we arrived);
+          * resting orders: only trade-through prints fill us, and only `queue` of them (others' bids/asks
+            at our price or better are ahead of us)."""
+        self.strict = strict
         self.g = load_game(game) if isinstance(game, str) else game
         self.T, self.P, self.Q, self.D = self.g.T, self.g.P, self.g.Q, self.g.D
         self.share, self.ioc_window, self.queue = share, ioc_window, queue
@@ -118,8 +125,19 @@ class Exchange:
         d = self._book_side(side, action)
         lo, hi = self._i(t), self._i(t + self.ioc_window)
         BP = self.P if side == 1 else 1.0 - self.P
-        idx = [j for j in range(lo, hi) if self.D[j] == d and self.left[j] > 1e-9 and
-               ((BP[j] <= limit + 1e-9) if action == "buy" else (BP[j] >= limit - 1e-9))]
+        idx, worst = [], None                     # worst = most aggressive same-direction price so far
+        for j in range(lo, hi):
+            if self.D[j] != d:
+                continue
+            p = BP[j]
+            stale_ok = True
+            if self.strict and worst is not None:
+                stale_ok = (p >= worst - 1e-9) if action == "buy" else (p <= worst + 1e-9)
+            if worst is None or (p > worst if action == "buy" else p < worst):
+                worst = p
+            if stale_ok and self.left[j] > 1e-9 and \
+                    ((p <= limit + 1e-9) if action == "buy" else (p >= limit - 1e-9)):
+                idx.append(j)
         idx.sort(key=lambda j: BP[j] if action == "buy" else -BP[j])
         got, cost = [], 0.0
         want = qty if qty is not None else float("inf")
@@ -204,9 +222,9 @@ class Exchange:
                     through, at = bp > o.price + 1e-9, abs(bp - o.price) < 1e-9
                 else:
                     through, at = bp < o.price - 1e-9, abs(bp - o.price) < 1e-9
-                if not (through or at):
+                if not (through or at) or (self.strict and not through):
                     continue
-                avail = self.left[j] * (1.0 if through else self.queue)
+                avail = self.left[j] * (self.queue if (self.strict or not through) else 1.0)
                 take = float(np.floor(min(avail, o.remaining)))
                 if take <= 0:
                     continue

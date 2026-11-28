@@ -344,7 +344,7 @@ class Engine:
             async with self.lock:
                 tmpl = self.templates["entry"][dec.side]
                 coid = make_coid(self.session, seq if seq is not None else play_id)
-                self.risk.note_order(time.time())
+                self.risk.note_order(recv_wall)
                 res = await self.broker.entry(tmpl, dec.limit, dec.count, coid, self.clock.now(), play_id)
                 self.log.write("order_send", self.clock.now(), play=play_id, body=res.body, send_wall=round(res.send_wall, 4))
                 self.log.write("order_ack", self.clock.now(), play=play_id, ok=res.ok, order_id=res.order_id,

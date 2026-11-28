@@ -89,7 +89,13 @@ def main():
     ap.add_argument("--params", default=None, help="JSON overrides on top of CHAMPION")
     ap.add_argument("--seeds", type=int, default=6)
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--strict", action="store_true",
+                    help="conservative mode: strict IOC liquidity, trade-through-only resting fills, "
+                         "basket never earlier than first market evidence - 0.5 s")
     a = ap.parse_args()
+    if a.strict:
+        import sim.runner as R
+        R.STRICT = True
     S, P = load_strategy(a.strategy)
     print(json.dumps(full_report(S, P, json.loads(a.params) if a.params else None, a.seeds,
                                  quick=a.quick), indent=1))
