@@ -22,7 +22,8 @@ def test_double_tap_and_cooldown():
     r = armed(dedupe_s=1.0)
     assert r.check_entry(btn="HOME2", now_wall=100.0, **BASE)[0]
     assert r.check_entry(btn="HOME2", now_wall=100.2, **BASE)[1] == "double_tap"
-    assert r.check_entry(btn="AWAY2", now_wall=100.3, **BASE)[0]        # other button is fine
+    assert r.check_entry(btn="HOME3", now_wall=100.25, **BASE)[1] == "double_tap"   # same team, other points
+    assert r.check_entry(btn="AWAY2", now_wall=100.3, **BASE)[0]        # other team is fine
     assert r.check_entry(btn="HOME2", now_wall=101.3, **BASE)[0]
 
 

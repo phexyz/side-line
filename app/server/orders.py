@@ -78,8 +78,10 @@ def exit_template(home_ticker: str, side: int) -> OrderTemplate:
 
 
 def flatten_template(home_ticker: str, buy_side: int) -> OrderTemplate:
-    """Aggressive reduce-only IOC that buys `buy_side` to reduce the opposite position."""
-    return OrderTemplate(home_ticker, buy_side, "buy", "immediate_or_cancel", "taker_at_cross",
+    """Aggressive reduce-only IOC that buys `buy_side` to reduce the opposite position.
+    STP 'maker': if it would cross one of our own resting orders, Kalshi cancels the RESTING order and
+    the flatten still executes ('taker_at_cross' would cancel the flatten itself)."""
+    return OrderTemplate(home_ticker, buy_side, "buy", "immediate_or_cancel", "maker",
                          reduce_only=True)
 
 

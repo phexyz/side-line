@@ -164,6 +164,7 @@ def test_live_broker_sends_signed_v2_order():
             return httpx.Response(201, json={"order_id": "oid-1", "client_order_id": seen["body"]["client_order_id"],
                                              "fill_count": "7.00", "remaining_count": "3.00", "ts_ms": 1})
         assert req.url.path == "/trade-api/v2/portfolio/fills" and req.url.params["order_id"] == "oid-1"
+        seen["path_fills"] = True
         return httpx.Response(200, json={"fills": [
             {"trade_id": "tr1", "order_id": "oid-1", "yes_price_dollars": "0.6200", "count_fp": "4.00",
              "book_side": "ask", "outcome_side": "no", "fee_cost": "0.0700", "is_taker": True, "ts_ms": 5},
@@ -175,6 +176,9 @@ def test_live_broker_sends_signed_v2_order():
         b = LiveBroker(rest, "KXNBAGAME-26NOV27LALSAS-SAS")
         tmpl = entry_template("KXNBAGAME-26NOV27LALSAS-SAS", -1)        # away scored: buy home NO
         res = await b.entry(tmpl, 0.40, 10, "cs-test-e1", 0.0, 1)
+        assert res.fills == [] and "path_fills" not in seen      # the fills GET is off the hot path
+        await asyncio.gather(*b._bg)
+        res.fills = b.poll(0.0, {})
         await rest.close()
         return res
     res = run(go())
@@ -186,7 +190,7 @@ def test_live_broker_sends_signed_v2_order():
     assert res.ok and res.filled == 7 and len(res.fills) == 2
     f = res.fills[0]
     assert f.side == -1 and f.action == "buy" and f.price == pytest.approx(0.38) and f.play == 1
-    assert res.vwap == pytest.approx((4 * 0.38 + 3 * 0.39) / 7)
+    assert res.vwap == pytest.approx(0.40)        # conservative (limit) until the real fills arrive
     led = Ledger()
     for x in res.fills:
         led.apply(x)

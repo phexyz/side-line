@@ -149,7 +149,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     m = json.loads(raw)
                 except ValueError:
                     continue
-                await handle(e, c, m, recv, send)
+                if not isinstance(m, dict):
+                    continue
+                try:
+                    await handle(e, c, m, recv, send)
+                except (KeyError, ValueError, TypeError) as ex:     # malformed phone message: keep the socket
+                    e.log.write("bad_msg", e.clock.now(), cid=c.cid, t=str(m.get("t"))[:20], error=repr(ex)[:200])
+                    await send({"t": "toast", "level": "bad", "msg": f"bad message: {ex}"[:120]})
         except WebSocketDisconnect:
             pass
         finally:

@@ -1,7 +1,7 @@
 """Risk gates. Every entry passes check_entry(); trips and the kill switch block new entries.
 
 Gates (in order): killed, disarmed, heartbeat lost, stale market data, stale tap, duplicate seq,
-double tap (same button within dedupe_s), order-rate limit, daily loss, open exposure.
+double tap (same team within dedupe_s), order-rate limit, daily loss, open exposure.
 Budget for a play = min(per-play max, phone-chosen cap, open-exposure room).
 Exits (resting maker sells, UNDO, FLATTEN) are never blocked by the gates.
 """
@@ -82,10 +82,13 @@ class RiskManager:
             return False, "book_stale", 0.0
         if tap_age_s is not None and tap_age_s > L.stale_s:
             return False, "stale_tap", 0.0
-        last = s.last_btn_t.get(btn)
+        # Dedupe per TEAM, not per button: one team cannot score twice within dedupe_s, so HOME2 then
+        # HOME3 (a mis-tap "correction") must not double the position. Wrong team -> use UNDO.
+        team = btn[:4]
+        last = s.last_btn_t.get(team)
         if last is not None and now_wall - last < L.dedupe_s:
             return False, "double_tap", 0.0
-        s.last_btn_t[btn] = now_wall
+        s.last_btn_t[team] = now_wall
         recent = [t for t in s.order_times if now_wall - t < 1.0]
         if len(recent) >= L.max_orders_per_s:
             return False, "order_rate", 0.0

@@ -130,7 +130,7 @@ Fees modelled (`GET /series/KXNBAGAME` → `quadratic_with_maker_fees`):
 | `inv_cap` (strategy) | 2,000 contracts | net open position |
 | `max_daily_loss_usd` | $1,500 | marked session P&L at this level → **KILL** |
 | `max_consecutive_losses` | 3 | 3 plays in a row losing, each marked 30 s after entry → disarm |
-| `dedupe_s` / `stale_s` | 1.0 s / 1.5 s | double-tap guard / reject taps older than 1.5 s (phone clock offset is estimated from heartbeats) |
+| `dedupe_s` / `stale_s` | 1.0 s / 1.5 s | double-tap guard (per team: HOME2 then HOME3 inside 1 s is dropped) / reject taps older than 1.5 s (phone clock offset is estimated from heartbeats) |
 | `hb_timeout_s` | 2.0 s | no heartbeat → disarm |
 | `book_stale_s` | 2.0 s | stale book → no entries |
 | `max_orders_per_s` | 5 | client-side rate guard, plus a mirror of Kalshi's write token bucket |

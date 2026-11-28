@@ -15,8 +15,26 @@ The champion's entry (IOC sweep + gated resting remainder bid) and exit are unch
   q4_tl        "late" = period >= 4 and clock <= q4_tl seconds (default 720 = all of Q4).
   max_age      skip taps whose uplink age (server - phone time) exceeds this (slow humans).
   min_move_late  min_move used for late plays (others use min_move); <0 = same.
+  q4_usd / q4_exp   per-entry $ cap and max exposure for late plays (size up where the timing edge is).
+  late_period  which periods count as "late" (default 4 = Q4 and OT).
+  dead_mode / rest_pmin / rest_pmax / ft_tl   tested, not adopted (see below).
 Only press fields, guarded quotes (t <= now) and our own orders/position are used.
+
+Best (round 2), full run --seeds 12:
+  python -m sim.evaluate --strategy sim.variants.r2_select:SelectRest --seeds 12 --params \
+   '{"chase":0.4,"min_edge":0.01,"rest_s":6,"rest_off":0.01,"rest_frac":1,"rest_min_over":0.02,
+     "end_s":24,"undo_mode":"last","q4_cap":6000,"q4_usd":3000,"q4_exp":8000}'
+  ev_train 434.6 / ev_valid 280.0 -> ev_robust 280.0 (champion 216.3), realized robust 330.7, p10 -473.9,
+  placebo EV wrongteam -898 / late10 -53.8 / early30 -55.7 (late10 on fresh seeds 3-11: about -39).
+Why each piece:
+  * end_s=24 (shot clock): removes the dead-game buys (+21 valid EV on its own).
+  * undo_mode=last: stops the UNDO from taker-dumping good inventory (about +25 on both splits). On its
+    own it pushes placebo_late10 EV positive (+38), because it removes a cost that late presses pay too.
+  * Bigger Q4 IOC size (q4_usd 3000): the IOC only profits on fresh presses (real-press IOC EV +94/game,
+    10 s-late IOC EV +3), so more size where the edge is concentrated raises train EV and makes late
+    presses lose (late10 -54). Valid is liquidity-limited, so its EV is unchanged.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
@@ -43,6 +61,7 @@ class Params(_RP):
     dead_mode: str = "skip"         # skip | norest (dead-game taps: IOC only, no resting bid)
     rest_pmin: float = 0.0          # no resting bid when the scorer side's ask is below this
     rest_pmax: float = 1.0          # ... or above this
+    ft_tl: float = -1.0             # >=0 (needs trade_ft): trade free throws only in Q4/OT with clock <= ft_tl
 
 
 class SelectRest(RestEntry):
@@ -79,6 +98,8 @@ class SelectRest(RestEntry):
                 norest = True
         if norest:
             p.rest_s = 0.0
+        if press.points == 1 and p.ft_tl >= 0 and (press.period < 4 or parse_clock(press.clock) > p.ft_tl):
+            return self.log.append({"t": now, "ev": "skip_ft", "play": press.play_id})
         if now - press.t_press > p.max_age:
             return self.log.append({"t": now, "ev": "skip_age", "play": press.play_id})
         late = self._late(press)

@@ -111,6 +111,7 @@ class LiveBroker:
         self.orders: dict[str, dict] = {}           # order_id / coid -> {side, action, play, kind}
         self.queue: deque = deque()
         self.pending_reconcile: set = set()
+        self._bg: list[asyncio.Task] = []           # background fill fetches (keep references)
 
     def _register(self, oid, coid, tmpl: OrderTemplate, play, kind):
         meta = {"side": tmpl.side, "action": tmpl.action, "play": play, "kind": kind}
@@ -153,20 +154,25 @@ class LiveBroker:
         vwap = None
         if avg is not None:
             vwap = float(avg) if tmpl.side == 1 else 1 - float(avg)
-        fills = []
         if filled > 0:
-            try:
-                fills = [self.to_fill(f) for f in await self.rest.fills(order_id=oid)]
-            except Exception as e:  # noqa: BLE001
-                log.warning("fills fetch failed for %s: %s (will reconcile)", oid, e)
-                self.pending_reconcile.add(oid)
-            if fills and vwap is None:
-                q = sum(f.qty for f in fills)
-                vwap = sum(f.qty * f.price for f in fills) / q if q else None
+            # Fetch the per-price fills OFF the hot path: awaiting the GET here would hold the engine's
+            # entry lock for another round trip (or seconds of 429 backoff) and delay the next tap.
+            # Fills land in self.queue (engine polls every 50 ms); the WS `fill` channel delivers the
+            # same trades and the ledger dedupes by trade_id.
+            self._bg.append(asyncio.create_task(self._fetch_fills(oid)))
         if vwap is None and filled > 0:
             vwap = float(body["price"]) if tmpl.side == 1 else 1 - float(body["price"])   # conservative
-        return OrderResult(True, oid, fills, filled, vwap, sum(f.fee for f in fills), send, ack,
-                           data.get("ts_ms"), st, None, body)
+        return OrderResult(True, oid, [], filled, vwap, 0.0, send, ack, data.get("ts_ms"), st, None, body)
+
+    async def _fetch_fills(self, oid: str):
+        try:
+            for f in await self.rest.fills(order_id=oid):
+                self.queue.append(self.to_fill(f))
+        except Exception as e:  # noqa: BLE001
+            log.warning("fills fetch failed for %s: %s (will reconcile)", oid, e)
+            self.pending_reconcile.add(oid)
+        finally:
+            self._bg[:] = [t for t in self._bg if not t.done()]
 
     async def entry(self, tmpl, price, count, coid, t, play) -> OrderResult:
         return await self._send(tmpl, tmpl.body(price, count, coid), play, "entry")
