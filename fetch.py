@@ -30,6 +30,21 @@ GAMES = {
         "poly_question": "Hawks vs. Celtics",
         "window": (1795825800, 1795838100),  # 2026-11-28 00:30Z .. 03:55Z
     },
+    "nop-lac-2026-11-27": {  # LAC won 105-104
+        "espn_event": "401909335", "kalshi_tickers": ["KXNBAGAME-26NOV27NOPLAC-LAC"],
+        "poly_event_slug": "nba-nop-lac-2026-11-27", "poly_question": "Pelicans vs. Clippers",
+        "window": (1795831200, 1795843500),
+    },
+    "dal-phx-2026-11-27": {  # PHX won 113-109
+        "espn_event": "401909332", "kalshi_tickers": ["KXNBAGAME-26NOV27DALPHX-PHX"],
+        "poly_event_slug": "nba-dal-phx-2026-11-27", "poly_question": "Mavericks vs. Suns",
+        "window": (1795829400, 1795841700),
+    },
+    "mem-min-2026-11-27": {  # MIN won 114-109
+        "espn_event": "401909331", "kalshi_tickers": ["KXNBAGAME-26NOV27MEMMIN-MIN"],
+        "poly_event_slug": "nba-mem-min-2026-11-27", "poly_question": "Grizzlies vs. Timberwolves",
+        "window": (1795827600, 1795839900),
+    },
 }
 NAME = next((a for a in sys.argv[1:] if not a.startswith("-")), "lal-sas-2026-11-27")
 GAME = {"name": NAME, **GAMES[NAME]}
@@ -131,7 +146,10 @@ def main():
         (OUT / "espn.json").write_text(json.dumps(fetch_espn()))
     if not (OUT / "poly_trades.json").exists():
         print("polymarket...")
-        (OUT / "poly_trades.json").write_text(json.dumps(fetch_poly()))
+        try:
+            (OUT / "poly_trades.json").write_text(json.dumps(fetch_poly()))
+        except Exception as e:  # noqa: BLE001  polymarket is optional
+            print("  polymarket skipped:", e)
     kal = {}
     for t in GAME["kalshi_tickers"]:
         kal[t] = fetch_kalshi(t)
