@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0d10">
+<meta name="format-detection" content="telephone=no">
+<title>Courtside</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div id="flash"></div>
+
+<header id="top">
+  <button id="gameBtn" class="chip" aria-label="choose game">— pick game —</button>
+  <span id="mode" class="badge">…</span>
+  <span id="conn" class="dot bad" title="connection"></span>
+  <button id="menuBtn" class="chip" aria-label="settings">⚙</button>
+</header>
+
+<section id="board">
+  <div class="row">
+    <div class="cell"><div class="lbl">bid / ask <span id="homeCode1">HOME</span></div><div id="px" class="big">–</div></div>
+    <div class="cell"><div class="lbl" id="clockSrc">clock</div><div id="clock" class="big">–</div></div>
+    <div class="cell"><div class="lbl">score</div><div id="score" class="big">–</div></div>
+  </div>
+  <div class="row">
+    <div class="cell"><div class="lbl">position</div><div id="pos" class="mid">0</div></div>
+    <div class="cell"><div class="lbl">P&amp;L (marked)</div><div id="pnl" class="mid">$0</div></div>
+    <div class="cell"><div class="lbl">rtt / last tap→ack</div><div id="lat" class="mid">–</div></div>
+  </div>
+  <div id="last" class="lastline">tap a score button the instant the ball drops</div>
+</section>
+
+<div id="cue" class="cue hidden"></div>
+
+<section id="pad">
+  <div class="padrow home">
+    <button class="fire" data-btn="HOME2"><span class="team" data-team="home">HOME</span><span class="pts">+2</span><span class="hint"></span></button>
+    <button class="fire" data-btn="HOME3"><span class="team" data-team="home">HOME</span><span class="pts">+3</span><span class="hint"></span></button>
+    <button class="fire ft" data-btn="HOME1"><span class="team" data-team="home">HOME</span><span class="pts">FT</span><span class="hint"></span></button>
+  </div>
+  <div class="padrow away">
+    <button class="fire" data-btn="AWAY2"><span class="team" data-team="away">AWAY</span><span class="pts">+2</span><span class="hint"></span></button>
+    <button class="fire" data-btn="AWAY3"><span class="team" data-team="away">AWAY</span><span class="pts">+3</span><span class="hint"></span></button>
+    <button class="fire ft" data-btn="AWAY1"><span class="team" data-team="away">AWAY</span><span class="pts">FT</span><span class="hint"></span></button>
+  </div>
+  <div class="padrow ctl">
+    <button id="armBtn" class="ctlbtn arm">ARM</button>
+    <button id="undoBtn" class="ctlbtn undo">UNDO</button>
+    <button id="flatBtn" class="ctlbtn flat" title="hold 0.6 s">FLATTEN<small>hold</small></button>
+    <button id="killBtn" class="ctlbtn kill" title="hold 0.6 s">KILL<small>hold</small></button>
+  </div>
+</section>
+
+<dialog id="games">
+  <h3>Today's games</h3>
+  <div id="gameList" class="list">loading…</div>
+  <div id="replayOpts" class="hidden">
+    <h4>Replay start</h4>
+    <div class="seg" id="startSeg">
+      <button data-v="Q1">Q1</button><button data-v="Q2">Q2</button><button data-v="Q3">Q3</button><button data-v="Q4" class="on">Q4</button><button data-v="Q4@3:00">Q4 3:00</button>
+    </div>
+    <h4>Speed</h4>
+    <div class="seg" id="speedSeg"><button data-v="1" class="on">1×</button><button data-v="2">2×</button><button data-v="4">4×</button></div>
+  </div>
+  <button class="close" data-close>close</button>
+</dialog>
+
+<dialog id="menu">
+  <h3>Settings</h3>
+  <label>Max $ per tap <input id="capInput" type="number" inputmode="decimal" min="1" step="25"></label>
+  <button id="capSet" class="wide">set cap</button>
+  <label>Game clock override <span class="row2"><select id="perSel"><option>1</option><option>2</option><option>3</option><option selected>4</option><option value="5">OT</option></select>
+    <input id="clkInput" placeholder="5:30" inputmode="decimal"></span></label>
+  <button id="clkSet" class="wide">set clock</button>
+  <label class="chk"><input id="cueChk" type="checkbox" checked> show replay cues</label>
+  <label class="chk"><input id="soundChk" type="checkbox" checked> audio tick</label>
+  <button id="resetKill" class="wide warn">reset kill switch</button>
+  <button id="sumBtn" class="wide">session summary</button>
+  <pre id="sumOut"></pre>
+  <p class="fine">Token is stored on this device only. Kalshi keys never reach the phone. Default mode is paper/replay.</p>
+  <button class="close" data-close>close</button>
+</dialog>
+
+<label id="hapticLbl" aria-hidden="true"><input id="hapticSw" type="checkbox" switch></label>
+<script src="/static/app.js"></script>
+</body>
+</html>

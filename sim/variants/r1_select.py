@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from model.fair_value import parse_clock
+from model.fair_value import expected_price_after, parse_clock
 from sim.strategy_ref import Params as _BaseParams, RefStrategy, ceil_c
 
 
@@ -35,6 +35,8 @@ class Params(_BaseParams):
     max_age: float = 1e9            # skip if now - t_press exceeds this (slow uplink)
     end_s: float = 0.0              # >0: in Q4/OT with <= end_s on the clock, skip a basket that leaves
                                     # the scorer still behind (the game is over; the model's jump is bogus)
+    premove_max: float = 9.0        # skip if the scorer side already moved >= premove_max * expected move
+    premove_L: float = 5.0          # ... over the last premove_L s (the market has priced it: we're late)
 
 
 def _tl(press):
@@ -50,7 +52,15 @@ class SelectStrategy(RefStrategy):
         self.last_entry_t = -1e18
         self.scratch = []
 
-    def _filter(self, now, press):
+    def _premove(self, now, press, bx):
+        q1, q0 = bx.quote(now), bx.quote(now - self.p.premove_L)
+        if q1["mid"] is None or q0["mid"] is None:
+            return 0.0
+        s = 1 if press.team == "home" else -1
+        _, jump = expected_price_after(q0["mid"], s == 1, press.points, press.period, parse_clock(press.clock))
+        return s * (q1["mid"] - q0["mid"]) / max(1e-6, abs(jump))
+
+    def _filter(self, now, press, bx=None):
         p = self.p
         if press.period < p.min_period:
             return "period"
@@ -70,14 +80,18 @@ class SelectStrategy(RefStrategy):
             sm = sm if press.team == "home" else -sm
             if sm + press.points < 0:
                 return "game_over"
+        if p.premove_max < 9.0 and bx is not None and self._premove(now, press, bx) >= p.premove_max:
+            return "premove"
         return None
 
     def on_press(self, now, press, bx, lat):
         if press.action == "undo":
             return self._undo(now, bx, lat)
-        why = self._filter(now, press)
+        why = self._filter(now, press, bx)
         if why:
-            self.last_score = (now, None)
+            is_double = now - self.last_press.get((press.team, press.points), -1e9) < self.p.dedupe_s
+            if not is_double:
+                self.last_score = (now, None)
             return self.log.append({"t": now, "ev": "skip_" + why, "play": press.play_id})
         n0 = len(self.log)
         super().on_press(now, press, bx, lat)
