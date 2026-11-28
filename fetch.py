@@ -9,20 +9,30 @@ Usage: python fetch.py  [writes data/<game>/*.json]
 """
 import json
 import pathlib
+import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
-GAME = {
-    "name": "lal-sas-2026-11-27",
-    "espn_event": "401909333",
-    "kalshi_tickers": ["KXNBAGAME-26NOV27LALSAS-SAS", "KXNBAGAME-26NOV27LALSAS-LAL"],
-    "poly_event_slug": "nba-lal-sas-2026-11-27",
-    "poly_question": "Lakers vs. Spurs",
-    # only pull fills inside this window (unix seconds): 30 min pre-tip -> after settlement
-    "window": (1795831200, 1795843500),  # 2026-11-28 02:00Z .. 05:25Z
+GAMES = {
+    "lal-sas-2026-11-27": {
+        "espn_event": "401909333",
+        "kalshi_tickers": ["KXNBAGAME-26NOV27LALSAS-SAS"],
+        "poly_event_slug": "nba-lal-sas-2026-11-27",
+        "poly_question": "Lakers vs. Spurs",
+        "window": (1795831200, 1795843500),  # 2026-11-28 02:00Z .. 05:25Z
+    },
+    "atl-bos-2026-11-27": {
+        "espn_event": "401909330",
+        "kalshi_tickers": ["KXNBAGAME-26NOV27ATLBOS-BOS"],
+        "poly_event_slug": "nba-atl-bos-2026-11-27",
+        "poly_question": "Hawks vs. Celtics",
+        "window": (1795825800, 1795838100),  # 2026-11-28 00:30Z .. 03:55Z
+    },
 }
+NAME = next((a for a in sys.argv[1:] if not a.startswith("-")), "lal-sas-2026-11-27")
+GAME = {"name": NAME, **GAMES[NAME]}
 
 OUT = pathlib.Path(__file__).parent / "data" / GAME["name"]
 

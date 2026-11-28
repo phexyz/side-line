@@ -53,13 +53,15 @@ def load_plays():
     return home["team"]["displayName"], plays
 
 
-# ---------------------------------------------------------------- fills -> (t, spurs_price, size)
+# ---------------------------------------------------------------- fills -> (t, home_win_price, size, taker_dir)
 def load_poly():
     p = json.loads((D / "poly_trades.json").read_text())
+    home_outcome = json.loads(p["market"]["outcomes"])[1]   # Polymarket lists "Away vs. Home"
     out = []
     for t in p["trades"]:
-        px = t["price"] if t["outcome"] == "Spurs" else 1 - t["price"]
-        d = (1 if t["side"] == "BUY" else -1) * (1 if t["outcome"] == "Spurs" else -1)
+        h = t["outcome"] == home_outcome
+        px = t["price"] if h else 1 - t["price"]
+        d = (1 if t["side"] == "BUY" else -1) * (1 if h else -1)
         out.append((float(t["timestamp"]), px, t["size"], d))
     return sorted(out)
 
@@ -73,7 +75,7 @@ def load_kalshi():
     for tk, trades in k.items():
         for t in trades:
             y = float(t["yes_price_dollars"])
-            sas = tk.endswith("-SAS")
+            sas = tk.endswith("-" + tk.rsplit("-", 1)[0][-3:])   # home-team contract (event code ends AWAYHOME)
             px = y if sas else 1 - y
             d = (1 if t["taker_side"] == "yes" else -1) * (1 if sas else -1)
             out.append((ts(t["created_time"]), px, float(t["count_fp"]), d))
