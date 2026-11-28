@@ -33,6 +33,8 @@ class Params(_BaseParams):
     max_per_period: int = 1000
     cooldown_s: float = 0.0
     max_age: float = 1e9            # skip if now - t_press exceeds this (slow uplink)
+    end_s: float = 0.0              # >0: in Q4/OT with <= end_s on the clock, skip a basket that leaves
+                                    # the scorer still behind (the game is over; the model's jump is bogus)
 
 
 def _tl(press):
@@ -63,6 +65,11 @@ class SelectStrategy(RefStrategy):
             return "cooldown"
         if now - press.t_press > p.max_age:
             return "age"
+        if p.end_s > 0 and press.period >= 4 and parse_clock(press.clock) <= p.end_s:
+            sm = press.home_score_before - press.away_score_before
+            sm = sm if press.team == "home" else -sm
+            if sm + press.points < 0:
+                return "game_over"
         return None
 
     def on_press(self, now, press, bx, lat):
