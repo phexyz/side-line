@@ -35,6 +35,8 @@ class Params(_RP):
     early_frac: float = 1.0
     q4_cap: float = 0.0
     q4_tl: float = 720.0
+    q4_usd: float = 0.0             # cap_usd for late plays (<=0: same)
+    q4_exp: float = 0.0             # max_exposure_usd for late plays (<=0: same)
     max_age: float = 1e9
     min_move_late: float = -1.0
     dead_mode: str = "skip"         # skip | norest (dead-game taps: IOC only, no resting bid)
@@ -84,6 +86,10 @@ class SelectRest(RestEntry):
             p.cap_usd = b.cap_usd * b.early_frac
         if late and b.q4_cap > 0:
             p.inv_cap = b.q4_cap
+        if late and b.q4_usd > 0:
+            p.cap_usd = b.q4_usd
+        if late and b.q4_exp > 0:
+            p.max_exposure_usd = b.q4_exp
         if late and b.min_move_late >= 0:
             p.min_move = b.min_move_late
         is_double = now - self.last_press.get((press.team, press.points), -1e9) < b.dedupe_s
@@ -93,6 +99,7 @@ class SelectRest(RestEntry):
             super().on_press(now, press, bx, lat)
         finally:
             p.cap_usd, p.inv_cap, p.min_move, p.rest_s = b.cap_usd, b.inv_cap, b.min_move, b.rest_s
+            p.max_exposure_usd = b.max_exposure_usd
         if is_double:
             return
         ent = next((r for r in self.log[n0:] if r.get("ev") == "entry"), None)

@@ -189,7 +189,11 @@
       const b = document.createElement("button");
       const when = g.start ? new Date(g.start).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "";
       b.innerHTML = `<b>${g.title}</b><small>${g.id} ${when} ${g.home_bid ? "· home " + fmtC(+g.home_bid) + "/" + fmtC(+g.home_ask) : ""}</small>`;
-      b.addEventListener("click", () => { send({ t: "select", id: g.id, start: replayStart, speed: replaySpeed }); gamesDlg.close(); });
+      b.addEventListener("click", () => {
+        const custom = ($("#startInput") && $("#startInput").value.trim().toUpperCase()) || "";
+        send({ t: "select", id: g.id, start: /^(Q[1-4]|OT)(@\d{1,2}:\d{2})?$/.test(custom) ? custom : replayStart, speed: replaySpeed });
+        gamesDlg.close();
+      });
       box.appendChild(b);
     }
   }

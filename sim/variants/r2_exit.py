@@ -15,7 +15,17 @@ bought by a tap is offered back:
   H_late/late_s   exit window in the last late_s seconds of Q4/OT (game-phase aware H; <=0 off).
   undo_mode    all (champion: taker-dump the whole inventory) | last (dump only what the undone
                tap bought and still holds).
+  exit_on_skip a same-side tap that produced no entry (no edge / inv_cap / FT) still re-offers the
+               held same-side position at the NEW fair for H seconds (the jump is coming).
+  exit_skew/skew_c   inventory-skewed target: += exit_skew * (skew_c - held / inv_cap), i.e. ask more
+               when inventory is light, less when it is close to inv_cap (frees entry capacity).
+  ratchet      reprices never lower the offer;  net_boost  bigger budget on opposite taps (netting).
+An unchanged exit (same price and size) is left in place rather than cancel/re-posted.
 Uses only the press, guarded quotes at t <= now and our own orders/position.
+
+Best (round 2):  python -m sim.evaluate --strategy sim.variants.r2_exit:ExitR2 --seeds 12 --params \
+  '{"chase":0.4,"min_edge":0.01,"rest_s":6,"rest_off":0.01,"rest_frac":1,"rest_min_over":0.02,
+    "merge":true,"exit_on_skip":true,"ask_off":0,"H":60,"reprice_s":1,"exit_skew":0.03,"skew_c":0.5}'
 """
 from __future__ import annotations
 
