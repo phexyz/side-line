@@ -1,0 +1,64 @@
+{
+ "home": "San Antonio Spurs",
+ "n_scoring_plays": 96,
+ "polymarket": {
+  "n_events": 59,
+  "n_fills": 5563,
+  "median_t_half_s": 1.0,
+  "share_half_before_t0": 0.259,
+  "median_move": 0.0489,
+  "mean_espn_dwp": 0.0422,
+  "edge_L0": {
+   "mean": 0.0312,
+   "median": 0.03,
+   "sum": 1.841,
+   "n": 59
+  },
+  "edge_L1": {
+   "mean": 0.0376,
+   "median": 0.04,
+   "sum": 2.218,
+   "n": 59
+  },
+  "edge_L2": {
+   "mean": 0.0395,
+   "median": 0.04,
+   "sum": 2.332,
+   "n": 59
+  },
+  "edge_L3": {
+   "mean": 0.0412,
+   "median": 0.04,
+   "sum": 2.43,
+   "n": 59
+  },
+  "edge_L5": {
+   "mean": 0.0447,
+   "median": 0.04,
+   "sum": 2.636,
+   "n": 59
+  },
+  "edge_L8": {
+   "mean": 0.0477,
+   "median": 0.05,
+   "sum": 2.814,
+   "n": 59
+  },
+  "edge_L10": {
+   "mean": 0.0474,
+   "median": 0.05,
+   "sum": 2.794,
+   "n": 59
+  },
+  "edge_L15": {
+   "mean": 0.0471,
+   "median": 0.05,
+   "sum": 2.78,
+   "n": 59
+  },
+  "fast_taker_contracts_total": 743259.5,
+  "fast_taker_gross_$_total": 32598.8,
+  "fast_taker_net_$_total": 32598.8,
+  "stale_contracts_2c_total": 478760.2
+ }
+}
