@@ -552,7 +552,7 @@ def run(game: Game, sim: Sim, ex: Exec, xt: Exit, f: Filt, cap_rule=None, inv_ca
         cap = ex.cap
         if cap_rule == "liq":
             probe = sim.entry(k, Exec(**{**ex.__dict__, "cap": 5000.0}),
-                              max_window=xt.H if xt.kind not in ("settle", "hold") else None)
+                              max_window=xt.H if xt.kind not in ("settle", "hold", "maker_hold") else None)
             cap = min(5000.0, max(200.0, 0.5 * statistics.median(hist[-10:]))) if hist else 1000.0
             if probe and probe["C"] > 0:
                 hist.append(probe["cost"])   # appended AFTER computing this play's cap

@@ -36,6 +36,12 @@ class Params(_BaseParams):
     rest_s: float = 0.0
     rest_off: float = 0.0
     rest_frac: float = 1.0         # fraction of unspent budget to rest
+    gate_lag: float = 0.0          # >0: staleness gate - how far the scorer side moved over the last gate_lag s
+    gate_frac: float = 9.0         # skip if that move > gate_frac * expected move ...
+    gate_rest_only: bool = False   # ... or only drop the resting remainder
+    rest_improve: float = -1.0     # >=0: only rest if the bid price is >= current best bid + rest_improve
+    rest_cap_ask: float = 9.0      # rest price <= current ask + rest_cap_ask
+    rest_min_over: float = -9.0    # only rest if the rest price >= current ask + rest_min_over
     exit_ref: str = "model"        # exit target from: model (unscaled fair off the current mid) | entry
 
 
@@ -100,9 +106,16 @@ class EntryStrategy(RefStrategy):
                 elif p.ref_mode == "min":
                     if fair_pre < fair_now:
                         fair, move = fair_pre, move_pre
-        _, ask = bx.side_quote(now, s)
+        bid_s, ask = bx.side_quote(now, s)
         if ask is None or move < p.min_move:
             return
+        allow_rest = True
+        if p.gate_lag > 0:
+            qg = bx.quote(now - p.gate_lag)
+            if qg["mid"] is not None and side_px(q["mid"]) - side_px(qg["mid"]) > p.gate_frac * move:
+                if not p.gate_rest_only:
+                    return self.log.append({"t": now, "ev": "skip_stale_mkt", "play": press.play_id})
+                allow_rest = False
         if premove > p.max_premove * move:
             return self.log.append({"t": now, "ev": "skip_premove", "play": press.play_id})
         lim_edge = fair - fee_per_contract(fair) - p.min_edge
@@ -152,11 +165,13 @@ class EntryStrategy(RefStrategy):
                "vwap": (cost / qty) if qty else None}
         self.log.append(rec)
         rest_order = None
-        if p.rest_s > 0:
+        if p.rest_s > 0 and allow_rest:
             left = (full_budget if p.ladder else budget) - cost
-            rp = floor_c(limit - p.rest_off)
+            rp = floor_c(min(limit - p.rest_off, ask + p.rest_cap_ask))
             n = int(left * p.rest_frac / max(rp, 0.01))
-            if n >= 1 and rp >= max(p.pmin, 0.01):
+            ok_bid = p.rest_improve < 0 or bid_s is None or rp >= bid_s + p.rest_improve - 1e-9
+            ok_over = rp >= ask + p.rest_min_over - 1e-9
+            if n >= 1 and rp >= max(p.pmin, 0.01) and ok_bid and ok_over:
                 rest_order = bx.place_resting(now + lat, s, "buy", rp, n)
         if qty <= 0 and rest_order is None:
             return

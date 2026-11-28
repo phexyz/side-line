@@ -317,3 +317,107 @@ OUT["L_close_game_reweight"] = L
 
 json.dump(OUT, open(RES / "review.json", "w"), indent=1, default=float)
 print(json.dumps(OUT, indent=1, default=float))
+
+
+# ---------------------------------------------------------------- M do the recommended params survive in the
+# defensible world (hybrid timing, strict IOC liquidity, 0.6 s)?  Small re-sweep, all 5 games, reported per game.
+def world_runs(chase, xt, f, ic, lat=0.6, react=0.5, share=1.0):
+    out = {}
+    for n in NAMES:
+        cs = CausalSim(games[n], PTS_EFF)
+        cs.REACT, cs.MODE = react, "hyb"
+        e = E.Exec(stamp_lag=2.75, latency=lat, model="bm", chase=chase, share=share, window=5.0,
+                   cap=R["cap_usd"], strict=True)
+        m, _ = E.run(games[n], cs, e, xt, f, inv_cap=ic)
+        out[n[:7]] = round(m["pnl"])
+    return out
+
+
+M = []
+for chase in (0.25, 0.5, 0.75, 1.0):
+    for xn, xt in (("maker_hold+1xE@H10", XT), ("hold@H20", E.Exit("hold", 20)), ("hold@H60", E.Exit("hold", 60)),
+                   ("taker@H10", E.Exit("taker", 10))):
+        for fn, f in (("fg", F), ("all", E.Filt()), ("fg_minE2c", E.Filt(pts="fg", min_E=0.02)),
+                      ("fg_last6", E.Filt(pts="fg", when="last6"))):
+            for ic in (2000, 5000, 10000):
+                worlds = [world_runs(chase, xt, f, ic, 0.6, r, sh) for r in (0.5, 1.0) for sh in (1.0, 0.5)]
+                per = [float(np.mean(list(w.values()))) for w in worlds]
+                pos = sum(v > 0 for w in worlds for v in w.values())
+                M.append({"chase": chase, "exit": xn, "filter": fn, "inv_cap": ic, "mean4worlds": round(float(np.mean(per)), 1),
+                          "worlds": [round(x) for x in per], "game_world_cells_positive_of_20": pos})
+M.sort(key=lambda r: -r["mean4worlds"])
+OUT["M_resweep_defensible"] = M
+json.dump(OUT, open(RES / "review.json", "w"), indent=1, default=float)
+
+
+# ---------------------------------------------------------------- N post-entry drift of the mark (overshoot test)
+def drift_test(lat=0.6, react=0.5, share=1.0, strict=True):
+    rows = []
+    for n in NAMES:
+        cs = CausalSim(games[n], PTS_EFF)
+        cs.REACT, cs.MODE = react, "hyb"
+        e = E.Exec(stamp_lag=2.75, latency=lat, model="bm", chase=R["chase"], share=share, window=5.0,
+                   cap=R["cap_usd"], strict=strict)
+        _, tr = E.run(games[n], cs, e, E.Exit("hold", 10), F, inv_cap=IC)
+        for t in tr:
+            if t["C"] <= 0:
+                continue
+            s = games[n].plays[t["k"]]["s"]
+            ta = t["en"]["t_arr"]
+            m = {H: cs.mid_at(ta + H, s) for H in (10, 20, 30, 60, 120)}
+            if None in m.values():
+                continue
+            rows.append((t["C"], {H: m[H] - m[10] for H in m}, games[n].plays[t["k"]]["period"] >= 4))
+    out = {}
+    rng = random.Random(0)
+    for H in (20, 30, 60, 120):
+        d = [r[1][H] for r in rows]
+        w = [r[0] * r[1][H] for r in rows]
+        bs = []
+        for _ in range(2000):
+            smp = [rng.randrange(len(w)) for _ in w]
+            bs.append(sum(w[i] for i in smp) / len(NAMES))
+        out[f"+10->+{H}"] = {"mean_c_per_trade": round(100 * float(np.mean(d)), 2),
+                             "contract_weighted_$_per_game": round(sum(w) / len(NAMES), 1),
+                             "boot95": [round(float(np.percentile(bs, 2.5)), 1), round(float(np.percentile(bs, 97.5)), 1)]}
+    out["n_trades"] = len(rows)
+    return out
+
+
+OUT["N_mark_drift"] = {"stamp_loose50_lat0.2": None, "hyb0.5_strict100_lat0.6": drift_test()}
+OUT["N_mark_drift"]["stamp_loose50_lat0.2"] = drift_test(lat=0.2, react=99.0, share=0.5, strict=False)
+json.dump(OUT, open(RES / "review.json", "w"), indent=1, default=float)
+
+
+# ---------------------------------------------------------------- O corrected planning number: hybrid timing,
+# strict IOC liquidity, 0.6 s, close-game reweighting, game bootstrap
+def defensible(ic=IC, lat=0.6):
+    cells = []
+    for react in (0.5, 1.0):
+        for sh in (1.0, 0.5):
+            per = {}
+            for n in NAMES:
+                cs = CausalSim(games[n], PTS_EFF)
+                cs.REACT, cs.MODE = react, "hyb"
+                e = E.Exec(stamp_lag=2.75, latency=lat, model="bm", chase=R["chase"], share=sh, window=5.0,
+                           cap=R["cap_usd"], strict=True)
+                _, tr = E.run(games[n], cs, e, XT, F, inv_cap=ic)
+                cl = sum(t["pnl"] for t in tr if t["C"] > 0 and clutch(games[n].plays[t["k"]]))
+                nc = sum(t["pnl"] for t in tr if t["C"] > 0 and not clutch(games[n].plays[t["k"]]))
+                per[n] = (cl, nc)
+            cells.append(per)
+    raw = [float(np.mean([c + d for c, d in p.values()])) for p in cells]
+    rew = [float(np.mean([0.45 * c + d for c, d in p.values()])) for p in cells]
+    rng = random.Random(1)
+    boots = []
+    for _ in range(4000):
+        smp = [rng.choice(NAMES) for _ in NAMES]
+        boots.append(float(np.mean([np.mean([0.45 * p[n][0] + p[n][1] for n in smp]) for p in cells])))
+    return {"raw_4worlds": [round(x) for x in raw], "raw_mean": round(float(np.mean(raw))),
+            "clutch_reweighted_4worlds": [round(x) for x in rew], "reweighted_mean": round(float(np.mean(rew))),
+            "reweighted_game_bootstrap_90": [round(float(np.percentile(boots, 5))), round(float(np.percentile(boots, 95)))]}
+
+
+OUT["O_defensible"] = {"inv5000_lat0.6": defensible(), "inv10000_lat0.6": defensible(10000),
+                       "inv5000_lat0.8": defensible(lat=0.8), "inv5000_lat0.2": defensible(lat=0.2)}
+json.dump(OUT, open(RES / "review.json", "w"), indent=1, default=float)
