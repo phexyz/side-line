@@ -212,6 +212,11 @@ class Exec:
     cap: float = 1000.0        # $ per play ("liq" handled by caller via cap_override)
     anchor: str = "stamp"      # stamp | mkt
     react: float = 0.5         # anchor=mkt: fastest traders react this long after the event
+    # REVIEW: strict=True makes the entry consistent with an IOC order. A post-arrival taker buy at price p
+    # only counts as an ask that was resting when we arrived if no same-direction taker buy between our
+    # arrival and that fill traded ABOVE p (a buy above p proves nothing was offered at <= p at that moment,
+    # so the p ask was posted later and an IOC sent at t_arr could not have hit it).
+    strict: bool = False
 
 
 @dataclass(frozen=True)
@@ -350,7 +355,16 @@ class Sim:
         t_end = min(t_arr + w, self.next_event_time(k, ex))
         lo, hi = self._i(t_arr), self._i(t_end)
         BP, D, Q = self.BP[s], self.D, self.Q
-        cand = [(BP[j], j) for j in range(lo, hi) if D[j] == s and BP[j] <= lim + 1e-9]
+        if ex.strict:
+            cand, runmax = [], -1.0
+            for j in range(lo, hi):
+                if D[j] != s:
+                    continue
+                if BP[j] <= lim + 1e-9 and BP[j] >= runmax - 1e-9:
+                    cand.append((BP[j], j))
+                runmax = max(runmax, BP[j])
+        else:
+            cand = [(BP[j], j) for j in range(lo, hi) if D[j] == s and BP[j] <= lim + 1e-9]
         cand.sort()
         budget, fills, used = cap, [], set()
         for px, j in cand:

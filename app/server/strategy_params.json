@@ -1,0 +1,34 @@
+{
+  "_source": "Defaults = simulator CHAMPION (sim/evaluate.py, same fair-value model and decision rule as this app) with the backtest's structural findings (made FGs only, never taker-exit, maker exit then hold, inventory cap). Sizing is the pilot-safe default; raise it in steps per docs/deployment_research.md. Override with STRATEGY_PARAMS=/path/to/file.json.",
+  "strategy": {
+    "chase": 0.3,
+    "min_edge": 0.02,
+    "min_move": 0.04,
+    "trade_ft": false,
+    "mid_min": 0.05,
+    "mid_max": 0.95,
+    "pmin": 0.04,
+    "pmax": 0.96,
+    "cap_usd": 1000.0,
+    "inv_cap": 2000.0,
+    "exit": "maker_hold",
+    "target_frac": 1.0,
+    "H": 30.0,
+    "flatten_slip": 0.05,
+    "reaction_s": 0.25,
+    "fallback_period": 1,
+    "fallback_clock_s": 720.0
+  },
+  "risk": {
+    "max_usd_per_play": 1000.0,
+    "max_open_exposure_usd": 3000.0,
+    "max_daily_loss_usd": 1500.0,
+    "max_consecutive_losses": 3,
+    "loss_eval_s": 30.0,
+    "dedupe_s": 1.0,
+    "stale_s": 1.5,
+    "hb_timeout_s": 2.0,
+    "book_stale_s": 2.0,
+    "max_orders_per_s": 5.0
+  }
+}
