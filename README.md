@@ -1,55 +1,49 @@
 # side-line
 
-How much edge does someone have if they know an NBA score a moment before the market does?
-Case study: **Lakers @ Spurs, 2026-11-27** (SAS 99–96), moneyline on Kalshi and Polymarket.
+Trade NBA game-winner markets on Kalshi from **inside the arena**. You see a basket about 2.5–3 s before
+the official feed, tap one button on your phone, and a relay server next to Kalshi trades it.
 
-## Data (all public, no auth)
+**Start here:**
+- `docs/ALGORITHM.md`: the final algorithm, expected performance and evidence
+- `docs/DEPLOYMENT_PLAN.md`: staged rollout with go/no-go gates and a game-day checklist
+- `app/README.md`: run the app (replay / paper / live)
 
-| Source | What | Timestamp quality |
-|---|---|---|
-| ESPN summary API | play-by-play + per-play win probability | `wallclock`, 1 s, official stat entry (lags the real event) |
-| Kalshi `/markets/trades` | 54,888 fills on `KXNBAGAME-26NOV27LALSAS-SAS`, 02:00–05:25Z | matching-engine time, µs, with taker side |
-| Polymarket data-api v2 `/trades` | 5,563 fills on the moneyline | on-chain block time, 1 s, lags the off-chain match by ~2 s |
+> ⚠️ NBA ticket terms and arena codes forbid transmitting game data; Kalshi bars trading on MNPI and
+> shares integrity data with the NBA; sports contracts are geo-restricted. See
+> `docs/deployment_research.md` §5. Not legal advice. The software defaults to replay/paper.
 
-No venue publishes historical order books. Fills plus the taker side stand in for the book: a taker
-buy at p means an ask sat at p. Quotes that were cancelled without trading can't be seen.
+## What's here
 
-## Scripts
+| path | what |
+|---|---|
+| `app/` | **The trading software.** FastAPI relay (Kalshi V2 orders, Ed25519/RSA auth, risk limits, kill switches, JSONL logs), a one-handed phone PWA, replay/paper/live modes, Docker/systemd/Caddy deploy files, 63 tests, Playwright end-to-end checks |
+| `sim/` | Closed-loop simulator (simulated you + Kalshi tape exchange + placebos), the evaluation harness, the multi-agent improvement loop's variants, and calibration from real logs |
+| `model/` | Real-time fair-value model, calibrated on 90 games of Kalshi prices (leave-one-out correlation 0.91 with realized jumps) |
+| `backtest/` | Original event-driven backtester, parameter sweep and adversarial review (`REVIEW.md`) |
+| `data/` | ESPN play-by-play, Kalshi fills (~120k) and Polymarket fills for 5 games from 2026-11-27 |
+| `docs/` | Kalshi API spec, deployment/latency/legal research, verified facts, algorithm, deployment plan |
+| `fetch.py`, `analyze.py`, … | Original edge study (Polymarket vs Kalshi timing, latency budget, capacity) |
 
+## Quick start
+
+```bash
+pip install -r app/requirements.txt numpy matplotlib
+python -m app.server.main                 # replay mode: open the printed URL on your phone and rehearse
+python -m app.server.rehearse             # deployed code on all recorded games (≈ $440/game EV, perfect tapper)
+python -m sim.evaluate --strict           # conservative simulator referee
+python -m pytest app/tests                # 63 tests
 ```
-python fetch.py         # pull ESPN + Polymarket + Kalshi (resumable, rate-limit tolerant)
-python analyze.py       # event study around every scoring play -> analysis/events.csv, curves
-python analyze.py --wallets   # Polymarket wallets that repeatedly trade right after scores
-python edge_model.py    # edge per contract vs lead time + latency scenarios
-python lead_capture.py  # $/game if your order lands L s before the official stamp
-python capacity.py      # $/game by stake cap and share of stale liquidity
-python compound.py      # all-in $1 compounding (shows why that's misleading)
-python plot.py          # charts
-```
 
-## Findings (one game, so treat as indicative)
+## Headline findings
 
-1. **The market moves before the official stamp.** On Kalshi the price starts moving ~3 s before
-   ESPN's stamp. It's ~33% of the way there at the stamp, 50% by +0.5 s and 80% by +2 s.
-   So the real event is ~2.5–3 s ahead of the stamp, and the fastest traders react within a fraction
-   of a second of it. Polymarket looks ~2 s slower only because its timestamps are on-chain.
-2. **The official stamp itself is noisy.** Measured against the game clock it jitters by ±1–3 s
-   (57% of consecutive plays agree within 1 s).
-3. **Edge per $1 contract** at a 2–3 s lead over the stamp, valued at the last same-direction
-   taker fill: Kalshi ≈ 3.1–3.2¢ gross, **≈ 1.7–1.9¢ after Kalshi's taker fee**, hit rate ~85%.
-4. **Size is the constraint, not edge.** Stale liquidity really taken after scores was worth
-   ≈ $18k on Kalshi and ≈ $27k on Polymarket (after fees and 0.5¢ slippage), and Polymarket's total
-   was dominated by one play ($22.5k). A handful of Polymarket wallets traded the right side
-   within seconds of most scores with almost no wrong-side volume. That's existing competition.
-5. **Latency budget for a phone in the arena:** ~0.6 s at baseline (tap ~0.3 s + busy LTE + exchange),
-   ~0.2 s optimized (pre-armed button, arena Wi-Fi, relay server next to the exchange). The extra
-   ~0.4 s adds ≈ +10–15% $/game on Kalshi; calling makes from ball flight with computer vision adds
-   a further ~3–4%, ignoring wrong calls.
-6. **All-in compounding of $1 is misleading.** It's driven by a few cheap-side trades: drop the best 5
-   of 82 and $1 → $0.60.
-
-Charts: `data/lal-sas-2026-11-27/analysis/incorporation.png`, `example_play.png`.
-
-Caveats: one close game; "settled price" is the median fill 20–60 s after each score; fills show
-only the liquidity that traded; Polymarket's fee rate is an assumption (`FEE_POLY_RATE`);
-NBA ticket terms prohibit transmitting game data from the arena.
+- **The edge is real but modest.** Plan on roughly $100–300 per game at $1k per tap. The conservative
+  simulator says about $80–110, the full app replay with a perfect tapper about $440. Always tapping the
+  wrong team loses about $1,500/game.
+- **What earns:**
+  - a short resting bid right after the instant buy, which catches slow sellers still trading on the old score;
+  - a merged maker exit that's re-priced every second;
+  - **never paying taker fees to exit.**
+- **What doesn't matter:** language or server speed (the server decides in 0.2 ms). Your thumb and the
+  network are almost all of the latency.
+- **Biggest unknowns:** your real fill share against other fast bots, and your real lead time. Measure
+  both in paper mode with `sim/calibrate_from_logs.py` before risking money.

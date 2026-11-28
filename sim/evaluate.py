@@ -50,13 +50,13 @@ def load_strategy(spec: str | None):
     return S, P
 
 
-def full_report(S=RefStrategy, P=Params, overrides=None, seeds=6, share=0.5, quick=False):
+def full_report(S=RefStrategy, P=Params, overrides=None, seeds=6, share=0.5, quick=False, profile="optimized"):
     kw = {**CHAMPION, **(overrides or {})}
     names = {f.name for f in fields(P)}
     p = P(**{k: v for k, v in kw.items() if k in names})
     sd = range(seeds)
-    tr = evaluate(p, TRAIN, "optimized", sd, share, strategy_cls=S)
-    va = evaluate(p, VALID, "optimized", sd, share, strategy_cls=S)
+    tr = evaluate(p, TRAIN, profile, sd, share, strategy_cls=S)
+    va = evaluate(p, VALID, profile, sd, share, strategy_cls=S)
     rep = {"params": p.as_dict() if hasattr(p, "as_dict") else kw,
            "train": round(tr["mean_pnl_per_game"], 1), "valid": round(va["mean_pnl_per_game"], 1),
            "robust": round(min(tr["mean_pnl_per_game"], va["mean_pnl_per_game"]), 1),
@@ -89,6 +89,9 @@ def main():
     ap.add_argument("--params", default=None, help="JSON overrides on top of CHAMPION")
     ap.add_argument("--seeds", type=int, default=6)
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--profile-file", default=None,
+                    help="HumanProfile JSON (e.g. from sim.calibrate_from_logs --write-profile) to score YOUR timing")
+    ap.add_argument("--share", type=float, default=0.5, help="fraction of stale liquidity you win")
     ap.add_argument("--strict", action="store_true",
                     help="conservative mode: strict IOC liquidity, trade-through-only resting fills, "
                          "basket never earlier than first market evidence - 0.5 s")
@@ -97,8 +100,15 @@ def main():
         import sim.runner as R
         R.STRICT = True
     S, P = load_strategy(a.strategy)
+    prof = "optimized"
+    if a.profile_file:
+        from sim.human import HumanProfile
+        hp = HumanProfile(**json.loads(open(a.profile_file).read()))
+        hp.name = "custom"
+        H.PROFILES["custom"] = hp
+        prof = "custom"
     print(json.dumps(full_report(S, P, json.loads(a.params) if a.params else None, a.seeds,
-                                 quick=a.quick), indent=1))
+                                 share=a.share, quick=a.quick, profile=prof), indent=1))
 
 
 if __name__ == "__main__":
