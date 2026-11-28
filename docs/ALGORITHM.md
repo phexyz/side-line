@@ -26,6 +26,14 @@ independent verifier agent. The algorithm is implemented in `app/server/strategy
 | UNDO | Reverses only the last real tap's contracts (aggressive reduce-only IOC), and cancels its resting bid and exit. | Before the fix, UNDO dumped the whole position: about −$25/game. |
 | Risk | Per-tap $ cap, exposure cap, daily loss stop, 3-consecutive-loss disarm, heartbeat-loss disarm, phone KILL / FLATTEN, server `relayctl`. | — |
 
+**Three shipped configurations** (`STRATEGY_PARAMS=<file>`):
+
+| file | for | default sim EV | strict sim EV | 10th-pct (default) |
+|---|---|---|---|---|
+| `strategy_params.json` (**pilot, default**) | lowest risk | $393 | $88 | +$240 |
+| `strategy_params.champion.json` | pilot + 3× Q4/OT sizing | $431 | $113 | +$17 |
+| `strategy_params.selectr3.json` | if paper shows thin, strict-like liquidity | $349 | **$153** | +$170 |
+
 Late-game sizing (`late_mult`, 3× in Q4/OT) adds expected value in the simulator but not in the full app
 replay ($415 vs $441). It also nearly doubles the downside, so it is **off by default**. It is available
 in `strategy_params.champion.json` for after the pilot.
