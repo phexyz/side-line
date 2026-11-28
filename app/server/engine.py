@@ -430,6 +430,15 @@ class Engine:
                 return {"t": "undo", "ok": False, "reason": "nothing_to_undo"}
             pl = max(live, key=lambda p: p.id)
             await self._cancel_exit(pl, "undo")
+            if getattr(self.broker, "live", False):
+                # live fills reach the ledger asynchronously (REST fetch / WS `fill`, ~1 RTT after the
+                # ack): give them up to 0.5 s so an instant UNDO does not see a stale, flat ledger
+                for _ in range(10):
+                    for f in self.broker.poll(self.clock.now(), self.order_play):
+                        self._apply_fill(f)
+                    if self.ledger.position * pl.side >= pl.qty - pl.exit_filled - pl.undone - 1e-9:
+                        break
+                    await asyncio.sleep(0.05)
             pos_side, held = self.ledger.side_qty()
             qty = min(pl.qty - pl.exit_filled - pl.undone, held if pos_side == pl.side else 0.0)
             pl.closed = True

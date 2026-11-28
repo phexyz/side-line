@@ -58,7 +58,7 @@ class RiskLimits:
     max_daily_loss_usd: float = 1500.0
     max_consecutive_losses: int = 3
     loss_eval_s: float = 30.0
-    dedupe_s: float = 1.0         # same button again within this window = double tap, ignored
+    dedupe_s: float = 1.0         # same TEAM again within this window = double tap, ignored
     stale_s: float = 1.5          # taps older than this (phone press -> server) are rejected
     hb_timeout_s: float = 2.0     # no heartbeat for this long -> disarm
     book_stale_s: float = 2.0     # market data older than this -> no entries (paper/live)

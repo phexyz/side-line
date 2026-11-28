@@ -105,7 +105,7 @@
     $("#score").textContent = g.home != null ? `${g.away}-${g.home}` : "–";
     $("#scoreLbl").textContent = `score ${ac}-${hc}`;
     $("#pos").textContent = s.pos_qty ? `${Math.round(s.pos_qty)} ${s.pos_side === "home" ? hc : ac}` : "flat";
-    const p = $("#pnl"); p.textContent = money(s.pnl); $("#pnlLbl").textContent = `P&L marked · fee ${money(s.fees)}`; p.className = "mid " + (s.pnl > 0 ? "pos" : s.pnl < 0 ? "neg" : "");
+    const p = $("#pnl"); p.textContent = money(s.pnl); $("#pnlLbl").textContent = `P&L · fee ${money(s.fees)}`; p.className = "mid " + (s.pnl > 0 ? "pos" : s.pnl < 0 ? "neg" : "");
     const r = s.rtt || {}, l = s.lat || {};
     $("#lat").textContent = `${r.med == null ? "–" : Math.round(r.med)}ms · ${l.tap_to_ack_ms == null ? "–" : Math.round(l.tap_to_ack_ms)}ms`;
     const rk = s.risk || {};

@@ -33,6 +33,7 @@ def test_exit_and_flatten_bodies():
     f = flatten_template(HOME, -1).body(0.36, 100, "cs-abc-r1")   # long YES -> buy NO <= .36 = sell YES >= .64
     assert f["side"] == "ask" and f["price"] == "0.64" and f["reduce_only"] is True
     assert f["time_in_force"] == "immediate_or_cancel"
+    assert f["self_trade_prevention_type"] == "maker"     # never cancel the flatten itself on a self-cross
     with pytest.raises(ValueError):
         OrderTemplate(HOME, 1, "buy", "good_till_canceled", reduce_only=True).body(0.5, 1, "cs-a-e1")
     t = build_templates(HOME)

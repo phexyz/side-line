@@ -60,25 +60,25 @@
    "ok": true,
    "detail": {
     "t": "ack",
-    "seq": "d104-2",
+    "seq": "67b4-2",
     "btn": "AWAY3",
-    "play": 2,
+    "play": 14,
     "go": true,
     "reason": "go",
     "limit": 0.17,
     "fair": 0.2333,
     "move": 0.0883,
     "count": 2000,
-    "filled": 110,
+    "filled": 82,
     "vwap": 0.15,
     "edge_c": 5.34,
     "error": null,
-    "ack_ms": 0.05,
+    "ack_ms": 0.03,
     "lat": {
-     "tap_to_recv_ms": 0.6,
-     "decide_ms": 0.12,
-     "ack_ms": 0.05,
-     "tap_to_ack_ms": 1.1
+     "tap_to_recv_ms": 0.5,
+     "decide_ms": 0.14,
+     "ack_ms": 0.03,
+     "tap_to_ack_ms": 1
     }
    }
   },
@@ -104,7 +104,7 @@
    "name": "position is AWAY (home NO)",
    "ok": true,
    "detail": {
-    "pos": -110,
+    "pos": -82,
     "side": "away"
    }
   },
@@ -120,8 +120,8 @@
     "undo": {
      "t": "undo",
      "ok": true,
-     "play": 2,
-     "qty": 110,
+     "play": 14,
+     "qty": 82,
      "vwap": 0.87,
      "error": null
     },
@@ -143,9 +143,9 @@
    "ok": true,
    "detail": {
     "t": "ack",
-    "seq": "d104-6",
+    "seq": "67b4-6",
     "btn": "AWAY2",
-    "play": 5,
+    "play": 17,
     "go": true,
     "reason": "go",
     "limit": 0.26,
@@ -156,12 +156,12 @@
     "vwap": 0.2494,
     "edge_c": 3.47,
     "error": null,
-    "ack_ms": 0.06,
+    "ack_ms": 0.05,
     "lat": {
-     "tap_to_recv_ms": 0.8,
-     "decide_ms": 0.28,
-     "ack_ms": 0.06,
-     "tap_to_ack_ms": 1.5
+     "tap_to_recv_ms": 0.5,
+     "decide_ms": 0.13,
+     "ack_ms": 0.05,
+     "tap_to_ack_ms": 2.6
     }
    }
   },
@@ -171,13 +171,13 @@
    "detail": {
     "open_exits": 0,
     "pos": -64,
-    "pnl": 73.54
+    "pnl": 74.58
    }
   },
   {
    "name": "P&L shown in UI",
    "ok": true,
-   "detail": "$74 · fee $31"
+   "detail": "$75"
   },
   {
    "name": "kill switch engaged",
@@ -205,18 +205,18 @@
    "name": "summary endpoint",
    "ok": true,
    "detail": {
-    "pnl_marked": 70.67,
-    "presses": 6,
-    "filled": 2,
+    "pnl_marked": 214.09,
+    "presses": 18,
+    "filled": 6,
     "latency": {
      "tap_to_server": {
-      "n": 6,
+      "n": 18,
       "med": 0.6,
       "p95": 2.7,
       "max": 2.7
      },
      "order_ack": {
-      "n": 2,
+      "n": 6,
       "med": 0.1,
       "p95": 0.1,
       "max": 0.1
@@ -227,11 +227,11 @@
  ],
  "frames": [
   {
-   "at": 1795896104761,
+   "at": 1795896408747,
    "dir": "in",
    "m": {
     "t": "hello",
-    "cid": "2294cb45",
+    "cid": "37e3fc82",
     "mode": "replay",
     "risk": {
      "max_usd_per_play": 1000,
@@ -267,11 +267,11 @@
    }
   },
   {
-   "at": 1795896104785,
+   "at": 1795896408767,
    "dir": "in",
    "m": {
     "t": "hello",
-    "cid": "53d23673",
+    "cid": "797c3fae",
     "mode": "replay",
     "risk": {
      "max_usd_per_play": 1000,
@@ -307,14 +307,14 @@
    }
   },
   {
-   "at": 1795896104951,
+   "at": 1795896408922,
    "dir": "out",
    "m": {
     "t": "markets"
    }
   },
   {
-   "at": 1795896104964,
+   "at": 1795896408935,
    "dir": "in",
    "m": {
     "t": "markets",
@@ -348,7 +348,7 @@
    }
   },
   {
-   "at": 1795896105133,
+   "at": 1795896409089,
    "dir": "out",
    "m": {
     "t": "select",
@@ -358,7 +358,7 @@
    }
   },
   {
-   "at": 1795896105148,
+   "at": 1795896409101,
    "dir": "in",
    "m": {
     "t": "toast",
@@ -367,23 +367,23 @@
    }
   },
   {
-   "at": 1795896105219,
+   "at": 1795896409155,
    "dir": "out",
    "m": {
     "t": "fire",
     "btn": "AWAY3",
-    "seq": "d104-1",
-    "tc": 1795896105196.7002
+    "seq": "67b4-1",
+    "tc": 1795896409134.2998
    }
   },
   {
-   "at": 1795896105221,
+   "at": 1795896409167,
    "dir": "in",
    "m": {
     "t": "ack",
-    "seq": "d104-1",
+    "seq": "67b4-1",
     "btn": "AWAY3",
-    "play": 1,
+    "play": 13,
     "go": false,
     "reason": "disarmed",
     "limit": null,
@@ -394,22 +394,22 @@
     "vwap": null,
     "edge_c": null,
     "lat": {
-     "tap_to_recv_ms": 0.5,
-     "decide_ms": 0.1,
+     "tap_to_recv_ms": 0.4,
+     "decide_ms": 0.06,
      "ack_ms": null,
-     "tap_to_ack_ms": 0.8
+     "tap_to_ack_ms": 0.5
     }
    }
   },
   {
-   "at": 1795896106365,
+   "at": 1795896410319,
    "dir": "out",
    "m": {
     "t": "arm"
    }
   },
   {
-   "at": 1795896106380,
+   "at": 1795896410334,
    "dir": "in",
    "m": {
     "t": "toast",
@@ -418,7 +418,7 @@
    }
   },
   {
-   "at": 1795896125146,
+   "at": 1795896429110,
    "dir": "in",
    "m": {
     "t": "cue",
@@ -430,7 +430,7 @@
    }
   },
   {
-   "at": 1795896125149,
+   "at": 1795896429111,
    "dir": "in",
    "m": {
     "t": "cue",
@@ -442,60 +442,60 @@
    }
   },
   {
-   "at": 1795896125446,
+   "at": 1795896429418,
    "dir": "out",
    "m": {
     "t": "fire",
     "btn": "AWAY3",
-    "seq": "d104-2",
-    "tc": 1795896125445.5
+    "seq": "67b4-2",
+    "tc": 1795896429417
    }
   },
   {
-   "at": 1795896125464,
+   "at": 1795896429434,
    "dir": "in",
    "m": {
     "t": "ack",
-    "seq": "d104-2",
+    "seq": "67b4-2",
     "btn": "AWAY3",
-    "play": 2,
+    "play": 14,
     "go": true,
     "reason": "go",
     "limit": 0.17,
     "fair": 0.2333,
     "move": 0.0883,
     "count": 2000,
-    "filled": 110,
+    "filled": 82,
     "vwap": 0.15,
     "edge_c": 5.34,
     "error": null,
-    "ack_ms": 0.05,
+    "ack_ms": 0.03,
     "lat": {
-     "tap_to_recv_ms": 0.6,
-     "decide_ms": 0.12,
-     "ack_ms": 0.05,
-     "tap_to_ack_ms": 1.1
+     "tap_to_recv_ms": 0.5,
+     "decide_ms": 0.14,
+     "ack_ms": 0.03,
+     "tap_to_ack_ms": 1
     }
    }
   },
   {
-   "at": 1795896125699,
+   "at": 1795896429669,
    "dir": "out",
    "m": {
     "t": "fire",
     "btn": "AWAY3",
-    "seq": "d104-3",
-    "tc": 1795896125696.7002
+    "seq": "67b4-3",
+    "tc": 1795896429668.0999
    }
   },
   {
-   "at": 1795896125712,
+   "at": 1795896429683,
    "dir": "in",
    "m": {
     "t": "ack",
-    "seq": "d104-3",
+    "seq": "67b4-3",
     "btn": "AWAY3",
-    "play": 3,
+    "play": 15,
     "go": false,
     "reason": "double_tap",
     "limit": null,
@@ -506,31 +506,31 @@
     "vwap": null,
     "edge_c": null,
     "lat": {
-     "tap_to_recv_ms": 0.6,
+     "tap_to_recv_ms": 0.5,
      "decide_ms": 0.08,
      "ack_ms": null,
-     "tap_to_ack_ms": 0.8
+     "tap_to_ack_ms": 0.7
     }
    }
   },
   {
-   "at": 1795896125864,
+   "at": 1795896429834,
    "dir": "out",
    "m": {
     "t": "fire",
     "btn": "AWAY2",
-    "seq": "d104-4",
-    "tc": 1795896125862.5
+    "seq": "67b4-4",
+    "tc": 1795896429833.5999
    }
   },
   {
-   "at": 1795896125881,
+   "at": 1795896429851,
    "dir": "in",
    "m": {
     "t": "ack",
-    "seq": "d104-4",
+    "seq": "67b4-4",
     "btn": "AWAY2",
-    "play": 4,
+    "play": 16,
     "go": false,
     "reason": "double_tap",
     "limit": null,
@@ -541,35 +541,35 @@
     "vwap": null,
     "edge_c": null,
     "lat": {
-     "tap_to_recv_ms": 2.7,
-     "decide_ms": 0.07,
+     "tap_to_recv_ms": 0.5,
+     "decide_ms": 0.08,
      "ack_ms": null,
-     "tap_to_ack_ms": 2.9
+     "tap_to_ack_ms": 0.7
     }
    }
   },
   {
-   "at": 1795896128614,
+   "at": 1795896432567,
    "dir": "out",
    "m": {
     "t": "undo",
-    "seq": "d104-u5"
+    "seq": "67b4-u5"
    }
   },
   {
-   "at": 1795896128628,
+   "at": 1795896432583,
    "dir": "in",
    "m": {
     "t": "undo",
     "ok": true,
-    "play": 2,
-    "qty": 110,
+    "play": 14,
+    "qty": 82,
     "vwap": 0.87,
     "error": null
    }
   },
   {
-   "at": 1795896176170,
+   "at": 1795896480113,
    "dir": "in",
    "m": {
     "t": "cue",
@@ -581,7 +581,7 @@
    }
   },
   {
-   "at": 1795896176170,
+   "at": 1795896480116,
    "dir": "in",
    "m": {
     "t": "cue",
@@ -593,23 +593,23 @@
    }
   },
   {
-   "at": 1795896176478,
+   "at": 1795896480417,
    "dir": "out",
    "m": {
     "t": "fire",
     "btn": "AWAY2",
-    "seq": "d104-6",
-    "tc": 1795896176477.1
+    "seq": "67b4-6",
+    "tc": 1795896480414.7998
    }
   },
   {
-   "at": 1795896176494,
+   "at": 1795896480431,
    "dir": "in",
    "m": {
     "t": "ack",
-    "seq": "d104-6",
+    "seq": "67b4-6",
     "btn": "AWAY2",
-    "play": 5,
+    "play": 17,
     "go": true,
     "reason": "go",
     "limit": 0.26,
@@ -620,17 +620,17 @@
     "vwap": 0.2494,
     "edge_c": 3.47,
     "error": null,
-    "ack_ms": 0.06,
+    "ack_ms": 0.05,
     "lat": {
-     "tap_to_recv_ms": 0.8,
-     "decide_ms": 0.28,
-     "ack_ms": 0.06,
-     "tap_to_ack_ms": 1.5
+     "tap_to_recv_ms": 0.5,
+     "decide_ms": 0.13,
+     "ack_ms": 0.05,
+     "tap_to_ack_ms": 2.6
     }
    }
   },
   {
-   "at": 1795896210266,
+   "at": 1795896514209,
    "dir": "out",
    "m": {
     "t": "kill",
@@ -638,7 +638,7 @@
    }
   },
   {
-   "at": 1795896210270,
+   "at": 1795896514211,
    "dir": "in",
    "m": {
     "t": "kill",
@@ -647,23 +647,23 @@
    }
   },
   {
-   "at": 1795896210527,
+   "at": 1795896514465,
    "dir": "out",
    "m": {
     "t": "fire",
     "btn": "HOME2",
-    "seq": "d104-7",
-    "tc": 1795896210526.4001
+    "seq": "67b4-7",
+    "tc": 1795896514464.5
    }
   },
   {
-   "at": 1795896210542,
+   "at": 1795896514481,
    "dir": "in",
    "m": {
     "t": "ack",
-    "seq": "d104-7",
+    "seq": "67b4-7",
     "btn": "HOME2",
-    "play": 6,
+    "play": 18,
     "go": false,
     "reason": "killed:phone",
     "limit": null,
@@ -674,22 +674,22 @@
     "vwap": null,
     "edge_c": null,
     "lat": {
-     "tap_to_recv_ms": 0.5,
-     "decide_ms": 0.09,
+     "tap_to_recv_ms": 0.4,
+     "decide_ms": 0.07,
      "ack_ms": null,
-     "tap_to_ack_ms": 0.8
+     "tap_to_ack_ms": 0.5
     }
    }
   },
   {
-   "at": 1795896210596,
+   "at": 1795896514533,
    "dir": "out",
    "m": {
     "t": "arm"
    }
   },
   {
-   "at": 1795896210609,
+   "at": 1795896514547,
    "dir": "in",
    "m": {
     "t": "toast",
@@ -698,14 +698,14 @@
    }
   },
   {
-   "at": 1795896211681,
+   "at": 1795896515625,
    "dir": "out",
    "m": {
     "t": "flatten"
    }
   },
   {
-   "at": 1795896211682,
+   "at": 1795896515626,
    "dir": "in",
    "m": {
     "t": "flatten",
@@ -716,7 +716,7 @@
    }
   },
   {
-   "at": 1795896212762,
+   "at": 1795896516717,
    "dir": "out",
    "m": {
     "t": "reset_kill"

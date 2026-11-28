@@ -203,3 +203,51 @@ def test_rehearsal_end_to_end_is_profitable_and_placebo_loses(tmp_path):
     bad = run(run_game(GAME, reaction=0.3, log_dir=tmp_path, wrong_team=True))
     assert good["entries"] > 5 and good["ev_30s"] > 0
     assert bad["ev_30s"] < 0 < good["ev_30s"]                 # placebo (wrong team) must lose
+
+
+@needs_data
+def test_live_undo_waits_for_async_fills(tmp_path):
+    """Live fills arrive after the order ack (fills GET is off the hot path); an instant UNDO must still
+    reverse the full play instead of seeing a flat ledger."""
+    key = ed25519.Ed25519PrivateKey.generate()
+    signer = KalshiSigner("kid", key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                                                   serialization.NoEncryption()))
+    bodies = {}
+
+    async def handler(req: httpx.Request):
+        if req.method == "POST":
+            b = json.loads(req.content)
+            kind = "r" if b.get("reduce_only") else ("x" if b.get("post_only") else "e")
+            oid = f"oid-{kind}"
+            bodies[oid] = b
+            n = "0.00" if kind == "x" else "50.00"
+            return httpx.Response(201, json={"order_id": oid, "client_order_id": b["client_order_id"],
+                                             "fill_count": n, "remaining_count": "0.00", "ts_ms": 1})
+        if req.method == "DELETE":
+            return httpx.Response(200, json={"order_id": "oid-x", "reduced_by": "50.00", "ts_ms": 2})
+        oid = req.url.params["order_id"]
+        await asyncio.sleep(0.15)                       # slow fills endpoint
+        b = bodies[oid]
+        return httpx.Response(200, json={"fills": [
+            {"trade_id": f"t-{oid}", "order_id": oid, "yes_price_dollars": b["price"], "count_fp": "50.00",
+             "book_side": b["side"], "fee_cost": "0.10", "is_taker": True, "ts_ms": 5}]})
+
+    async def go():
+        e, cue = await engine_at_basket(tmp_path)
+        rest = KalshiREST("https://demo-api.kalshi.co/trade-api/v2", signer, transport=httpx.MockTransport(handler))
+        e.broker = LiveBroker(rest, e.selected["home_ticker"])
+        e.risk.arm()
+        btn = f"{cue.team.upper()}{cue.points}"
+        a = await e.on_fire(None, btn, "s-1", None, recv_wall=e.clock.now())
+        assert a["go"] and a["filled"] == 50
+        assert e.ledger.position == 0                   # fills not in yet: the ack did not wait for them
+        u = await e.undo()
+        assert u["ok"] and u["qty"] == 50, u
+        assert bodies["oid-r"]["reduce_only"] is True
+        await asyncio.sleep(0.3)
+        for f in e.broker.poll(e.clock.now(), e.order_play):
+            e._apply_fill(f)
+        assert e.ledger.position == 0 and e.ledger.n_fills == 2
+        await rest.close()
+        e.log.close()
+    run(go())

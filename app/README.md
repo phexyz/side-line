@@ -260,6 +260,9 @@ Each run writes `app/logs/<mode>-<timestamp>.jsonl`. It contains:
 | `server/rehearse.py`, `server/summarize.py` | headless end-to-end replay; post-game report |
 | `web/` | single-page phone UI (no build step) |
 | `tests/` | `python -m pytest app/tests` (auth vectors, order bodies, fees, strategy, risk, replay, paper, engine, server) |
+| `scripts/e2e_ui.js` | Playwright phone-UI end-to-end run (iPhone 13) against a replay server; writes `screenshots/` |
+| `scripts/bench_latency.py` | server-side press → order-ready latency (sim, live Ed25519, live RSA; mocked transport) |
+| `VERIFY.md` | latest verification report: what was tested, results, fixes, open issues |
 
 ## 10. Known limitations
 
