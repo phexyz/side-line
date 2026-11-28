@@ -37,7 +37,10 @@ def test_exit_and_flatten_bodies():
     with pytest.raises(ValueError):
         OrderTemplate(HOME, 1, "buy", "good_till_canceled", reduce_only=True).body(0.5, 1, "cs-a-e1")
     t = build_templates(HOME)
-    assert set(t) == {"entry", "exit", "flatten"} and set(t["entry"]) == {1, -1}
+    assert set(t) == {"entry", "exit", "rest", "flatten"} and set(t["entry"]) == {1, -1}
+    rb = t["rest"][-1].body(0.20, 50, "cs-a-b1", 1_800_000_000)      # buy NO <= 0.20 == sell YES >= 0.80
+    assert rb["side"] == "ask" and rb["price"] == "0.80" and rb["post_only"] is True
+    assert rb["time_in_force"] == "good_till_canceled" and rb["cancel_order_on_pause"] is True
 
 
 def test_price_and_count_format():

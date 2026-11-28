@@ -5,6 +5,7 @@ IOC buy of side s at limit L: walk the live asks of side s up to L, taking `shar
 until the next book update.
 Resting sell of side s at A: filled once the live best bid of side s reaches >= A (someone is now
 willing to pay our price, so our ask would have traded).
+Resting buy of side s at B: filled once the live best ask of side s drops to <= B.
 """
 from __future__ import annotations
 
@@ -70,9 +71,9 @@ class PaperMarket:
             lots.append((take, px))
         return lots
 
-    def place_resting(self, t: float, side: int, price: float, qty: float) -> str:
+    def place_resting(self, t: float, side: int, price: float, qty: float, action: str = "sell") -> str:
         oid = f"paper-r{next(_ids)}"
-        self.resting[oid] = Resting(oid, t, side, price, qty)
+        self.resting[oid] = Resting(oid, t, side, price, qty, action=action)
         return oid
 
     def cancel(self, oid: str) -> float:
@@ -88,9 +89,14 @@ class PaperMarket:
         for r in self.resting.values():
             if r.remaining <= 0 or self.book.t_update is None or self.book.t_update <= r.t_placed:
                 continue
-            bids = self.book.bids(r.side)
-            if bids and bids[0][0] >= r.price - 1e-9:
+            if r.action == "sell":
+                bids = self.book.bids(r.side)
+                hit = bool(bids) and bids[0][0] >= r.price - 1e-9
+            else:
+                asks = self.book.asks(r.side)
+                hit = bool(asks) and asks[0][0] <= r.price + 1e-9
+            if hit:
                 take = r.remaining
                 r.filled += take
-                out.append((r.order_id, r.side, take, r.price, maker_fee(take, r.price)))
+                out.append((r.order_id, r.side, take, r.price, maker_fee(take, r.price), r.action))
         return out

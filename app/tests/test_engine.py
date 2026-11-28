@@ -101,7 +101,10 @@ def test_exit_timeout_holds_inventory_for_maker_hold(tmp_path):
             e.clock.t += 0.25
             await e._tick()
         assert all(p.exit_oid is None for p in e.plays.values())        # exit cancelled after H
-        assert abs(e.ledger.position) <= abs(pos0) + 1e-9               # never added, never taker-sold
+        assert all(p.rest_oid is None for p in e.plays.values())        # resting bid gone after rest_s
+        rest_added = sum(f.qty for f in e.ledger.fills if f.kind == "entry_rest")
+        # only the resting entry bid may add; nothing is ever taker-sold
+        assert abs(e.ledger.position) <= abs(pos0) + rest_added + 1e-9
         assert not any(f.kind == "timeout_exit" for f in e.ledger.fills)
         e.log.close()
     run(go())

@@ -50,6 +50,7 @@ class Params(_SP):
     re_dt: float = 0.0             # > 0: re-send the IOC at the same limit re_dt s later (re_n times) with the
     re_n: int = 1                  #      budget still unspent, while this trade is still the open one
     re_lim: float = 0.0            # re-sweep limit offset vs the original limit (<= 0: never above it)
+    re_step: float = 0.0           # k-th re-sweep limit = limit + re_lim + (k-1) * re_step (re_step <= 0)
     re_conf: float = -9.0          # re-sweep only if the scorer-side mid rose >= re_conf * move since the press
 
 
@@ -160,7 +161,7 @@ class _Core(EntryStrategy):
                                "spent": cost, "rest": rest_order, "qty": 0.0, "m0": side_px(q["mid"]),
                                "move": move}
             for k in range(1, int(p.re_n) + 1):
-                self.timers.append((now + k * p.re_dt, "resweep", self.open))
+                self.timers.append((now + k * p.re_dt, "resweep", (self.open, k)))
         if p.exit == "hold":
             return
         if qty > 0 and p.exit in ("maker_taker", "maker_hold"):
@@ -171,13 +172,14 @@ class _Core(EntryStrategy):
 
     def on_timer(self, now, kind, payload, bx, lat):
         if kind == "resweep":
-            op = payload
+            op, k = payload
             if op is not self.open or "re" not in op:
                 return
             r = op["re"]
+            lim = round(r["limit"] + (k - 1) * min(0.0, self.p.re_step), 2)
             spent = r["spent"] + (r["rest"].filled * r["rest"].price if r["rest"] is not None else 0.0)
             left = r["budget"] - spent
-            if left < r["limit"]:
+            if left < lim or lim < max(self.p.pmin, 0.01):
                 return
             if self.p.re_conf > -9:
                 qn = bx.quote(now)
@@ -186,7 +188,7 @@ class _Core(EntryStrategy):
                 mn = qn["mid"] if r["s"] == 1 else 1 - qn["mid"]
                 if mn - r["m0"] < self.p.re_conf * r["move"]:
                     return
-            fills = bx.ioc(now + lat, r["s"], "buy", r["limit"], max_cost=left)
+            fills = bx.ioc(now + lat, r["s"], "buy", lim, max_cost=left)
             q = sum(f.qty for f in fills)
             if q <= 0:
                 return

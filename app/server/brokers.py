@@ -79,10 +79,12 @@ class SimBroker:
                            None, 201, None, body)
 
     async def place_exit(self, tmpl: OrderTemplate, price: float, qty: float, coid: str, t: float,
-                         expiration_time: int | None = None) -> OrderResult:
+                         expiration_time: int | None = None, play: int | None = None,
+                         kind: str = "exit") -> OrderResult:
+        """Any resting post-only GTC order: an exit (sell) or a resting entry bid (buy), per tmpl.action."""
         body = tmpl.body(price, qty, coid, expiration_time)
         send = time.time()
-        oid = self.m.place_resting(t + self.lat, tmpl.side, price, qty)
+        oid = self.m.place_resting(t + self.lat, tmpl.side, price, qty, tmpl.action)
         return OrderResult(True, oid, [], 0, None, 0, send, time.time(), None, 201, None, body)
 
     async def cancel(self, order_id: str) -> float:
@@ -95,9 +97,9 @@ class SimBroker:
     def poll(self, t: float, plays: dict) -> list[Fill]:
         """Resting-order fills since the last call. plays maps order_id -> (play, kind)."""
         out = []
-        for oid, side, q, p, fee in self.m.advance(t):
+        for oid, side, q, p, fee, action in self.m.advance(t):
             play, kind = plays.get(oid, (None, "exit"))
-            out.append(Fill(t, side, "sell", p, q, fee, "maker", oid, f"sim-t{next(_trade_ids)}", play, kind))
+            out.append(Fill(t, side, action, p, q, fee, "maker", oid, f"sim-t{next(_trade_ids)}", play, kind))
         return out
 
 
@@ -180,8 +182,9 @@ class LiveBroker:
     async def flatten(self, tmpl, limit, count, coid, t, play, kind="flatten") -> OrderResult:
         return await self._send(tmpl, tmpl.body(limit, count, coid), play, kind)
 
-    async def place_exit(self, tmpl, price, qty, coid, t, expiration_time=None) -> OrderResult:
-        return await self._send(tmpl, tmpl.body(price, qty, coid, expiration_time), None, "exit")
+    async def place_exit(self, tmpl, price, qty, coid, t, expiration_time=None, play=None,
+                         kind="exit") -> OrderResult:
+        return await self._send(tmpl, tmpl.body(price, qty, coid, expiration_time), play, kind)
 
     async def cancel(self, order_id: str) -> float:
         st, data, _ = await self.rest.cancel_order(order_id, self.ticker)

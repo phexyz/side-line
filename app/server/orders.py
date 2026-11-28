@@ -77,6 +77,12 @@ def exit_template(home_ticker: str, side: int) -> OrderTemplate:
     return OrderTemplate(home_ticker, side, "sell", "good_till_canceled", "maker", post_only=True)
 
 
+def rest_template(home_ticker: str, side: int) -> OrderTemplate:
+    """Passive entry for the unspent budget after the IOC: post-only GTC BUY of `side`, cancelled on
+    pause, short expiry (the engine also cancels it after rest_s or on the next tap / UNDO)."""
+    return OrderTemplate(home_ticker, side, "buy", "good_till_canceled", "maker", post_only=True)
+
+
 def flatten_template(home_ticker: str, buy_side: int) -> OrderTemplate:
     """Aggressive reduce-only IOC that buys `buy_side` to reduce the opposite position.
     STP 'maker': if it would cross one of our own resting orders, Kalshi cancels the RESTING order and
@@ -88,6 +94,7 @@ def flatten_template(home_ticker: str, buy_side: int) -> OrderTemplate:
 def build_templates(home_ticker: str) -> dict:
     return {"entry": {s: entry_template(home_ticker, s) for s in (1, -1)},
             "exit": {s: exit_template(home_ticker, s) for s in (1, -1)},
+            "rest": {s: rest_template(home_ticker, s) for s in (1, -1)},
             "flatten": {s: flatten_template(home_ticker, s) for s in (1, -1)}}
 
 

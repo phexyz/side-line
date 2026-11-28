@@ -24,7 +24,8 @@ from .orders import build_templates, expiry, make_coid
 from .paper import PaperMarket
 from .replay import ReplayGame, ReplayMarket, list_games
 from .risk import RiskManager
-from .strategy import BUTTONS, Decision, GameClock, Quote, decide, exit_target, flatten_limit
+from .strategy import (BUTTONS, Decision, GameClock, Quote, decide, exit_target, flatten_limit, is_late,
+                       rest_count, room_contracts)
 
 log = logging.getLogger("relay.engine")
 
@@ -101,6 +102,10 @@ class Play:
     eval_at: float = 0.0
     evaluated: bool = False
     closed: bool = False
+    rest_oid: str | None = None        # resting entry bid for the unspent budget (rest_s seconds)
+    rest_price: float | None = None
+    rest_left: float = 0.0             # contracts still working on the resting bid
+    rest_deadline: float | None = None
 
 
 class Engine:
@@ -290,6 +295,10 @@ class Engine:
         q = self.quote_at(self.clock.now())
         return q.mid if q else None
 
+    def pending_rest(self) -> float:
+        """Signed home-YES contracts still working on our resting entry bids (count against inv_cap)."""
+        return sum(pl.side * pl.rest_left for pl in self.plays.values() if pl.rest_oid)
+
     def budget_preview(self, side: int) -> float:
         mid = self.mid_now()
         pos = self.ledger.position
@@ -322,13 +331,14 @@ class Engine:
         q_pre = self.quote_at(pre_t)
         gc = self.game_clock(pre_t)
         side = 1 if BUTTONS[btn][0] == "home" else -1
-        pos = self.ledger.position
+        pos = self.ledger.position + self.pending_rest()
         mid = self.mid_now()
         reduces = pos != 0 and (pos > 0) != (side > 0)
+        mult = self.p.late_mult if is_late(gc.period, self.p) else 1.0
         ok, reason, budget = self.risk.check_entry(
             btn=btn, now_wall=recv_wall, tap_age_s=tap_age, hb_age_s=self.hb_age() if self.clients else None,
             book_age_s=self.book_age(), pnl=self.ledger.pnl(mid), exposure_usd=self.ledger.exposure_usd(mid),
-            adds_exposure=not reduces)
+            adds_exposure=not reduces, size_mult=mult)
         dec = decide(btn, q_pre, gc, pos, budget, self.p) if ok else Decision(False, reason, btn, side=side,
                                                                            points=BUTTONS[btn][1])
         t_decided = time.time()
@@ -359,11 +369,17 @@ class Engine:
                     self._apply_fill(f)
                 ack.update(filled=res.filled, vwap=None if res.vwap is None else round(res.vwap, 4),
                            error=res.error, ack_ms=res.ack_ms)
-                if res.filled > 0:
+                n_rest = 0
+                if dec.rest_ok and self.p.rest_s > 0 and res.ok:
+                    spent = res.filled * (res.vwap or dec.limit) + res.fee
+                    room_left = room_contracts(pos, dec.side, self.p.inv_cap * mult) - res.filled
+                    n_rest = rest_count(budget, spent, dec.rest_price, room_left, self.p)
+                if res.filled > 0 or n_rest > 0:
                     pl = Play(play_id, btn, dec.side, self.clock.now(), res.filled, res.vwap or dec.limit, dec.fair,
                               eval_at=self.clock.now() + self.risk.lim.loss_eval_s * 1.0)
                     self.plays[play_id] = pl
-                    asyncio.create_task(self._after_entry(pl))
+                    asyncio.create_task(self._after_entry(pl, n_rest, dec.rest_price))
+                ack.update(rest=n_rest, rest_price=dec.rest_price if n_rest else None)
         else:
             self._log_press(play_id, btn, seq, tc_ms, off, tap_wall, recv_wall, tap_age, pre_t, q_pre,
                             t_mkt_now, gc, pos, budget, dec)
@@ -384,26 +400,65 @@ class Engine:
                        quote_now=q_now.__dict__ if q_now else None, clock=gc.__dict__, position=pos, budget=budget)
         self.log.write("decision", t_mkt_now, play=play_id, **dec.as_dict())
 
-    async def _after_entry(self, pl: Play):
-        """Off the hot path: stop managing older exits, then post this play's exit."""
+    async def _after_entry(self, pl: Play, n_rest: int = 0, rest_price: float | None = None):
+        """Off the hot path: stop managing older exits and resting bids, post this play's exit (if the
+        IOC filled anything), then post the resting bid for the unspent budget (if any)."""
         async with self.lock:
             for other in self.plays.values():
+                if other.id != pl.id:
+                    await self._cancel_rest(other, "superseded")
                 if other.id != pl.id and other.exit_oid and not other.closed:
                     await self._cancel_exit(other, "superseded")
-            if self.p.exit in ("maker_hold", "maker_taker"):
-                price = exit_target(pl.vwap, pl.fair, self.p)
-                coid = make_coid(self.session, pl.id, "x")
-                res = await self.broker.place_exit(self.templates["exit"][pl.side], price, pl.qty, coid,
-                                                   self.clock.now(), expiry(self.p.H / self.clock.speed + 5))
-                self.log.write("exit_post", self.clock.now(), play=pl.id, ok=res.ok, order_id=res.order_id,
-                               price=price, qty=pl.qty, error=res.error, body=res.body)
+            if n_rest > 0 and rest_price is not None:
+                coid = make_coid(self.session, pl.id, "b")
+                res = await self.broker.place_exit(self.templates["rest"][pl.side], rest_price, n_rest, coid,
+                                                   self.clock.now(), expiry(self.p.rest_s / self.clock.speed + 5),
+                                                   play=pl.id, kind="entry_rest")
+                self.log.write("rest_post", self.clock.now(), play=pl.id, ok=res.ok, order_id=res.order_id,
+                               price=rest_price, qty=n_rest, error=res.error, body=res.body)
                 if res.ok and res.order_id:
-                    pl.exit_oid, pl.exit_price = res.order_id, price
-                    self.order_play[res.order_id] = (pl.id, "exit")
+                    pl.rest_oid, pl.rest_price, pl.rest_left = res.order_id, rest_price, float(n_rest)
+                    pl.rest_deadline = self.clock.now() + self.p.rest_s
+                    self.order_play[res.order_id] = (pl.id, "entry_rest")
                     for f in res.fills:
+                        f.play, f.kind = pl.id, "entry_rest"
                         self._apply_fill(f)
-            if self.p.exit != "hold":
-                pl.exit_deadline = self.clock.now() + self.p.H
+            if pl.qty <= 0:
+                return
+            await self._post_exit(pl)
+
+    async def _post_exit(self, pl: Play):
+        """(Re)post the resting maker exit for whatever this play still holds (caller holds self.lock)."""
+        held = pl.qty - pl.exit_filled - pl.undone
+        if held < 1:
+            return
+        if pl.exit_oid:
+            await self._cancel_exit(pl, "repost")
+        if self.p.exit in ("maker_hold", "maker_taker"):
+            price = exit_target(pl.vwap, pl.fair, self.p)
+            coid = make_coid(self.session, f"{pl.id}q{int(pl.qty)}", "x")
+            res = await self.broker.place_exit(self.templates["exit"][pl.side], price, held, coid,
+                                               self.clock.now(), expiry(self.p.H / self.clock.speed + 5),
+                                               play=pl.id, kind="exit")
+            self.log.write("exit_post", self.clock.now(), play=pl.id, ok=res.ok, order_id=res.order_id,
+                           price=price, qty=held, error=res.error, body=res.body)
+            if res.ok and res.order_id:
+                pl.exit_oid, pl.exit_price = res.order_id, price
+                self.order_play[res.order_id] = (pl.id, "exit")
+                for f in res.fills:
+                    self._apply_fill(f)
+        if self.p.exit != "hold":
+            pl.exit_deadline = self.clock.now() + self.p.H
+
+    async def _cancel_rest(self, pl: Play, why: str):
+        if pl.rest_oid:
+            rem = await self.broker.cancel(pl.rest_oid)
+            self.log.write("rest_cancel", self.clock.now(), play=pl.id, order_id=pl.rest_oid, why=why, remaining=rem)
+            pl.rest_oid, pl.rest_left, pl.rest_deadline = None, 0.0, None
+
+    async def _rest_filled(self, pl: Play):
+        async with self.lock:
+            await self._post_exit(pl)
 
     async def _cancel_exit(self, pl: Play, why: str):
         if pl.exit_oid:
@@ -414,6 +469,18 @@ class Engine:
     def _apply_fill(self, f: Fill):
         if self.ledger.apply(f):
             pl = self.plays.get(f.play) if f.play is not None else None
+            if pl and f.kind == "entry_rest":
+                tot = pl.qty + f.qty
+                pl.vwap = (pl.vwap * pl.qty + f.price * f.qty) / tot if tot else f.price
+                pl.qty = tot
+                pl.rest_left = max(0.0, pl.rest_left - f.qty)
+                pl.closed = False
+                if pl.rest_left < 1:
+                    pl.rest_oid, pl.rest_deadline = None, None
+                try:
+                    asyncio.get_running_loop().create_task(self._rest_filled(pl))
+                except RuntimeError:          # no loop (pure unit tests): caller posts the exit
+                    pass
             if pl and f.kind == "exit":
                 pl.exit_filled += f.qty
                 if pl.exit_filled >= pl.qty - 1e-9:
@@ -425,10 +492,11 @@ class Engine:
     async def undo(self, seq=None) -> dict:
         """Reverse the most recent filled play (wrong tap): cancel its exit, IOC-reduce what is left."""
         async with self.lock:
-            live = [p for p in self.plays.values() if not p.closed]
+            live = [p for p in self.plays.values() if not p.closed or p.rest_oid]
             if not live:
                 return {"t": "undo", "ok": False, "reason": "nothing_to_undo"}
             pl = max(live, key=lambda p: p.id)
+            await self._cancel_rest(pl, "undo")
             await self._cancel_exit(pl, "undo")
             if getattr(self.broker, "live", False):
                 # live fills reach the ledger asynchronously (REST fetch / WS `fill`, ~1 RTT after the
@@ -451,6 +519,7 @@ class Engine:
     async def flatten_all(self, why: str = "flatten") -> dict:
         async with self.lock:
             for pl in self.plays.values():
+                await self._cancel_rest(pl, why)
                 await self._cancel_exit(pl, why)
                 pl.closed = True
             side, held = self.ledger.side_qty()
@@ -485,6 +554,7 @@ class Engine:
         async with self.lock:
             for pl in self.plays.values():
                 pl.exit_oid = None
+                pl.rest_oid, pl.rest_left, pl.rest_deadline = None, 0.0, None
             try:
                 await self.broker.cancel_all() if self.broker else None
             except Exception as e:  # noqa: BLE001
@@ -522,6 +592,9 @@ class Engine:
             self._apply_fill(f)
         mid = self.mid_now()
         for pl in list(self.plays.values()):
+            if pl.rest_oid and pl.rest_deadline is not None and t >= pl.rest_deadline:
+                async with self.lock:
+                    await self._cancel_rest(pl, "timeout")
             if pl.exit_deadline is not None and t >= pl.exit_deadline and not pl.closed:
                 pl.exit_deadline = None
                 async with self.lock:

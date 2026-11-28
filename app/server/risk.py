@@ -68,8 +68,10 @@ class RiskManager:
 
     def check_entry(self, *, btn: str, now_wall: float, tap_age_s: float | None, hb_age_s: float | None,
                     book_age_s: float | None, pnl: float, exposure_usd: float,
-                    adds_exposure: bool = True) -> tuple[bool, str, float]:
-        """Returns (ok, reason, budget_usd)."""
+                    adds_exposure: bool = True, size_mult: float = 1.0) -> tuple[bool, str, float]:
+        """Returns (ok, reason, budget_usd). size_mult scales the per-play cap and the exposure limit
+        (late-game sizing, StrategyParams.late_mult). The phone cap is the BASE size and is scaled too;
+        the daily loss stop is never scaled."""
         L, s = self.lim, self.s
         if s.killed:
             return False, f"killed:{s.kill_reason}", 0.0
@@ -95,11 +97,11 @@ class RiskManager:
         if pnl <= -L.max_daily_loss_usd:
             self.kill("daily_loss")
             return False, "killed:daily_loss", 0.0
-        budget = L.max_usd_per_play
+        budget = L.max_usd_per_play * size_mult
         if self.phone_cap_usd is not None:
-            budget = min(budget, self.phone_cap_usd)
+            budget = min(budget, self.phone_cap_usd * size_mult)
         if adds_exposure:
-            budget = min(budget, max(0.0, L.max_open_exposure_usd - exposure_usd))
+            budget = min(budget, max(0.0, L.max_open_exposure_usd * size_mult - exposure_usd))
         if budget < 1.0:
             return False, "exposure_cap", 0.0
         return True, "ok", budget

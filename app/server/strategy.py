@@ -87,6 +87,9 @@ class Decision:
     period: int | None = None
     seconds_left: float | None = None
     clock_source: str = "none"
+    late: bool = False             # period >= late_period: sizes scaled by late_mult
+    rest_ok: bool = False          # post the unspent budget as a resting bid after the IOC
+    rest_price: float | None = None
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -111,12 +114,29 @@ def room_contracts(position: float, side: int, inv_cap: float) -> float:
     return inv_cap + abs(position)
 
 
+def is_late(period: int | None, p: StrategyParams) -> bool:
+    return period is not None and period >= p.late_period
+
+
+def dead_game(team: str, pts: int, clock: GameClock, p: StrategyParams) -> bool:
+    """Q4/OT with <= end_s left and the basket still leaves the scorer behind: the market barely moves,
+    but the score-blind fair-value model predicts a big jump (simulator round-2 finding)."""
+    if p.end_s <= 0 or not clock.known() or clock.period < 4 or clock.seconds_left > p.end_s:
+        return False
+    if clock.home_score is None or clock.away_score is None:
+        return False
+    margin = clock.home_score - clock.away_score
+    margin = margin if team == "home" else -margin
+    return margin + pts < 0
+
+
 def decide(btn: str, quote_pre: Quote | None, clock: GameClock, position: float, budget_usd: float,
            p: StrategyParams) -> Decision:
     """Pure entry decision for one button press.
 
     budget_usd: dollars the risk manager allows for this play (already min of per-play cap,
-    phone cap and exposure room).
+    phone cap and exposure room, and already scaled by late_mult for late plays).
+    position: signed home-YES contracts INCLUDING our own pending resting bids (inventory cap).
     """
     if btn not in BUTTONS:
         return Decision(False, "bad_button", btn)
@@ -142,6 +162,11 @@ def decide(btn: str, quote_pre: Quote | None, clock: GameClock, position: float,
     else:
         period, secs, src = p.fallback_period, p.fallback_clock_s, "fallback"
     d.period, d.seconds_left, d.clock_source = period, secs, src
+    if dead_game(team, pts, clock, p):
+        d.reason = "dead_game"
+        return d
+    d.late = is_late(period, p)
+    mult = p.late_mult if d.late else 1.0
     fair_home, jump = expected_price_after(mid, side == 1, pts, period, secs)
     fair = fair_home if side == 1 else 1 - fair_home
     move = abs(jump)
@@ -157,8 +182,8 @@ def decide(btn: str, quote_pre: Quote | None, clock: GameClock, position: float,
         d.reason = "no_edge"
         return d
     d.limit = lim
-    room = room_contracts(position, side, p.inv_cap)
-    budget = min(budget_usd, p.cap_usd)
+    room = room_contracts(position, side, p.inv_cap * mult)
+    budget = min(budget_usd, p.cap_usd * mult)
     count = int(math.floor(min(budget / lim, room) + 1e-9))
     # keep worst-case cash (incl. fee) inside the budget
     while count > 0 and count * lim + taker_fee(count, lim) > budget + 1e-9:
@@ -170,7 +195,22 @@ def decide(btn: str, quote_pre: Quote | None, clock: GameClock, position: float,
     d.worst_cost = round(count * lim + taker_fee(count, lim), 2)
     d.edge_c = round((fair - lim - taker_fee(count, lim) / count) * 100, 2)
     d.go, d.reason = True, "go"
+    if p.rest_s > 0:
+        rp = round(lim - p.rest_off, 2)
+        d.rest_price = rp
+        d.rest_ok = lim >= ask + p.rest_min_over - 1e-9 and rp >= max(PMIN, p.pmin) - 1e-9
     return d
+
+
+def rest_count(budget_usd: float, spent_usd: float, rest_price: float, room_left: float,
+               p: StrategyParams) -> int:
+    """Contracts for the resting bid: the unspent budget (x rest_frac) at rest_price, within the
+    remaining inventory room, keeping worst-case cash incl. the (maker) fee inside the budget."""
+    left = max(0.0, budget_usd - spent_usd) * p.rest_frac
+    n = int(math.floor(min(left / rest_price, room_left) + 1e-9)) if rest_price > 0 else 0
+    while n > 0 and n * rest_price + taker_fee(n, rest_price) > left + 1e-9:
+        n -= 1
+    return max(0, n)
 
 
 def exit_target(vwap: float, fair: float, p: StrategyParams) -> float:

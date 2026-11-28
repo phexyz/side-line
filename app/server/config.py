@@ -32,8 +32,8 @@ MODES = ("replay", "paper", "live")
 
 @dataclass
 class StrategyParams:
-    chase: float = 0.3            # limit <= side ask_pre + chase * expected move ...
-    min_edge: float = 0.02        # ... and <= fair_after - taker fee - min_edge
+    chase: float = 0.4            # limit <= side ask_pre + chase * expected move ...
+    min_edge: float = 0.01        # ... and <= fair_after - taker fee - min_edge
     min_move: float = 0.04        # skip plays whose expected move is smaller ($)
     trade_ft: bool = False        # free throws: jump size is unpredictable -> off by default
     mid_min: float = 0.05         # skip if the pre-event home mid is outside [mid_min, mid_max]
@@ -49,6 +49,15 @@ class StrategyParams:
     reaction_s: float = 0.25      # pre-event quote = quote at (press time - reaction_s)
     fallback_period: int = 1      # game clock unknown -> assume the earliest (smallest jumps)
     fallback_clock_s: float = 720.0
+    # --- simulator champion additions (sim/variants/r1_entry_rest.py, r2_select.py; see sim/README.md)
+    rest_s: float = 6.0           # after the IOC, rest the unspent budget as a post-only bid for rest_s (0 = off)
+    rest_off: float = 0.01        # ... at limit - rest_off ...
+    rest_min_over: float = 0.02   # ... only if limit >= ask_pre + rest_min_over (a big expected jump)
+    rest_frac: float = 1.0        # fraction of the unspent budget to rest
+    end_s: float = 24.0           # dead-game filter: Q4/OT with <= end_s left, skip a basket that leaves the
+                                  # scorer still behind (the fair-value model ignores the score; 0 = off)
+    late_mult: float = 1.0        # size multiplier (per-tap $, inventory cap, exposure) in period >= late_period
+    late_period: int = 4
 
 
 @dataclass

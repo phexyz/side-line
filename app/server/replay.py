@@ -186,6 +186,7 @@ class Resting:
     qty: float
     filled: float = 0.0
     cancelled: bool = False
+    action: str = "sell"           # sell = exit (hit by buyers), buy = resting entry bid (hit by sellers)
 
     @property
     def remaining(self) -> float:
@@ -255,9 +256,9 @@ class ReplayMarket:
             return []
         return [(float(count), px)]
 
-    def place_resting(self, t: float, side: int, price: float, qty: float) -> str:
+    def place_resting(self, t: float, side: int, price: float, qty: float, action: str = "sell") -> str:
         oid = f"sim-r{next(_ids)}"
-        self.resting[oid] = Resting(oid, t, side, price, qty)
+        self.resting[oid] = Resting(oid, t, side, price, qty, action=action)
         return oid
 
     def cancel(self, oid: str) -> float:
@@ -268,8 +269,11 @@ class ReplayMarket:
         r.cancelled = True
         return rem
 
-    def advance(self, t: float) -> list[tuple[str, int, float, float, float]]:
-        """Process tape up to t against resting sells. Returns [(order_id, side, qty, price, fee)]."""
+    def advance(self, t: float) -> list[tuple[str, int, float, float, float, str]]:
+        """Process tape up to t against our resting orders.
+        Resting SELL of side s: filled by takers BUYING s at a higher price (trade-through).
+        Resting BUY of side s:  filled by takers SELLING s (D == -s) at a lower price.
+        Returns [(order_id, side, qty, price, fee, action)]."""
         g = self.g
         hi = bisect.bisect_right(g.T, t)
         live = [r for r in self.resting.values() if r.remaining > 0]
@@ -277,10 +281,12 @@ class ReplayMarket:
         if live:
             for j in range(self._cursor, hi):
                 for r in live:
-                    if r.remaining <= 0 or g.T[j] <= r.t_placed or g.D[j] != r.side or self.left[j] <= 1e-9:
+                    need = r.side if r.action == "sell" else -r.side
+                    if r.remaining <= 0 or g.T[j] <= r.t_placed or g.D[j] != need or self.left[j] <= 1e-9:
                         continue
                     bp = g.P[j] if r.side == 1 else 1 - g.P[j]
-                    if bp > r.price + 1e-9:
+                    through = bp > r.price + 1e-9 if r.action == "sell" else bp < r.price - 1e-9
+                    if through:
                         avail = self.left[j] * (self.queue if self.strict else 1.0)
                     elif abs(bp - r.price) <= 1e-9 and not self.strict:
                         avail = self.left[j] * self.queue
@@ -291,7 +297,7 @@ class ReplayMarket:
                         continue
                     self.left[j] -= take
                     r.filled += take
-                    out.append((r.order_id, r.side, take, r.price, maker_fee(take, r.price)))
+                    out.append((r.order_id, r.side, take, r.price, maker_fee(take, r.price), r.action))
         self._cursor = max(self._cursor, hi)
         return out
 

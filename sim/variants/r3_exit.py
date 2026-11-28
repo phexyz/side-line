@@ -15,7 +15,20 @@ New exit knobs (round 3):
                until the next tap (<0 off).
   opp_exit     opposite-side tap that produced no entry: cancel our (now stale-high) offer and re-offer
                the held position at the post-score fair of OUR side from the model (the price falls).
+  ent_skew     entry budget shrinks with same-side inventory.   decay_*  time-shaped exit offset.
+  split        ladder exit (part of the position offered higher).  exit_lag  exit fair off an earlier mid.
 Uses only press fields, guarded quotes at t <= now and our own orders/position.
+
+Best (round 3) = plain port of the r2 exit stack, FULL run --seeds 12:
+  python -m sim.evaluate --strategy sim.variants.r3_exit:ExitSel --seeds 12 --params \
+   '{"chase":0.4,"min_edge":0.01,"rest_s":6,"rest_off":0.01,"rest_frac":1,"rest_min_over":0.02,
+     "end_s":24,"undo_mode":"last","q4_cap":6000,"q4_usd":3000,"q4_exp":8000,
+     "merge":true,"exit_on_skip":true,"reprice_s":1,"H":60,"ask_off":0}'
+  ev_train 490.6 / ev_valid 338.5 -> ev_robust 338.5 (champion 280.0); realized robust 215.0 (champion 330.7),
+  p10 -27.3 (champion -473.9), placebo EV wrongteam -870 / late10 -100.6 / early30 -171.7.
+  Fresh seeds 48-95 (sw script): 326.2 vs champion 261.2. CAVEAT: --strict mode ev_robust 109.0 vs the
+  champion's ~135-146: the gain leans on the default at-price (queue 0.5) fill rule for resting exits.
+None of the new round-3 knobs beat it without trading train for valid (see the round-3 report).
 """
 from __future__ import annotations
 
