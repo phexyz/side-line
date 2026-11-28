@@ -10,7 +10,9 @@ Reports (all $ per game, $1k cap unless params say otherwise):
   p10       10th percentile game                   downside
   placebos  wrong-team / 10 s late / random-early  MUST be negative, else the variant has a leak
   profiles  perfect / baseline / congested humans  sensitivity to the human
-A variant is ACCEPTED only if robust improves by > $5 AND all placebos stay < 0.
+  ev_*      expected value: every fill marked to the mid 30 s later (removes hold-position luck)
+A variant is ACCEPTED only if ev_robust improves by > $5, realized robust doesn't collapse, and every
+placebo EV stays < 0.
 """
 from __future__ import annotations
 
@@ -58,15 +60,22 @@ def full_report(S=RefStrategy, P=Params, overrides=None, seeds=6, share=0.5, qui
     rep = {"params": p.as_dict() if hasattr(p, "as_dict") else kw,
            "train": round(tr["mean_pnl_per_game"], 1), "valid": round(va["mean_pnl_per_game"], 1),
            "robust": round(min(tr["mean_pnl_per_game"], va["mean_pnl_per_game"]), 1),
+           "ev_train": round(tr["mean_ev_per_game"], 1), "ev_valid": round(va["mean_ev_per_game"], 1),
+           "ev_robust": round(min(tr["mean_ev_per_game"], va["mean_ev_per_game"]), 1),
+           "ev_per_game": {**tr["per_game_ev"], **va["per_game_ev"]},
+           "realized_sd": round((tr["realized_sd"] + va["realized_sd"]) / 2, 1),
+           "max_pos": round((tr["mean_max_pos"] + va["mean_max_pos"]) / 2, 0),
            "p10": round(min(tr["p10_pnl_per_game"], va["p10_pnl_per_game"]), 1),
            "per_game": {**tr["per_game_mean"], **va["per_game_mean"]},
            "entries": round((tr["mean_entries"] + va["mean_entries"]) / 2, 1),
            "fees": round((tr["mean_fees"] + va["mean_fees"]) / 2, 1)}
     if quick:
         return rep
-    rep["placebos"] = {pr: round(evaluate(p, ALL, pr, range(3), share, strategy_cls=S)["mean_pnl_per_game"], 1)
-                       for pr in ("placebo_wrongteam", "placebo_late10", "placebo_early30")}
-    rep["placebos_ok"] = all(v < 0 for v in rep["placebos"].values())
+    rep["placebos"] = {}
+    for pr in ("placebo_wrongteam", "placebo_late10", "placebo_early30"):
+        e = evaluate(p, ALL, pr, range(3), share, strategy_cls=S)
+        rep["placebos"][pr] = {"realized": round(e["mean_pnl_per_game"], 1), "ev": round(e["mean_ev_per_game"], 1)}
+    rep["placebos_ok"] = all(v["ev"] < 0 for v in rep["placebos"].values())
     rep["profiles"] = {pr: round(evaluate(p, ALL, pr, range(3), share, strategy_cls=S)["mean_pnl_per_game"], 1)
                        for pr in ("perfect", "baseline", "congested")}
     rep["share_sensitivity"] = {str(s): round(evaluate(p, ALL, "optimized", range(3), s, strategy_cls=S)

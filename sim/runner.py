@@ -28,6 +28,54 @@ RELAY_LAT = 0.015          # relay server next to Kalshi -> matching engine (one
 _GAME_CACHE = {}
 
 
+class LookaheadError(RuntimeError):
+    pass
+
+
+class GuardedBroker:
+    """What a strategy is allowed to see: market data only up to `now`, orders only at >= now.
+    Any attempt to read the future tape raises LookaheadError (the run is invalid)."""
+
+    def __init__(self, ex):
+        self._ex = ex
+        self.now = -1e18
+
+    def _chk_read(self, t):
+        if t > self.now + 1e-6:
+            raise LookaheadError(f"read at {t} > now {self.now}")
+
+    def _chk_order(self, t):
+        if t < self.now - 1e-6:
+            raise LookaheadError(f"order back-dated {t} < now {self.now}")
+
+    def quote(self, t, *a, **k):
+        self._chk_read(t)
+        return self._ex.quote(t, *a, **k)
+
+    def side_quote(self, t, side):
+        self._chk_read(t)
+        return self._ex.side_quote(t, side)
+
+    def ioc(self, t, *a, **k):
+        self._chk_order(t)
+        return self._ex.ioc(t, *a, **k)
+
+    def market_sell(self, t, *a, **k):
+        self._chk_order(t)
+        return self._ex.market_sell(t, *a, **k)
+
+    def place_resting(self, t, *a, **k):
+        self._chk_order(t)
+        return self._ex.place_resting(t, *a, **k)
+
+    def cancel(self, t, order):
+        self._chk_order(t)
+        return self._ex.cancel(t, order)
+
+    def position_side(self):
+        return self._ex.position_side()
+
+
 def _game(name):
     from backtest.engine import load_game
     if name not in _GAME_CACHE:
@@ -39,17 +87,23 @@ def run_one(game: str, params: Params, profile="optimized", seed=0, share=0.5, i
             strategy_cls=RefStrategy, relay_lat=RELAY_LAT, keep_log=False) -> dict:
     g = _game(game)
     ex = Exchange(g, share=share, ioc_window=ioc_window, seed=seed)
+    bx = GuardedBroker(ex)
     strat = strategy_cls(params)
     presses = simulate_presses(game, profile, seed)
-    q = [(pr.t_server, 0, i, "press", pr) for i, pr in enumerate(presses)]
+    from types import SimpleNamespace
+    HIDDEN = ("t_event", "truth_team", "truth_points", "kind")      # ground truth: never shown to the engine
+    views = [SimpleNamespace(**{k: v for k, v in pr.to_dict().items() if k not in HIDDEN}) for pr in presses]
+    truth = {id(v): pr for v, pr in zip(views, presses)}
+    q = [(pr.t_server, 0, i, "press", views[i]) for i, pr in enumerate(presses)]
     heapq.heapify(q)
     n = len(q)
     while q:
         t, _, _, kind, obj = heapq.heappop(q)
+        bx.now = t
         if kind == "press":
-            strat.on_press(t, obj, ex, relay_lat)
+            strat.on_press(t, obj, bx, relay_lat)
         else:
-            strat.on_timer(t, obj[0], obj[1], ex, relay_lat)
+            strat.on_timer(t, obj[0], obj[1], bx, relay_lat)
         for (tt, k, payload) in strat.timers:
             n += 1
             heapq.heappush(q, (tt, 1, n, "timer", (k, payload)))
@@ -57,12 +111,24 @@ def run_one(game: str, params: Params, profile="optimized", seed=0, share=0.5, i
     t_end = float(g.T[-1])
     ex.advance(t_end)
     entries = [r for r in strat.log if r["ev"] == "entry" and r["qty"] > 0]
+    # expected-value accounting: every fill marked to the home mid 30 s later (post-event fair)
+    ev_pnl, pos, max_pos = 0.0, 0.0, 0.0
+    for f in ex.fills:
+        sign = 1 if f.action == "buy" else -1
+        qh = sign * f.side * f.qty
+        ph = f.price if f.side == 1 else 1 - f.price
+        m = ex.quote(f.t + 30.0)["mid"]
+        ev_pnl += qh * ((m if m is not None else ph) - ph) - f.fee
+        pos += qh
+        max_pos = max(max_pos, abs(pos))
     out = {
         "game": game, "seed": seed, "profile": profile if isinstance(profile, str) else profile.name,
-        "pnl": ex.equity(t_end), "pnl_settle": ex.settle(), "fees": ex.fees,
+        "pnl": ex.equity(t_end), "pnl_settle": ex.settle(), "ev": ev_pnl, "fees": ex.fees,
+        "max_pos": max_pos,
         "entries": len(entries), "contracts": sum(r["qty"] for r in entries),
         "volume_usd": sum(r["qty"] * r["vwap"] for r in entries),
-        "wrong_entries": sum(1 for r in entries if r["kind"] in ("wrong_team", "false_make")),
+        "wrong_entries": sum(1 for r in entries if truth.get(r.get("_view")) is not None and
+                             truth[r["_view"]].kind in ("wrong_team", "false_make")),
         "open_at_end": ex.pos,
     }
     # per-entry realized P&L proxy: group fills by time between entries
@@ -80,7 +146,16 @@ def evaluate(params: Params, games=GAMES, profile="optimized", seeds=range(10), 
         per_game.setdefault(r["game"], []).append(r["pnl"])
     pg_mean = {g: float(np.mean(v)) for g, v in per_game.items()}
     pnl = np.array([r["pnl"] for r in rows])
+    ev = np.array([r["ev"] for r in rows])
+    pg_ev = {}
+    for r in rows:
+        pg_ev.setdefault(r["game"], []).append(r["ev"])
     return {
+        "mean_ev_per_game": float(ev.mean()),
+        "worst_game_ev": float(min(np.mean(v) for v in pg_ev.values())),
+        "per_game_ev": {k: round(float(np.mean(v)), 1) for k, v in pg_ev.items()},
+        "mean_max_pos": float(np.mean([r["max_pos"] for r in rows])),
+        "realized_sd": float(pnl.std()),
         "mean_pnl_per_game": float(pnl.mean()),
         "median_pnl_per_game": float(np.median(pnl)),
         "p10_pnl_per_game": float(np.percentile(pnl, 10)),

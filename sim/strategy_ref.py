@@ -35,7 +35,8 @@ class Params:
     pmax: float = 0.96
     min_move: float = 0.0         # skip plays whose expected move is below this ($)
     trade_ft: bool = True
-    exit: str = "maker_taker"     # maker_taker | taker | hold
+    exit: str = "maker_taker"     # maker_taker | taker | hold | maker_hold
+    inv_cap: float = 1e9          # max net open position, contracts (same-direction entries shrink)
     target_frac: float = 0.8      # resting exit at entry + target_frac*(fair - entry)
     H: float = 12.0               # seconds until the leftover is taker-exited
     exit_slip: float = 0.03       # taker exit limit = bid - exit_slip
@@ -90,28 +91,32 @@ class RefStrategy:
         side_now, held = bx.position_side()
         exposure = held * (q["mid"] if side_now == 1 else 1 - q["mid"]) if held else 0.0
         budget = min(p.cap_usd, max(0.0, p.max_exposure_usd - (exposure if side_now == s else 0.0)))
+        room = p.inv_cap - held if side_now == s else p.inv_cap + held   # opposite side nets first
+        budget = min(budget, max(0.0, room) * limit)
         if budget < limit:
             return self.log.append({"t": now, "ev": "skip_exposure", "play": press.play_id})
         fills = bx.ioc(now + lat, s, "buy", limit, max_cost=budget)
         qty = sum(f.qty for f in fills)
-        rec = {"t": now, "ev": "entry", "play": press.play_id, "kind": press.kind, "side": s,
+        rec = {"t": now, "ev": "entry", "play": press.play_id, "_view": id(press), "side": s,
                "pts": press.points, "ask": ask, "fair": round(fair, 4), "limit": limit, "qty": qty,
-               "vwap": (sum(f.qty * f.price for f in fills) / qty) if qty else None,
-               "truth": (press.truth_team, press.truth_points)}
+               "vwap": (sum(f.qty * f.price for f in fills) / qty) if qty else None}
         self.log.append(rec)
         if qty <= 0:
             return
         self.open = {"side": s, "qty": qty, "vwap": rec["vwap"], "fair": fair, "rest": None, "t": now}
         if p.exit == "hold":
             return
-        if p.exit == "maker_taker":
+        if p.exit in ("maker_taker", "maker_hold"):
             tgt = ceil_c(rec["vwap"] + max(0.01, p.target_frac * (fair - rec["vwap"])))
             self.open["rest"] = bx.place_resting(now + lat, s, "sell", min(tgt, 0.99), qty)
         self.timers.append((now + p.H, "exit", self.open))
 
     def on_timer(self, now, kind, payload, bx, lat):
         if kind == "exit" and payload is self.open:
-            self._flatten(now, bx, lat, reason="timeout")
+            if self.p.exit == "maker_hold":          # stop working the exit; keep the rest
+                self._cancel_exit(now, bx, lat)      # (the next opposite tap nets it for free)
+            else:
+                self._flatten(now, bx, lat, reason="timeout")
         elif kind == "retry" and self.open is None:
             self._flatten(now, bx, lat, reason="retry", tries=payload)
 
