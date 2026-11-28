@@ -41,6 +41,7 @@ def test_skips():
     assert decide("HOME2", q(0.97, 0.98), LATE, 0, 1000, P).reason == "price_out_of_range"
     assert decide("HOME2", q(0.49, 0.50), EARLY, 0, 1000, P).reason == "move_too_small"   # Q1 2-pointer ~3c < 4c
     assert decide("NOPE", q(0.49, 0.50), LATE, 0, 1000, P).reason == "bad_button"
+    assert decide("HOME3", q(0.49, 0.50), GameClock(source="espn:pre"), 0, 1000, P).reason == "game_not_live"
     assert decide("HOME3", q(0.49, 0.50), LATE, 0, 0.3, P).reason == "budget"
     wide = decide("HOME3", q(0.30, 0.62), LATE, 0, 1000, P)          # ask already above fair-edge
     assert not wide.go and wide.reason == "no_edge"

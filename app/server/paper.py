@@ -24,13 +24,20 @@ class PaperMarket:
         self.resting: dict[str, Resting] = {}
         self._consumed: dict[tuple[int, int], float] = {}
         self._consumed_at: float | None = None
+        # WS feeds only update on changes, so a quiet book is not stale: set liveness to a callable
+        # returning True while the feed is connected (REST polling refreshes t_update every poll).
+        self.liveness = None
 
     def quote(self, t: float) -> Quote:
         q = self.hist.at(t)
         return q if q is not None else self.book.quote(t)
 
     def book_age(self, t: float) -> float | None:
-        return None if self.book.t_update is None else max(0.0, t - self.book.t_update)
+        if self.book.t_update is None:
+            return None
+        if self.liveness is not None:
+            return 0.0 if self.liveness() else None
+        return max(0.0, t - self.book.t_update)
 
     def _reset_if_new_book(self):
         if self._consumed_at != self.book.t_update:

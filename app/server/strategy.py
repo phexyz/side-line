@@ -134,6 +134,9 @@ def decide(btn: str, quote_pre: Quote | None, clock: GameClock, position: float,
     if not (p.mid_min <= mid <= p.mid_max):
         d.reason = "price_out_of_range"
         return d
+    if not clock.known() and clock.source in ("espn:pre", "espn:post"):
+        d.reason = "game_not_live"              # ESPN says the game has not started / is over
+        return d
     if clock.known():
         period, secs, src = clock.period, clock.seconds_left, clock.source
     else:

@@ -13,7 +13,16 @@ New knobs (defaults reproduce RestEntry exactly):
   ioc_on       False: skip the IOC and only rest (pure maker entry)
   rest_gate    'ask' (champion: rest price >= ask + rest_min_over) | 'move' (rest price >= ask +
                rest_min_frac * move)
+  rest_pow     rest budget *= (unspent/budget)**rest_pow: rest less when the IOC already swept a lot
+  rest_usd / rest_plus      fixed rest budget independent of the IOC fill (tested: bad)
+  gate_lag / gate_frac / gate_rest_only   staleness gate (scorer side moved > frac*move over lag s)
 Everything uses only the press, guarded quotes (t <= now) and our own orders/position.
+
+Best (round 2): same posting gate as the champion (limit >= ask + 0.03) but the bid sits deeper, split
+over two levels (limit-0.03, limit-0.04), and is shrunk after a big IOC fill:
+  python -m sim.evaluate --strategy sim.variants.r2_entry:R2Entry --seeds 12 --params \
+   '{"chase":0.4,"min_edge":0.01,"rest_s":6,"rest_off":0.03,"rest_frac":1,"rest_min_over":0.0,
+     "rest_levels":2,"rest_step":0.01,"rest_pow":1}'
 """
 from __future__ import annotations
 
@@ -40,6 +49,9 @@ class Params(_RP):
     ioc_on: bool = True
     rest_gate: str = "ask"
     rest_min_frac: float = 0.0
+    rest_usd: float = 0.0          # >0: rest budget = rest_usd (+ rest_plus * unspent IOC budget), not just the unspent part
+    rest_plus: float = 0.0
+    rest_pow: float = 0.0          # >0: rest budget *= (unspent / budget) ** rest_pow (rest less after a big IOC fill)
     rest_size_e: float = 0.0       # >0: rest qty scaled by clip((fair - fee - rp) / rest_size_e, 0, 1)
 
 
@@ -76,6 +88,13 @@ class R2Entry(RestEntry):
         bid_s, ask = bx.side_quote(now, s)
         if ask is None or move < p.min_move:
             return
+        allow_rest = True
+        if p.gate_lag > 0:      # staleness: scorer side already moved a lot over the last gate_lag s
+            qg = bx.quote(now - p.gate_lag)
+            if qg["mid"] is not None and side_px(q["mid"]) - side_px(qg["mid"]) > p.gate_frac * move:
+                if not p.gate_rest_only:
+                    return
+                allow_rest = False
         lim_edge = fair - fee_per_contract(fair) - p.min_edge
         lim_chase = ask + p.chase * move
         limit = floor_c(min(lim_edge, lim_chase, p.pmax))
@@ -100,8 +119,12 @@ class R2Entry(RestEntry):
 
         # ---------------------------------------------------------------- resting remainder
         rests = []
-        if p.rest_s > 0:
+        if p.rest_s > 0 and allow_rest:
             left = budget - cost
+            if p.rest_pow > 0 and budget > 0:
+                left *= max(0.0, left / budget) ** p.rest_pow
+            if p.rest_usd > 0:
+                left = p.rest_usd + p.rest_plus * left
             if p.rest_chase >= 0:
                 rp = ask + p.rest_chase * move
             else:

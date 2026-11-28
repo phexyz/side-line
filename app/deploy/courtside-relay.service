@@ -1,0 +1,29 @@
+# /etc/systemd/system/courtside-relay.service
+#   sudo cp app/deploy/courtside-relay.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now courtside-relay
+[Unit]
+Description=Courtside relay (phone tap -> Kalshi order; paper by default)
+After=network-online.target chronyd.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=relay
+Group=relay
+WorkingDirectory=/opt/side-line
+EnvironmentFile=/etc/courtside/relay.env
+ExecStart=/opt/side-line/.venv/bin/python -m app.server.main
+Restart=on-failure
+RestartSec=2
+# hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/side-line/app/logs
+ReadOnlyPaths=/etc/courtside
+Nice=-5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

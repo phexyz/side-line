@@ -1,0 +1,15 @@
+# /etc/caddy/Caddyfile — automatic HTTPS (Let's Encrypt) in front of the relay.
+# HTTPS is required: the Wake Lock API and reliable wss:// only work in a secure context.
+# Point a DNS A record (e.g. relay.example.com) at the instance's Elastic IP, open 443 (and 80 for
+# the ACME challenge), then: sudo systemctl reload caddy
+relay.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8000 {
+		flush_interval -1
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+}

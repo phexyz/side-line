@@ -1,0 +1,9 @@
+# BuildKit picks this up for `docker build -f app/Dockerfile .` (keeps the build context small)
+**
+!app/
+app/logs/
+app/**/__pycache__/
+!model/fair_value.py
+!model/params.json
+!data/lal-sas-2026-11-27/kalshi_trades.json
+!data/lal-sas-2026-11-27/espn.json

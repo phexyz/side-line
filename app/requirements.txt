@@ -1,0 +1,8 @@
+# Relay server runtime (Python 3.12+; tested on 3.13). model/fair_value.py is stdlib-only.
+fastapi==0.165.0
+uvicorn==0.54.0
+httpx[http2]==0.29.0
+websockets==17.4
+cryptography==50.0.1
+# tests
+pytest==9.1.1

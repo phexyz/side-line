@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Server-side controls (run ON the relay box). Usage: relayctl kill|kill-flatten|disarm|flatten|state|summary
+set -euo pipefail
+ENV_FILE=${ENV_FILE:-/etc/courtside/relay.env}
+[ -f "$ENV_FILE" ] && set -a && . "$ENV_FILE" && set +a
+URL="http://127.0.0.1:${PORT:-8000}"
+H=(-H "X-App-Token: ${APP_TOKEN:?APP_TOKEN not set}" -H "Content-Type: application/json")
+case "${1:-}" in
+  kill)          curl -fsS "${H[@]}" -X POST "$URL/api/control" -d '{"cmd":"kill"}' ;;
+  kill-flatten)  curl -fsS "${H[@]}" -X POST "$URL/api/control" -d '{"cmd":"kill","flatten":true}' ;;
+  disarm)        curl -fsS "${H[@]}" -X POST "$URL/api/control" -d '{"cmd":"disarm"}' ;;
+  flatten)       curl -fsS "${H[@]}" -X POST "$URL/api/control" -d '{"cmd":"flatten"}' ;;
+  state)         curl -fsS "${H[@]}" "$URL/api/state" ;;
+  summary)       curl -fsS "${H[@]}" "$URL/api/summary" ;;
+  *) echo "usage: relayctl kill|kill-flatten|disarm|flatten|state|summary" >&2; exit 2 ;;
+esac
+echo

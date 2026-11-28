@@ -3,3 +3,4 @@ __pycache__/
 data/*/kalshi_cache/
 __pycache__/
 data/fv_cache/
+app/logs/

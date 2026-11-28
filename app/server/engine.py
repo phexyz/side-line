@@ -235,6 +235,7 @@ class Engine:
                           ws_book_handler(g["home_ticker"], self.book, self.hist, on_fill=on_fill),
                           private=("fill",) if self.mode == "live" else ())
             self._feed_tasks.append(asyncio.create_task(ws.run()))
+            self.market.liveness = lambda: ws.connected
         else:
             poller = RestBookPoller(self.rest, g["home_ticker"], self.book, self.hist, self.s.poll_hz)
             self._feed_tasks.append(asyncio.create_task(poller.run()))
