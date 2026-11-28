@@ -28,11 +28,13 @@ plt.rcParams.update({"font.size": 10, "axes.edgecolor": INK2, "axes.labelcolor":
 def incorporation():
     fig, ax = plt.subplots(figsize=(8, 4.5), dpi=160)
     for venue, c in COL.items():
-        f = A / f"curve_{venue}.csv"
+        f = A / f"curve_{venue}_fine.csv"
+        if not f.exists():
+            f = A / f"curve_{venue}.csv"
         if not f.exists():
             continue
-        rows = [r for r in csv.DictReader(f.open()) if r["median_frac_of_move"] and -30 <= int(r["offset_s"]) <= 30]
-        x = [int(r["offset_s"]) for r in rows]
+        rows = [r for r in csv.DictReader(f.open()) if r["median_frac_of_move"] and -30 <= float(r["offset_s"]) <= 30]
+        x = [float(r["offset_s"]) for r in rows]
         y = [100 * float(r["median_frac_of_move"]) for r in rows]
         ax.plot(x, y, color=c, drawstyle="steps-post")
         ax.annotate(f"{venue.capitalize()} (n={rows[0]['n']})", (x[-1], y[-1]), xytext=(4, 0),

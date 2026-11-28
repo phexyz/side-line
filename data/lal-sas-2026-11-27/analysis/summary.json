@@ -58,7 +58,67 @@
   },
   "fast_taker_contracts_total": 743259.5,
   "fast_taker_gross_$_total": 32598.8,
-  "fast_taker_net_$_total": 32598.8,
+  "fast_taker_net_$_total": 26359.3,
   "stale_contracts_2c_total": 478760.2
+ },
+ "kalshi": {
+  "n_events": 62,
+  "n_fills": 54888,
+  "median_t_half_s": -0.49240803718566895,
+  "share_half_before_t0": 0.667,
+  "median_move": 0.05,
+  "mean_espn_dwp": 0.0414,
+  "edge_L0": {
+   "mean": 0.0263,
+   "median": 0.0275,
+   "sum": 1.63,
+   "n": 62
+  },
+  "edge_L1": {
+   "mean": 0.0329,
+   "median": 0.0325,
+   "sum": 2.04,
+   "n": 62
+  },
+  "edge_L2": {
+   "mean": 0.0363,
+   "median": 0.0375,
+   "sum": 2.25,
+   "n": 62
+  },
+  "edge_L3": {
+   "mean": 0.0371,
+   "median": 0.04,
+   "sum": 2.3,
+   "n": 62
+  },
+  "edge_L5": {
+   "mean": 0.0398,
+   "median": 0.04,
+   "sum": 2.47,
+   "n": 62
+  },
+  "edge_L8": {
+   "mean": 0.0442,
+   "median": 0.05,
+   "sum": 2.74,
+   "n": 62
+  },
+  "edge_L10": {
+   "mean": 0.0469,
+   "median": 0.045,
+   "sum": 2.91,
+   "n": 62
+  },
+  "edge_L15": {
+   "mean": 0.0468,
+   "median": 0.05,
+   "sum": 2.9,
+   "n": 62
+  },
+  "fast_taker_contracts_total": 2077805.4,
+  "fast_taker_gross_$_total": 30874.2,
+  "fast_taker_net_$_total": 4828.7,
+  "stale_contracts_2c_total": 752510.3
  }
 }
