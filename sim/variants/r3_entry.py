@@ -50,6 +50,7 @@ class Params(_SP):
     re_dt: float = 0.0             # > 0: re-send the IOC at the same limit re_dt s later (re_n times) with the
     re_n: int = 1                  #      budget still unspent, while this trade is still the open one
     re_lim: float = 0.0            # re-sweep limit offset vs the original limit (<= 0: never above it)
+    re_conf: float = -9.0          # re-sweep only if the scorer-side mid rose >= re_conf * move since the press
 
 
 class _Core(EntryStrategy):
@@ -156,7 +157,8 @@ class _Core(EntryStrategy):
             self.timers.append((now + p.rest_s, "rest_end", (self.open, rest_order)))
         if p.re_dt > 0:
             self.open["re"] = {"s": s, "limit": round(limit + min(0.0, p.re_lim), 2), "budget": budget,
-                               "spent": cost, "rest": rest_order}
+                               "spent": cost, "rest": rest_order, "qty": 0.0, "m0": side_px(q["mid"]),
+                               "move": move}
             for k in range(1, int(p.re_n) + 1):
                 self.timers.append((now + k * p.re_dt, "resweep", self.open))
         if p.exit == "hold":
@@ -177,12 +179,20 @@ class _Core(EntryStrategy):
             left = r["budget"] - spent
             if left < r["limit"]:
                 return
+            if self.p.re_conf > -9:
+                qn = bx.quote(now)
+                if qn["mid"] is None:
+                    return
+                mn = qn["mid"] if r["s"] == 1 else 1 - qn["mid"]
+                if mn - r["m0"] < self.p.re_conf * r["move"]:
+                    return
             fills = bx.ioc(now + lat, r["s"], "buy", r["limit"], max_cost=left)
             q = sum(f.qty for f in fills)
             if q <= 0:
                 return
             c = sum(f.qty * f.price for f in fills)
             r["spent"] += c
+            r["qty"] += q
             self.log.append({"t": now, "ev": "resweep", "qty": q, "vwap": c / q})
             if self.p.exit in ("maker_taker", "maker_hold"):
                 vw = c / q
@@ -197,3 +207,12 @@ class EntryR3(SelectRest, _Core):
 
     def __init__(self, params: Params | None = None, log=None):
         super().__init__(params if params is not None else Params(), log)
+
+    def _undo(self, now, press, bx, lat):
+        # an UNDO also unwinds what the re-sweeps of the undone tap bought (undo_mode 'last')
+        lt = self.last_tap
+        if lt is not None and lt.get("op") is not None and lt["op"].get("re"):
+            lt = dict(lt)
+            lt["qty"] = lt["qty"] + lt["op"]["re"]["qty"]
+            self.last_tap = lt
+        return super()._undo(now, press, bx, lat)
