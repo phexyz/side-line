@@ -1,0 +1,915 @@
+{
+ "games": [
+  "atl-bos-2026-11-27",
+  "dal-phx-2026-11-27",
+  "lal-sas-2026-11-27",
+  "mem-min-2026-11-27",
+  "nop-lac-2026-11-27"
+ ],
+ "level_params": {
+  "sigma": 0.22072514695048456,
+  "c": 23.340382810245405,
+  "alpha": 0.5859872650134527,
+  "k": 1.0175033985704403,
+  "h": 0.5023683253828314
+ },
+ "definitions": {
+  "realized": "median fill [t0+20,t0+60] - before",
+  "spec_before": "median fill [t0-60,t0-8]",
+  "live_before": "median fill [t0-12,t0-4] (price at the tap)"
+ },
+ "live": {
+  "fitted_eff_all_games": {
+   "eff_points": {
+    "1": 0.532,
+    "2": 1.693,
+    "3": 2.607
+   },
+   "late_factor": 0.777
+  },
+  "empirical_LOO": {
+   "all": {
+    "n": 375,
+    "corr": 0.912,
+    "corr_jump_size_scorer_view": 0.768,
+    "bias_scorer_view_c": -0.03,
+    "mae_c": 1.58,
+    "median_ae_c": 1.1,
+    "bias_home_dollars_c": 0.29,
+    "mean_abs_pred_c": 4.28,
+    "mean_abs_real_c": 4.4,
+    "slope_real_on_pred_thru_0": 0.996,
+    "sign_hit": 0.967
+   },
+   "by_points": {
+    "1": {
+     "n": 86,
+     "corr": 0.587,
+     "corr_jump_size_scorer_view": 0.177,
+     "bias_scorer_view_c": -0.01,
+     "mae_c": 1.72,
+     "median_ae_c": 1.2,
+     "bias_home_dollars_c": 0.22,
+     "mean_abs_pred_c": 1.78,
+     "mean_abs_real_c": 2.19,
+     "slope_real_on_pred_thru_0": 0.847,
+     "sign_hit": 0.842
+    },
+    "2": {
+     "n": 204,
+     "corr": 0.906,
+     "corr_jump_size_scorer_view": 0.732,
+     "bias_scorer_view_c": -0.08,
+     "mae_c": 1.69,
+     "median_ae_c": 1.21,
+     "bias_home_dollars_c": 0.34,
+     "mean_abs_pred_c": 4.55,
+     "mean_abs_real_c": 4.63,
+     "slope_real_on_pred_thru_0": 1.01,
+     "sign_hit": 1.0
+    },
+    "3": {
+     "n": 85,
+     "corr": 0.972,
+     "corr_jump_size_scorer_view": 0.857,
+     "bias_scorer_view_c": 0.05,
+     "mae_c": 1.2,
+     "median_ae_c": 0.9,
+     "bias_home_dollars_c": 0.23,
+     "mean_abs_pred_c": 6.14,
+     "mean_abs_real_c": 6.09,
+     "slope_real_on_pred_thru_0": 0.989,
+     "sign_hit": 1.0
+    }
+   },
+   "by_time": {
+    "1st half": {
+     "n": 165,
+     "corr": 0.921,
+     "corr_jump_size_scorer_view": 0.664,
+     "bias_scorer_view_c": -0.01,
+     "mae_c": 1.07,
+     "median_ae_c": 0.93,
+     "bias_home_dollars_c": 0.26,
+     "mean_abs_pred_c": 3.0,
+     "mean_abs_real_c": 3.05,
+     "slope_real_on_pred_thru_0": 0.987,
+     "sign_hit": 0.974
+    },
+    "2nd half >6min": {
+     "n": 151,
+     "corr": 0.936,
+     "corr_jump_size_scorer_view": 0.769,
+     "bias_scorer_view_c": -0.27,
+     "mae_c": 1.59,
+     "median_ae_c": 1.33,
+     "bias_home_dollars_c": 0.24,
+     "mean_abs_pred_c": 4.63,
+     "mean_abs_real_c": 4.93,
+     "slope_real_on_pred_thru_0": 1.044,
+     "sign_hit": 0.98
+    },
+    "last 6 min + OT": {
+     "n": 59,
+     "corr": 0.878,
+     "corr_jump_size_scorer_view": 0.724,
+     "bias_scorer_view_c": 0.49,
+     "mae_c": 3.0,
+     "median_ae_c": 1.99,
+     "bias_home_dollars_c": 0.47,
+     "mean_abs_pred_c": 6.95,
+     "mean_abs_real_c": 6.83,
+     "slope_real_on_pred_thru_0": 0.949,
+     "sign_hit": 0.915
+    }
+   }
+  },
+  "empirical_in_sample": {
+   "all": {
+    "n": 375,
+    "corr": 0.913,
+    "corr_jump_size_scorer_view": 0.772,
+    "bias_scorer_view_c": -0.04,
+    "mae_c": 1.56,
+    "median_ae_c": 1.07,
+    "bias_home_dollars_c": 0.27,
+    "mean_abs_pred_c": 4.28,
+    "mean_abs_real_c": 4.4,
+    "slope_real_on_pred_thru_0": 0.994,
+    "sign_hit": 0.967
+   },
+   "by_points": {
+    "1": {
+     "n": 86,
+     "corr": 0.593,
+     "corr_jump_size_scorer_view": 0.201,
+     "bias_scorer_view_c": -0.07,
+     "mae_c": 1.69,
+     "median_ae_c": 1.08,
+     "bias_home_dollars_c": 0.21,
+     "mean_abs_pred_c": 1.72,
+     "mean_abs_real_c": 2.19,
+     "slope_real_on_pred_thru_0": 0.873,
+     "sign_hit": 0.842
+    },
+    "2": {
+     "n": 204,
+     "corr": 0.906,
+     "corr_jump_size_scorer_view": 0.732,
+     "bias_scorer_view_c": -0.04,
+     "mae_c": 1.68,
+     "median_ae_c": 1.18,
+     "bias_home_dollars_c": 0.32,
+     "mean_abs_pred_c": 4.59,
+     "mean_abs_real_c": 4.63,
+     "slope_real_on_pred_thru_0": 0.998,
+     "sign_hit": 1.0
+    },
+    "3": {
+     "n": 85,
+     "corr": 0.975,
+     "corr_jump_size_scorer_view": 0.871,
+     "bias_scorer_view_c": 0.01,
+     "mae_c": 1.15,
+     "median_ae_c": 0.83,
+     "bias_home_dollars_c": 0.21,
+     "mean_abs_pred_c": 6.1,
+     "mean_abs_real_c": 6.09,
+     "slope_real_on_pred_thru_0": 0.999,
+     "sign_hit": 1.0
+    }
+   },
+   "by_time": {
+    "1st half": {
+     "n": 165,
+     "corr": 0.924,
+     "corr_jump_size_scorer_view": 0.676,
+     "bias_scorer_view_c": -0.02,
+     "mae_c": 1.05,
+     "median_ae_c": 0.89,
+     "bias_home_dollars_c": 0.26,
+     "mean_abs_pred_c": 2.99,
+     "mean_abs_real_c": 3.05,
+     "slope_real_on_pred_thru_0": 0.993,
+     "sign_hit": 0.974
+    },
+    "2nd half >6min": {
+     "n": 151,
+     "corr": 0.937,
+     "corr_jump_size_scorer_view": 0.774,
+     "bias_scorer_view_c": -0.28,
+     "mae_c": 1.55,
+     "median_ae_c": 1.22,
+     "bias_home_dollars_c": 0.23,
+     "mean_abs_pred_c": 4.61,
+     "mean_abs_real_c": 4.93,
+     "slope_real_on_pred_thru_0": 1.047,
+     "sign_hit": 0.98
+    },
+    "last 6 min + OT": {
+     "n": 59,
+     "corr": 0.879,
+     "corr_jump_size_scorer_view": 0.727,
+     "bias_scorer_view_c": 0.54,
+     "mae_c": 3.0,
+     "median_ae_c": 2.0,
+     "bias_home_dollars_c": 0.41,
+     "mean_abs_pred_c": 6.99,
+     "mean_abs_real_c": 6.83,
+     "slope_real_on_pred_thru_0": 0.941,
+     "sign_hit": 0.915
+    }
+   }
+  },
+  "structural_level_model_only": {
+   "all": {
+    "n": 375,
+    "corr": 0.844,
+    "corr_jump_size_scorer_view": 0.689,
+    "bias_scorer_view_c": -0.73,
+    "mae_c": 2.15,
+    "median_ae_c": 1.61,
+    "bias_home_dollars_c": 0.34,
+    "mean_abs_pred_c": 3.07,
+    "mean_abs_real_c": 4.4,
+    "slope_real_on_pred_thru_0": 1.177,
+    "sign_hit": 0.893
+   },
+   "by_points": {
+    "1": {
+     "n": 86,
+     "corr": 0.277,
+     "corr_jump_size_scorer_view": 0.423,
+     "bias_scorer_view_c": 2.21,
+     "mae_c": 2.67,
+     "median_ae_c": 2.01,
+     "bias_home_dollars_c": 0.2,
+     "mean_abs_pred_c": 1.75,
+     "mean_abs_real_c": 2.19,
+     "slope_real_on_pred_thru_0": 0.249,
+     "sign_hit": 0.487
+    },
+    "2": {
+     "n": 204,
+     "corr": 0.898,
+     "corr_jump_size_scorer_view": 0.728,
+     "bias_scorer_view_c": -1.75,
+     "mae_c": 2.16,
+     "median_ae_c": 1.68,
+     "bias_home_dollars_c": 0.44,
+     "mean_abs_pred_c": 2.88,
+     "mean_abs_real_c": 4.63,
+     "slope_real_on_pred_thru_0": 1.474,
+     "sign_hit": 1.0
+    },
+    "3": {
+     "n": 85,
+     "corr": 0.963,
+     "corr_jump_size_scorer_view": 0.822,
+     "bias_scorer_view_c": -1.25,
+     "mae_c": 1.6,
+     "median_ae_c": 1.23,
+     "bias_home_dollars_c": 0.23,
+     "mean_abs_pred_c": 4.84,
+     "mean_abs_real_c": 6.09,
+     "slope_real_on_pred_thru_0": 1.214,
+     "sign_hit": 1.0
+    }
+   },
+   "by_time": {
+    "1st half": {
+     "n": 165,
+     "corr": 0.898,
+     "corr_jump_size_scorer_view": 0.719,
+     "bias_scorer_view_c": -0.7,
+     "mae_c": 1.39,
+     "median_ae_c": 1.08,
+     "bias_home_dollars_c": 0.38,
+     "mean_abs_pred_c": 2.01,
+     "mean_abs_real_c": 3.05,
+     "slope_real_on_pred_thru_0": 1.373,
+     "sign_hit": 0.903
+    },
+    "2nd half >6min": {
+     "n": 151,
+     "corr": 0.911,
+     "corr_jump_size_scorer_view": 0.777,
+     "bias_scorer_view_c": -1.36,
+     "mae_c": 2.31,
+     "median_ae_c": 2.0,
+     "bias_home_dollars_c": 0.18,
+     "mean_abs_pred_c": 3.07,
+     "mean_abs_real_c": 4.93,
+     "slope_real_on_pred_thru_0": 1.466,
+     "sign_hit": 0.919
+    },
+    "last 6 min + OT": {
+     "n": 59,
+     "corr": 0.781,
+     "corr_jump_size_scorer_view": 0.657,
+     "bias_scorer_view_c": 0.81,
+     "mae_c": 3.86,
+     "median_ae_c": 2.84,
+     "bias_home_dollars_c": 0.6,
+     "mean_abs_pred_c": 6.01,
+     "mean_abs_real_c": 6.83,
+     "slope_real_on_pred_thru_0": 0.943,
+     "sign_hit": 0.797
+    }
+   }
+  },
+  "espn_dwp_benchmark": {
+   "n": 375,
+   "corr": 0.816,
+   "corr_jump_size_scorer_view": 0.631,
+   "bias_scorer_view_c": -0.34,
+   "mae_c": 2.12,
+   "median_ae_c": 1.4,
+   "bias_home_dollars_c": 0.25,
+   "mean_abs_pred_c": 3.43,
+   "mean_abs_real_c": 4.4,
+   "slope_real_on_pred_thru_0": 1.097,
+   "sign_hit": 0.89
+  },
+  "by_game_empirical_LOO": {
+   "atl-bos-2026-11-27": {
+    "n": 47,
+    "corr": 0.92,
+    "corr_jump_size_scorer_view": 0.866,
+    "bias_scorer_view_c": -0.66,
+    "mae_c": 1.8,
+    "median_ae_c": 0.85,
+    "bias_home_dollars_c": 0.69,
+    "mean_abs_pred_c": 4.11,
+    "mean_abs_real_c": 4.89,
+    "slope_real_on_pred_thru_0": 1.243,
+    "sign_hit": 0.977
+   },
+   "dal-phx-2026-11-27": {
+    "n": 73,
+    "corr": 0.932,
+    "corr_jump_size_scorer_view": 0.851,
+    "bias_scorer_view_c": -0.51,
+    "mae_c": 1.46,
+    "median_ae_c": 1.05,
+    "bias_home_dollars_c": 0.08,
+    "mean_abs_pred_c": 3.82,
+    "mean_abs_real_c": 4.4,
+    "slope_real_on_pred_thru_0": 1.022,
+    "sign_hit": 0.959
+   },
+   "lal-sas-2026-11-27": {
+    "n": 92,
+    "corr": 0.912,
+    "corr_jump_size_scorer_view": 0.698,
+    "bias_scorer_view_c": 0.17,
+    "mae_c": 1.51,
+    "median_ae_c": 1.01,
+    "bias_home_dollars_c": -0.27,
+    "mean_abs_pred_c": 4.62,
+    "mean_abs_real_c": 4.55,
+    "slope_real_on_pred_thru_0": 0.934,
+    "sign_hit": 0.966
+   },
+   "mem-min-2026-11-27": {
+    "n": 78,
+    "corr": 0.922,
+    "corr_jump_size_scorer_view": 0.719,
+    "bias_scorer_view_c": 0.23,
+    "mae_c": 1.47,
+    "median_ae_c": 1.22,
+    "bias_home_dollars_c": 0.32,
+    "mean_abs_pred_c": 4.25,
+    "mean_abs_real_c": 4.06,
+    "slope_real_on_pred_thru_0": 0.94,
+    "sign_hit": 0.973
+   },
+   "nop-lac-2026-11-27": {
+    "n": 85,
+    "corr": 0.909,
+    "corr_jump_size_scorer_view": 0.671,
+    "bias_scorer_view_c": 0.25,
+    "mae_c": 1.74,
+    "median_ae_c": 1.49,
+    "bias_home_dollars_c": 0.81,
+    "mean_abs_pred_c": 4.41,
+    "mean_abs_real_c": 4.28,
+    "slope_real_on_pred_thru_0": 0.92,
+    "sign_hit": 0.963
+   }
+  },
+  "eff_points_by_game": {
+   "atl-bos-2026-11-27": {
+    "1": 0.878,
+    "2": 1.679,
+    "3": 2.933
+   },
+   "dal-phx-2026-11-27": {
+    "1": 1.214,
+    "2": 1.902,
+    "3": 2.667
+   },
+   "lal-sas-2026-11-27": {
+    "1": 0.526,
+    "2": 1.621,
+    "3": 2.592
+   },
+   "mem-min-2026-11-27": {
+    "1": 0.525,
+    "2": 1.443,
+    "3": 2.394
+   },
+   "nop-lac-2026-11-27": {
+    "1": 0.423,
+    "2": 1.94,
+    "3": 2.573
+   }
+  },
+  "lal_sas_empirical_LOO": {
+   "n": 92,
+   "corr": 0.912,
+   "corr_jump_size_scorer_view": 0.698,
+   "bias_scorer_view_c": 0.17,
+   "mae_c": 1.51,
+   "median_ae_c": 1.01,
+   "bias_home_dollars_c": -0.27,
+   "mean_abs_pred_c": 4.62,
+   "mean_abs_real_c": 4.55,
+   "slope_real_on_pred_thru_0": 0.934,
+   "sign_hit": 0.966
+  },
+  "lal_sas_structural": {
+   "n": 92,
+   "corr": 0.768,
+   "corr_jump_size_scorer_view": 0.5,
+   "bias_scorer_view_c": -0.29,
+   "mae_c": 2.38,
+   "median_ae_c": 1.71,
+   "bias_home_dollars_c": -0.49,
+   "mean_abs_pred_c": 3.46,
+   "mean_abs_real_c": 4.55,
+   "slope_real_on_pred_thru_0": 0.928,
+   "sign_hit": 0.899
+  },
+  "lal_sas_espn": {
+   "n": 92,
+   "corr": 0.795,
+   "corr_jump_size_scorer_view": 0.547,
+   "bias_scorer_view_c": -0.22,
+   "mae_c": 2.17,
+   "median_ae_c": 1.5,
+   "bias_home_dollars_c": -0.31,
+   "mean_abs_pred_c": 3.53,
+   "mean_abs_real_c": 4.55,
+   "slope_real_on_pred_thru_0": 1.029,
+   "sign_hit": 0.899
+  }
+ },
+ "spec": {
+  "fitted_eff_all_games": {
+   "eff_points": {
+    "1": 0.552,
+    "2": 1.85,
+    "3": 2.756
+   },
+   "late_factor": 0.762
+  },
+  "empirical_LOO": {
+   "all": {
+    "n": 396,
+    "corr": 0.911,
+    "corr_jump_size_scorer_view": 0.783,
+    "bias_scorer_view_c": -0.08,
+    "mae_c": 1.74,
+    "median_ae_c": 1.29,
+    "bias_home_dollars_c": 0.41,
+    "mean_abs_pred_c": 4.49,
+    "mean_abs_real_c": 4.73,
+    "slope_real_on_pred_thru_0": 1.024,
+    "sign_hit": 0.964
+   },
+   "by_points": {
+    "1": {
+     "n": 96,
+     "corr": 0.499,
+     "corr_jump_size_scorer_view": 0.075,
+     "bias_scorer_view_c": 0.02,
+     "mae_c": 2.05,
+     "median_ae_c": 1.31,
+     "bias_home_dollars_c": 0.13,
+     "mean_abs_pred_c": 1.99,
+     "mean_abs_real_c": 2.61,
+     "slope_real_on_pred_thru_0": 0.715,
+     "sign_hit": 0.841
+    },
+    "2": {
+     "n": 213,
+     "corr": 0.93,
+     "corr_jump_size_scorer_view": 0.821,
+     "bias_scorer_view_c": -0.16,
+     "mae_c": 1.73,
+     "median_ae_c": 1.34,
+     "bias_home_dollars_c": 0.63,
+     "mean_abs_pred_c": 4.88,
+     "mean_abs_real_c": 5.05,
+     "slope_real_on_pred_thru_0": 1.07,
+     "sign_hit": 1.0
+    },
+    "3": {
+     "n": 87,
+     "corr": 0.96,
+     "corr_jump_size_scorer_view": 0.819,
+     "bias_scorer_view_c": 0.02,
+     "mae_c": 1.45,
+     "median_ae_c": 1.09,
+     "bias_home_dollars_c": 0.17,
+     "mean_abs_pred_c": 6.3,
+     "mean_abs_real_c": 6.28,
+     "slope_real_on_pred_thru_0": 0.99,
+     "sign_hit": 1.0
+    }
+   },
+   "by_time": {
+    "1st half": {
+     "n": 193,
+     "corr": 0.92,
+     "corr_jump_size_scorer_view": 0.667,
+     "bias_scorer_view_c": -0.02,
+     "mae_c": 1.16,
+     "median_ae_c": 0.9,
+     "bias_home_dollars_c": 0.34,
+     "mean_abs_pred_c": 3.11,
+     "mean_abs_real_c": 3.18,
+     "slope_real_on_pred_thru_0": 0.995,
+     "sign_hit": 0.968
+    },
+    "2nd half >6min": {
+     "n": 145,
+     "corr": 0.936,
+     "corr_jump_size_scorer_view": 0.768,
+     "bias_scorer_view_c": -0.27,
+     "mae_c": 1.75,
+     "median_ae_c": 1.36,
+     "bias_home_dollars_c": 0.26,
+     "mean_abs_pred_c": 5.01,
+     "mean_abs_real_c": 5.36,
+     "slope_real_on_pred_thru_0": 1.043,
+     "sign_hit": 0.972
+    },
+    "last 6 min + OT": {
+     "n": 58,
+     "corr": 0.881,
+     "corr_jump_size_scorer_view": 0.742,
+     "bias_scorer_view_c": 0.17,
+     "mae_c": 3.68,
+     "median_ae_c": 2.66,
+     "bias_home_dollars_c": 1.03,
+     "mean_abs_pred_c": 7.8,
+     "mean_abs_real_c": 8.28,
+     "slope_real_on_pred_thru_0": 1.02,
+     "sign_hit": 0.93
+    }
+   }
+  },
+  "empirical_in_sample": {
+   "all": {
+    "n": 396,
+    "corr": 0.917,
+    "corr_jump_size_scorer_view": 0.798,
+    "bias_scorer_view_c": -0.16,
+    "mae_c": 1.7,
+    "median_ae_c": 1.25,
+    "bias_home_dollars_c": 0.4,
+    "mean_abs_pred_c": 4.41,
+    "mean_abs_real_c": 4.73,
+    "slope_real_on_pred_thru_0": 1.044,
+    "sign_hit": 0.964
+   },
+   "by_points": {
+    "1": {
+     "n": 96,
+     "corr": 0.545,
+     "corr_jump_size_scorer_view": 0.163,
+     "bias_scorer_view_c": -0.25,
+     "mae_c": 1.98,
+     "median_ae_c": 1.36,
+     "bias_home_dollars_c": 0.12,
+     "mean_abs_pred_c": 1.72,
+     "mean_abs_real_c": 2.61,
+     "slope_real_on_pred_thru_0": 0.919,
+     "sign_hit": 0.841
+    },
+    "2": {
+     "n": 213,
+     "corr": 0.931,
+     "corr_jump_size_scorer_view": 0.823,
+     "bias_scorer_view_c": -0.18,
+     "mae_c": 1.71,
+     "median_ae_c": 1.38,
+     "bias_home_dollars_c": 0.62,
+     "mean_abs_pred_c": 4.87,
+     "mean_abs_real_c": 5.05,
+     "slope_real_on_pred_thru_0": 1.074,
+     "sign_hit": 1.0
+    },
+    "3": {
+     "n": 87,
+     "corr": 0.964,
+     "corr_jump_size_scorer_view": 0.838,
+     "bias_scorer_view_c": -0.03,
+     "mae_c": 1.38,
+     "median_ae_c": 1.12,
+     "bias_home_dollars_c": 0.18,
+     "mean_abs_pred_c": 6.24,
+     "mean_abs_real_c": 6.28,
+     "slope_real_on_pred_thru_0": 1.006,
+     "sign_hit": 1.0
+    }
+   },
+   "by_time": {
+    "1st half": {
+     "n": 193,
+     "corr": 0.92,
+     "corr_jump_size_scorer_view": 0.67,
+     "bias_scorer_view_c": -0.05,
+     "mae_c": 1.14,
+     "median_ae_c": 0.93,
+     "bias_home_dollars_c": 0.34,
+     "mean_abs_pred_c": 3.07,
+     "mean_abs_real_c": 3.18,
+     "slope_real_on_pred_thru_0": 0.999,
+     "sign_hit": 0.968
+    },
+    "2nd half >6min": {
+     "n": 145,
+     "corr": 0.937,
+     "corr_jump_size_scorer_view": 0.773,
+     "bias_scorer_view_c": -0.32,
+     "mae_c": 1.73,
+     "median_ae_c": 1.38,
+     "bias_home_dollars_c": 0.24,
+     "mean_abs_pred_c": 4.95,
+     "mean_abs_real_c": 5.36,
+     "slope_real_on_pred_thru_0": 1.052,
+     "sign_hit": 0.972
+    },
+    "last 6 min + OT": {
+     "n": 58,
+     "corr": 0.894,
+     "corr_jump_size_scorer_view": 0.772,
+     "bias_scorer_view_c": -0.15,
+     "mae_c": 3.5,
+     "median_ae_c": 2.5,
+     "bias_home_dollars_c": 1.01,
+     "mean_abs_pred_c": 7.48,
+     "mean_abs_real_c": 8.28,
+     "slope_real_on_pred_thru_0": 1.058,
+     "sign_hit": 0.93
+    }
+   }
+  },
+  "structural_level_model_only": {
+   "all": {
+    "n": 396,
+    "corr": 0.857,
+    "corr_jump_size_scorer_view": 0.714,
+    "bias_scorer_view_c": -1.18,
+    "mae_c": 2.36,
+    "median_ae_c": 1.61,
+    "bias_home_dollars_c": 0.45,
+    "mean_abs_pred_c": 2.99,
+    "mean_abs_real_c": 4.73,
+    "slope_real_on_pred_thru_0": 1.325,
+    "sign_hit": 0.91
+   },
+   "by_points": {
+    "1": {
+     "n": 96,
+     "corr": 0.407,
+     "corr_jump_size_scorer_view": 0.429,
+     "bias_scorer_view_c": 1.52,
+     "mae_c": 2.37,
+     "median_ae_c": 1.3,
+     "bias_home_dollars_c": -0.02,
+     "mean_abs_pred_c": 1.84,
+     "mean_abs_real_c": 2.61,
+     "slope_real_on_pred_thru_0": 0.423,
+     "sign_hit": 0.602
+    },
+    "2": {
+     "n": 213,
+     "corr": 0.932,
+     "corr_jump_size_scorer_view": 0.824,
+     "bias_scorer_view_c": -2.24,
+     "mae_c": 2.5,
+     "median_ae_c": 2.06,
+     "bias_home_dollars_c": 0.8,
+     "mean_abs_pred_c": 2.8,
+     "mean_abs_real_c": 5.05,
+     "slope_real_on_pred_thru_0": 1.732,
+     "sign_hit": 1.0
+    },
+    "3": {
+     "n": 87,
+     "corr": 0.95,
+     "corr_jump_size_scorer_view": 0.784,
+     "bias_scorer_view_c": -1.57,
+     "mae_c": 1.99,
+     "median_ae_c": 1.39,
+     "bias_home_dollars_c": 0.1,
+     "mean_abs_pred_c": 4.7,
+     "mean_abs_real_c": 6.28,
+     "slope_real_on_pred_thru_0": 1.281,
+     "sign_hit": 1.0
+    }
+   },
+   "by_time": {
+    "1st half": {
+     "n": 193,
+     "corr": 0.894,
+     "corr_jump_size_scorer_view": 0.701,
+     "bias_scorer_view_c": -0.87,
+     "mae_c": 1.55,
+     "median_ae_c": 1.17,
+     "bias_home_dollars_c": 0.43,
+     "mean_abs_pred_c": 1.97,
+     "mean_abs_real_c": 3.18,
+     "slope_real_on_pred_thru_0": 1.466,
+     "sign_hit": 0.909
+    },
+    "2nd half >6min": {
+     "n": 145,
+     "corr": 0.92,
+     "corr_jump_size_scorer_view": 0.777,
+     "bias_scorer_view_c": -1.86,
+     "mae_c": 2.62,
+     "median_ae_c": 2.33,
+     "bias_home_dollars_c": 0.16,
+     "mean_abs_pred_c": 3.09,
+     "mean_abs_real_c": 5.36,
+     "slope_real_on_pred_thru_0": 1.598,
+     "sign_hit": 0.944
+    },
+    "last 6 min + OT": {
+     "n": 58,
+     "corr": 0.802,
+     "corr_jump_size_scorer_view": 0.655,
+     "bias_scorer_view_c": -0.52,
+     "mae_c": 4.39,
+     "median_ae_c": 3.02,
+     "bias_home_dollars_c": 1.24,
+     "mean_abs_pred_c": 6.14,
+     "mean_abs_real_c": 8.28,
+     "slope_real_on_pred_thru_0": 1.128,
+     "sign_hit": 0.825
+    }
+   }
+  },
+  "espn_dwp_benchmark": {
+   "n": 396,
+   "corr": 0.814,
+   "corr_jump_size_scorer_view": 0.625,
+   "bias_scorer_view_c": -0.84,
+   "mae_c": 2.4,
+   "median_ae_c": 1.6,
+   "bias_home_dollars_c": 0.39,
+   "mean_abs_pred_c": 3.28,
+   "mean_abs_real_c": 4.73,
+   "slope_real_on_pred_thru_0": 1.236,
+   "sign_hit": 0.902
+  },
+  "by_game_empirical_LOO": {
+   "atl-bos-2026-11-27": {
+    "n": 59,
+    "corr": 0.927,
+    "corr_jump_size_scorer_view": 0.882,
+    "bias_scorer_view_c": -0.7,
+    "mae_c": 1.84,
+    "median_ae_c": 0.96,
+    "bias_home_dollars_c": 0.73,
+    "mean_abs_pred_c": 3.96,
+    "mean_abs_real_c": 4.94,
+    "slope_real_on_pred_thru_0": 1.276,
+    "sign_hit": 0.949
+   },
+   "dal-phx-2026-11-27": {
+    "n": 82,
+    "corr": 0.954,
+    "corr_jump_size_scorer_view": 0.905,
+    "bias_scorer_view_c": -0.73,
+    "mae_c": 1.56,
+    "median_ae_c": 1.27,
+    "bias_home_dollars_c": 0.29,
+    "mean_abs_pred_c": 4.05,
+    "mean_abs_real_c": 4.82,
+    "slope_real_on_pred_thru_0": 1.161,
+    "sign_hit": 0.975
+   },
+   "lal-sas-2026-11-27": {
+    "n": 89,
+    "corr": 0.893,
+    "corr_jump_size_scorer_view": 0.632,
+    "bias_scorer_view_c": 0.41,
+    "mae_c": 1.82,
+    "median_ae_c": 1.31,
+    "bias_home_dollars_c": -0.12,
+    "mean_abs_pred_c": 5.17,
+    "mean_abs_real_c": 4.96,
+    "slope_real_on_pred_thru_0": 0.883,
+    "sign_hit": 0.965
+   },
+   "mem-min-2026-11-27": {
+    "n": 75,
+    "corr": 0.942,
+    "corr_jump_size_scorer_view": 0.777,
+    "bias_scorer_view_c": 0.04,
+    "mae_c": 1.42,
+    "median_ae_c": 1.15,
+    "bias_home_dollars_c": 0.51,
+    "mean_abs_pred_c": 4.33,
+    "mean_abs_real_c": 4.34,
+    "slope_real_on_pred_thru_0": 0.992,
+    "sign_hit": 0.973
+   },
+   "nop-lac-2026-11-27": {
+    "n": 91,
+    "corr": 0.883,
+    "corr_jump_size_scorer_view": 0.636,
+    "bias_scorer_view_c": 0.32,
+    "mae_c": 2.04,
+    "median_ae_c": 1.42,
+    "bias_home_dollars_c": 0.75,
+    "mean_abs_pred_c": 4.7,
+    "mean_abs_real_c": 4.59,
+    "slope_real_on_pred_thru_0": 0.909,
+    "sign_hit": 0.956
+   }
+  },
+  "eff_points_by_game": {
+   "atl-bos-2026-11-27": {
+    "1": 1.052,
+    "2": 1.852,
+    "3": 3.113
+   },
+   "dal-phx-2026-11-27": {
+    "1": 1.099,
+    "2": 2.079,
+    "3": 2.827
+   },
+   "lal-sas-2026-11-27": {
+    "1": 0.526,
+    "2": 1.738,
+    "3": 2.656
+   },
+   "mem-min-2026-11-27": {
+    "1": 0.539,
+    "2": 1.815,
+    "3": 2.696
+   },
+   "nop-lac-2026-11-27": {
+    "1": 0.462,
+    "2": 1.855,
+    "3": 2.712
+   }
+  },
+  "lal_sas_empirical_LOO": {
+   "n": 89,
+   "corr": 0.893,
+   "corr_jump_size_scorer_view": 0.632,
+   "bias_scorer_view_c": 0.41,
+   "mae_c": 1.82,
+   "median_ae_c": 1.31,
+   "bias_home_dollars_c": -0.12,
+   "mean_abs_pred_c": 5.17,
+   "mean_abs_real_c": 4.96,
+   "slope_real_on_pred_thru_0": 0.883,
+   "sign_hit": 0.965
+  },
+  "lal_sas_structural": {
+   "n": 89,
+   "corr": 0.745,
+   "corr_jump_size_scorer_view": 0.441,
+   "bias_scorer_view_c": -0.65,
+   "mae_c": 2.66,
+   "median_ae_c": 1.86,
+   "bias_home_dollars_c": -0.34,
+   "mean_abs_pred_c": 3.48,
+   "mean_abs_real_c": 4.96,
+   "slope_real_on_pred_thru_0": 0.957,
+   "sign_hit": 0.907
+  },
+  "lal_sas_espn": {
+   "n": 89,
+   "corr": 0.799,
+   "corr_jump_size_scorer_view": 0.537,
+   "bias_scorer_view_c": -0.57,
+   "mae_c": 2.48,
+   "median_ae_c": 1.6,
+   "bias_home_dollars_c": -0.2,
+   "mean_abs_pred_c": 3.54,
+   "mean_abs_real_c": 4.96,
+   "slope_real_on_pred_thru_0": 1.105,
+   "sign_hit": 0.895
+  }
+ }
+}

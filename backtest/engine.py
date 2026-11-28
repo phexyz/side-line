@@ -32,7 +32,12 @@ Exit:
             same-direction taker fills NOT already used for our entry: fully when they trade through
             (price > ask), 50% of their size when they print at the ask (queue); maker fee on fills;
             leftover is taker-exited at t_arr + H.
-  settle  : hold to the game result (reported separately; one coin flip per game).
+  hold    : never exit by trading. Kalshi keeps one net position per market (YES and NO offset), so the
+            next opposite-direction tap closes it with no extra fee, and the remainder settles. Expected
+            value = post-event fair price: marked at the mid (median seller & buyer fill in +-5 s) at
+            t_arr + H. No exit fee, no spread paid.
+  maker_hold: maker exit as above, leftover held (marked like `hold`) instead of taker-exited.
+  settle  : hold to the game result (realized; reported separately -- one coin flip per game).
 
 Fees (series KXNBAGAME reports fee_type="quadratic_with_maker_fees", fee_multiplier=1):
   taker = ceil_cent(0.07 * C * P * (1-P)), maker = ceil_cent(0.0175 * C * P * (1-P)), rounded up per
@@ -211,7 +216,7 @@ class Exec:
 
 @dataclass(frozen=True)
 class Exit:
-    kind: str = "taker"        # taker | maker | settle
+    kind: str = "taker"        # taker | maker | maker_hold | hold | settle
     H: float = 10.0
     target: float = 0.02       # maker: $ above entry vwap; negative => fraction of E (e.g. -0.5 = half of E)
 
@@ -253,6 +258,19 @@ class Sim:
             return statistics.median(BP[lo:hi]) - 0.01
         x = self._last(t, s, back=600)
         return None if x is None else x - 0.01
+
+    def mid_at(self, t, s, half=5.0):
+        """mark price (side s) at t: midpoint of median seller- and buyer-initiated fill prices in +-half s
+        (exit evaluation only). Falls back to the median fill, then the last fill."""
+        lo, hi = self._i(t - half - 1e-9), self._i(t + half)
+        BP, D = self.BP[s], self.D
+        b = [BP[j] for j in range(lo, hi) if D[j] == -s]
+        a = [BP[j] for j in range(lo, hi) if D[j] == s]
+        if a and b:
+            return (statistics.median(a) + statistics.median(b)) / 2
+        if hi > lo:
+            return float(statistics.median(BP[lo:hi]))
+        return self._last(t, s, back=600)
 
     def bid_volume(self, t, s):
         lo, hi = self._i(t - 5), self._i(t + 10)
@@ -319,6 +337,10 @@ class Sim:
         ctx = self.context(k, ex)
         if ctx is None or ctx["E"] is None:
             return None
+        # ESPN sometimes stamps an and-one FT (or a pair of FTs) with the same wallclock as the previous
+        # score; its real time is unknown and it would re-use the same fills, so it is not traded.
+        if k > 0 and self.g.plays[k]["t0"] - self.g.plays[k - 1]["t0"] < 0.5:
+            return None
         s = self.g.plays[k]["s"]
         cap = ex.cap if cap is None else cap
         lim = min(floor_cent(ctx["ask_pre"] + ex.chase * ctx["E"]), 0.99)
@@ -375,7 +397,13 @@ class Sim:
             return C * (1.0 if pl["scorer_won"] else 0.0)
         if xt.kind == "taker":
             return self.taker_exit(s, C, en["t_arr"] + xt.H)
-        # maker
+        if xt.kind == "hold":
+            # hold & net: never pay an exit fee. Kalshi nets YES/NO in one market, so the position is closed
+            # by later opposite-side entries or settles at expiry. Its expected value is the post-event fair
+            # price, so mark at the mid at t_arr+H (the realized settlement is reported by kind="settle").
+            m = self.mid_at(en["t_arr"] + xt.H, s)
+            return None if m is None else C * m
+        # maker / maker_hold
         tgt_add = xt.target if xt.target >= 0 else max(0.01, -xt.target * en["ctx"]["E"])
         ask = min(ceil_cent(en["vwap"] + tgt_add), 0.99)
         t_post = en["t_arr"] + 0.2
@@ -397,7 +425,11 @@ class Sim:
             rem -= q
         proceeds = filled * ask - (maker_fee([(filled, ask)]) if filled > 0 else 0.0)
         if rem > 1e-9:
-            tx = self.taker_exit(s, rem, en["t_arr"] + xt.H)
+            if xt.kind == "maker_hold":
+                m = self.mid_at(en["t_arr"] + xt.H, s)
+                tx = None if m is None else rem * m
+            else:
+                tx = self.taker_exit(s, rem, en["t_arr"] + xt.H)
             if tx is None:
                 return None
             proceeds += tx
@@ -405,7 +437,7 @@ class Sim:
 
     # --- one play
     def trade(self, k, ex: Exec, xt: Exit, cap=None):
-        mw = xt.H if xt.kind != "settle" else None
+        mw = xt.H if xt.kind not in ("settle", "hold", "maker_hold") else None
         en = self.entry(k, ex, cap=cap, max_window=mw)
         if en is None:
             return None
@@ -476,32 +508,46 @@ def metrics(game: Game, trades):
         peak = max(peak, cum)
         mdd = max(mdd, peak - cum)
     byq = {q: 0.0 for q in (1, 2, 3, 4)}
+    inv, max_inv = 0.0, 0.0
     for t in tr:
         byq[quarter(game.plays[t["k"]])] += t["pnl"]
+        inv += game.plays[t["k"]]["s"] * t["C"]          # home-equivalent contracts (relevant for hold exits)
+        max_inv = max(max_inv, abs(inv))
     cost = sum(t["cost"] for t in tr)
-    return {"n": len(tr), "pnl": round(sum(pnl), 2), "per_trade": round(sum(pnl) / len(tr), 2) if tr else 0.0,
+    fees = sum(t["en"]["fee"] for t in tr)
+    return {"n": len(tr), "pnl": round(float(sum(pnl)), 2),
+            "per_trade": round(float(sum(pnl)) / len(tr), 2) if tr else 0.0,
             "hit": round(sum(x > 0 for x in pnl) / len(tr), 3) if tr else 0.0, "mdd": round(mdd, 2),
-            "deployed": round(cost, 0), "ret_on_deployed": round(sum(pnl) / cost, 4) if cost else 0.0,
-            "contracts": round(sum(t["C"] for t in tr), 0),
+            "deployed": round(cost, 0), "ret_on_deployed": round(float(sum(pnl)) / cost, 4) if cost else 0.0,
+            "contracts": round(sum(t["C"] for t in tr), 0), "entry_fees": round(fees, 2),
+            "max_abs_inventory": round(max_inv, 0), "end_inventory_home_eq": round(inv, 0),
             **{f"q{q}": round(v, 2) for q, v in byq.items()}}
 
 
-def run(game: Game, sim: Sim, ex: Exec, xt: Exit, f: Filt, cap_rule=None):
-    """Full backtest of one parameter set. cap_rule='liq' => per-play cap = clip(0.5 * median $ filled on
-    the previous 10 traded plays when probed at $5k, 200, 5000) (history only, no lookahead)."""
-    trades, hist = [], []
+def run(game: Game, sim: Sim, ex: Exec, xt: Exit, f: Filt, cap_rule=None, inv_cap=None):
+    """Full backtest of one parameter set.
+    cap_rule='liq': per-play cap = clip(0.5 * median $ that WOULD have filled on the previous 10 traded plays
+                    when probed at $5k, 200, 5000) -- history only, no lookahead.
+    inv_cap: max |net position| in contracts (home-equivalent); same-direction entries are shrunk to respect
+             it, risk-reducing entries are always allowed (useful with hold exits)."""
+    trades, hist, inv = [], [], 0.0
     for k, pl in enumerate(game.plays):
         ctx = sim.context(k, ex)
         if not passes(pl, ctx, f):
             continue
-        cap = None
+        cap = ex.cap
         if cap_rule == "liq":
             probe = sim.entry(k, Exec(**{**ex.__dict__, "cap": 5000.0}),
-                              max_window=xt.H if xt.kind != "settle" else None)
+                              max_window=xt.H if xt.kind not in ("settle", "hold") else None)
             cap = min(5000.0, max(200.0, 0.5 * statistics.median(hist[-10:]))) if hist else 1000.0
             if probe and probe["C"] > 0:
                 hist.append(probe["cost"])   # appended AFTER computing this play's cap
+        if inv_cap is not None:
+            room = inv_cap - pl["s"] * inv            # contracts we may add in the scorer direction
+            room = max(room, 0.0) if pl["s"] * inv >= 0 else inv_cap + abs(inv)
+            cap = min(cap, room * max(ctx["ask_pre"], 0.01) + 1e-9)
         t = sim.trade(k, ex, xt, cap=cap)
         if t:
             trades.append(t)
+            inv += pl["s"] * t["C"]
     return metrics(game, trades), trades
