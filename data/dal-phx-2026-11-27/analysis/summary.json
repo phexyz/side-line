@@ -1,0 +1,124 @@
+{
+ "home": "Phoenix Suns",
+ "n_scoring_plays": 113,
+ "polymarket": {
+  "n_events": 39,
+  "n_fills": 2567,
+  "median_t_half_s": 4.0,
+  "share_half_before_t0": 0.162,
+  "median_move": 0.04,
+  "mean_espn_dwp": 0.0377,
+  "edge_L0": {
+   "mean": 0.04,
+   "median": 0.035,
+   "sum": 1.561,
+   "n": 39
+  },
+  "edge_L1": {
+   "mean": 0.0412,
+   "median": 0.039,
+   "sum": 1.608,
+   "n": 39
+  },
+  "edge_L2": {
+   "mean": 0.0431,
+   "median": 0.04,
+   "sum": 1.681,
+   "n": 39
+  },
+  "edge_L3": {
+   "mean": 0.0425,
+   "median": 0.04,
+   "sum": 1.658,
+   "n": 39
+  },
+  "edge_L5": {
+   "mean": 0.0435,
+   "median": 0.04,
+   "sum": 1.697,
+   "n": 39
+  },
+  "edge_L8": {
+   "mean": 0.0461,
+   "median": 0.04,
+   "sum": 1.796,
+   "n": 39
+  },
+  "edge_L10": {
+   "mean": 0.0458,
+   "median": 0.04,
+   "sum": 1.784,
+   "n": 39
+  },
+  "edge_L15": {
+   "mean": 0.0489,
+   "median": 0.04,
+   "sum": 1.908,
+   "n": 39
+  },
+  "fast_taker_contracts_total": 174842.6,
+  "fast_taker_gross_$_total": 1577.0,
+  "fast_taker_net_$_total": 163.6,
+  "stale_contracts_2c_total": 88892.1
+ },
+ "kalshi": {
+  "n_events": 45,
+  "n_fills": 13620,
+  "median_t_half_s": 1.1280250549316406,
+  "share_half_before_t0": 0.372,
+  "median_move": 0.04,
+  "mean_espn_dwp": 0.0367,
+  "edge_L0": {
+   "mean": 0.0313,
+   "median": 0.025,
+   "sum": 1.41,
+   "n": 45
+  },
+  "edge_L1": {
+   "mean": 0.0393,
+   "median": 0.03,
+   "sum": 1.77,
+   "n": 45
+  },
+  "edge_L2": {
+   "mean": 0.04,
+   "median": 0.03,
+   "sum": 1.8,
+   "n": 45
+  },
+  "edge_L3": {
+   "mean": 0.0389,
+   "median": 0.03,
+   "sum": 1.75,
+   "n": 45
+  },
+  "edge_L5": {
+   "mean": 0.042,
+   "median": 0.04,
+   "sum": 1.89,
+   "n": 45
+  },
+  "edge_L8": {
+   "mean": 0.0431,
+   "median": 0.04,
+   "sum": 1.94,
+   "n": 45
+  },
+  "edge_L10": {
+   "mean": 0.0433,
+   "median": 0.04,
+   "sum": 1.95,
+   "n": 45
+  },
+  "edge_L15": {
+   "mean": 0.0476,
+   "median": 0.04,
+   "sum": 2.14,
+   "n": 45
+  },
+  "fast_taker_contracts_total": 452382.5,
+  "fast_taker_gross_$_total": 532.3,
+  "fast_taker_net_$_total": -2541.9,
+  "stale_contracts_2c_total": 88137.8
+ }
+}

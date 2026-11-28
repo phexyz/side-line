@@ -427,12 +427,21 @@ class Filt:
     margin: float = 99          # skip if |margin before| > margin
     K: float = 99.0             # skip if price already moved > K * E before arrival
     pmin: float = 0.05          # skip if pre price (scorer side) outside [pmin, 1-pmin]
+    min_net: float = -9.0       # skip if E - taker fee - maker exit fee - 1c spread < min_net (per contract)
+
+
+def exp_net(ctx):
+    """expected net per contract at decision time: move - taker entry fee - maker exit fee - 1c spread."""
+    p = ctx["ask_pre"]
+    return ctx["E"] - (TAKER_RATE + MAKER_RATE) * p * (1 - p) - 0.01
 
 
 def passes(pl, ctx, f: Filt):
     if ctx is None or ctx["E"] is None:
         return False
     if ctx["E"] < f.min_E:
+        return False
+    if f.min_net > -9 and exp_net(ctx) < f.min_net:
         return False
     if f.pts == "fg" and pl["pts"] < 2:
         return False
