@@ -29,8 +29,8 @@ TRAIN = ["lal-sas-2026-11-27", "mem-min-2026-11-27", "dal-phx-2026-11-27"]
 VALID = ["atl-bos-2026-11-27", "nop-lac-2026-11-27"]
 ALL = TRAIN + VALID
 
-CHAMPION = dict(exit="maker_taker", target_frac=1.0, H=30.0, min_move=0.04, trade_ft=True,
-                chase=0.3, min_edge=0.02)
+CHAMPION = dict(exit="maker_hold", target_frac=1.0, H=30.0, min_move=0.04, trade_ft=False,
+                chase=0.3, min_edge=0.02, inv_cap=2000)
 
 _base = H.PROFILES["optimized"]
 H.PROFILES.update({
