@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 data/*/kalshi_cache/
 __pycache__/
+data/fv_cache/

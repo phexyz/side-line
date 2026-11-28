@@ -1,0 +1,2 @@
+games=['atl-bos-2026-11-27', 'dal-phx-2026-11-27', 'lal-sas-2026-11-27', 'mem-min-2026-11-27', 'nop-lac-2026-11-27'] pts_eff={1: 0.05, 2: 0.65, 3: 1.1}
+grid: 336 cfgs x 864 filters x 8 worlds x 5 games
