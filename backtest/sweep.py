@@ -350,7 +350,7 @@ def main():
                     m, _ = rp(g, s, ch, 5000.0 if c == "liq" else c, xt, f, lat, 2.75, sh, w,
                                       cap_rule="liq" if c == "liq" else None)
                     sizes.append({"game": n, "latency": lat, "liquidity": ln, "cap": c, "inv_cap": IC, **m})
-                for ic in (1000, 2000, 3000, 5000, 10000, None):
+                for ic in [x for x in (1000, 2000, 3000, 5000, 10000, None) if x != IC]:
                     m, _ = rp(g, s, ch, cap, xt, f, lat, 2.75, sh, w, inv_cap=ic)
                     sizes.append({"game": n, "latency": lat, "liquidity": ln, "cap": cap, "inv_cap": ic, **m})
             for xx in EXITS + [SETTLE]:
