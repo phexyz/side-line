@@ -43,8 +43,14 @@ class StrategyParams:
     cap_usd: float = 1000.0       # $ per tap (the phone may lower it, never raise above risk max)
     inv_cap: float = 2000.0       # max net open position, home-equivalent contracts
     exit: str = "maker_hold"      # maker_hold | maker_taker | hold | taker
-    target_frac: float = 1.0      # resting exit at vwap + target_frac * (fair - vwap), >= 1c
-    H: float = 30.0               # seconds the resting exit lives (then hold, or taker-exit for maker_taker)
+    target_frac: float = 1.0      # (exit_merge off) resting exit at vwap + target_frac * (fair - vwap), >= 1c
+    H: float = 60.0               # seconds the resting exit is worked (then hold, or taker-exit for maker_taker)
+    # --- merged exit (simulator round-3 ExitSel: same expected value, ~17x better 10th-percentile game)
+    exit_merge: bool = True       # ONE resting exit for the whole same-side position, at max(fair+exit_off, ask+ask_off)
+    exit_off: float = 0.0
+    ask_off: float = 0.0          # never offer below the side's current ask + ask_off (<= -1 disables)
+    reprice_s: float = 1.0        # re-check / re-price the exit this often until H (0 = off)
+    exit_on_skip: bool = True     # same-side tap that does not trade still re-offers the held position at the new fair
     flatten_slip: float = 0.05    # UNDO / FLATTEN: IOC reduce-only limit this far through the touch
     reaction_s: float = 0.25      # pre-event quote = quote at (press time - reaction_s)
     fallback_period: int = 1      # game clock unknown -> assume the earliest (smallest jumps)

@@ -213,6 +213,15 @@ def rest_count(budget_usd: float, spent_usd: float, rest_price: float, room_left
     return max(0, n)
 
 
+def merged_exit_price(fair: float, side_ask: float | None, p: StrategyParams) -> float:
+    """Merged exit: fair + exit_off, but never below the side's current ask + ask_off (if the market has
+    already repriced past our fair, selling at fair would be lifted below the market)."""
+    px = fair + p.exit_off
+    if p.ask_off > -1 and side_ask is not None:
+        px = max(px, side_ask + p.ask_off)
+    return min(PMAX, max(PMIN, ceil_c(px - 1e-9)))
+
+
 def exit_target(vwap: float, fair: float, p: StrategyParams) -> float:
     """Resting maker exit price for the scorer's side."""
     return min(PMAX, max(PMIN, ceil_c(vwap + max(0.01, p.target_frac * (fair - vwap)))))

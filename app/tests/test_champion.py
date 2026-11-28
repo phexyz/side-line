@@ -92,3 +92,57 @@ def test_rest_bid_lifecycle_in_replay(tmp_path):
         assert all(p.rest_oid is None for p in e.plays.values())
         e.log.close()
     run(go())
+
+
+def test_merged_exit_price_floors_at_ask():
+    from app.server.strategy import merged_exit_price
+    p = StrategyParams()
+    assert merged_exit_price(0.62, 0.58, p) == 0.62            # market below fair: offer at fair
+    assert merged_exit_price(0.62, 0.66, p) == 0.66            # market already above fair: offer at the market
+    assert merged_exit_price(0.62, None, p) == 0.62
+    assert merged_exit_price(0.62, 0.66, StrategyParams(ask_off=-9)) == 0.62   # floor disabled
+
+
+@needs_data
+def test_merged_exit_covers_whole_side_and_reprices(tmp_path):
+    async def go():
+        e, cue = await engine_at_basket(tmp_path, params=StrategyParams(rest_s=0))
+        e.risk.arm()
+        await e.on_fire(None, f"{cue.team.upper()}{cue.points}", "m-1", None, recv_wall=e.clock.now())
+        for _ in range(3):
+            await asyncio.sleep(0)
+        open_exits = [p for p in e.plays.values() if p.exit_oid]
+        assert len(open_exits) <= 1                                  # never more than one resting exit
+        if open_exits:
+            pl = open_exits[0]
+            side, held = e.ledger.side_qty()
+            assert side == pl.side and abs(pl.exit_qty - int(held)) < 1  # sized to the whole side position
+            assert pl.next_reprice is not None
+        for _ in range(12):                                          # reprice ticks keep <= 1 exit alive
+            e.clock.t += 0.5
+            await e._tick()
+            await asyncio.sleep(0)
+            assert sum(1 for p in e.plays.values() if p.exit_oid) <= 1
+        e.log.close()
+    run(go())
+
+
+@needs_data
+def test_undo_ignores_reoffer_pseudo_plays(tmp_path):
+    async def go():
+        e, cue = await engine_at_basket(tmp_path, params=StrategyParams(rest_s=0))
+        e.risk.arm()
+        btn = f"{cue.team.upper()}{cue.points}"
+        await e.on_fire(None, btn, "u-1", None, recv_wall=e.clock.now())
+        for _ in range(3):
+            await asyncio.sleep(0)
+        real = [p for p in e.plays.values() if not p.skip]
+        side = real[0].side if real else None
+        # simulate a skip re-offer after the real play
+        if side is not None and e.ledger.side_qty()[1] >= 1:
+            await e._skip_reoffer(side, 2, e.game_clock(e.clock.now()))
+            assert any(p.skip for p in e.plays.values())
+            r = await e.undo()
+            assert r.get("play") == real[-1].id                     # undo targets the real tap
+        e.log.close()
+    run(go())

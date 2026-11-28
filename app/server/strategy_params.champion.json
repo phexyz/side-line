@@ -13,7 +13,7 @@
     "inv_cap": 2000.0,
     "exit": "maker_hold",
     "target_frac": 1.0,
-    "H": 30.0,
+    "H": 60.0,
     "flatten_slip": 0.05,
     "reaction_s": 0.25,
     "fallback_period": 1,
@@ -24,7 +24,12 @@
     "rest_frac": 1.0,
     "end_s": 24.0,
     "late_mult": 3.0,
-    "late_period": 4
+    "late_period": 4,
+    "exit_merge": true,
+    "exit_off": 0.0,
+    "ask_off": 0.0,
+    "reprice_s": 1.0,
+    "exit_on_skip": true
   },
   "risk": {
     "max_usd_per_play": 1000.0,

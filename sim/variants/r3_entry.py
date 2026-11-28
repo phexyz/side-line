@@ -19,7 +19,30 @@ All new knobs default to the champion's behaviour (Params() + champion overrides
                a = scorer-side ask (less chase on longshots / near-certain sides); 0 disables.
   liq_adapt    > 0: track this game's IOC fill ratio (filled $ / budget) as an EWMA, and size the IOC
                budget by clip(ratio / liq_adapt, liq_min, 1) (drop size where stale liquidity is thin).
+  re_dt / re_n / re_lim / re_step / re_conf   RE-SWEEP: re_n more IOCs at re_dt, 2*re_dt, ... s after
+               the press, at limit + re_lim (+ (k-1)*re_step), never above the original limit, with the
+               budget the IOC, the rest bid and earlier re-sweeps left unspent, while this tap is still
+               the open trade. Each re-sweep fill gets the same maker exit at fair. An UNDO unwinds them
+               too (undo_mode 'last'). re_conf: only re-sweep if the scorer mid rose >= re_conf*move.
 Only press fields, guarded quotes at t <= now and our own orders/fills are used.
+
+Best (round 3): champion + re-sweep 4 x 0.5 s at limit - 0.02:
+  python -m sim.evaluate --strategy sim.variants.r3_entry:EntryR3 --seeds 12 --params \
+   '{"chase":0.4,"min_edge":0.01,"rest_s":6,"rest_off":0.01,"rest_frac":1,"rest_min_over":0.02,
+     "end_s":24,"undo_mode":"last","q4_cap":6000,"q4_usd":3000,"q4_exp":8000,
+     "re_dt":0.5,"re_n":4,"re_lim":-0.02}'
+  ev_train 463.3 / ev_valid 334.0 -> ev_robust 334.0 (champion 280.0), realized robust 250.9 (330.7),
+  p10 -537.3, placebo EV wrongteam -1243.8 / late10 -56.4 / early30 -29.7.
+  48 seeds: 319.3 vs 257.3; fresh seeds 48-143: 325.2 vs 266.6 (late10 fresh -30.1 vs -34.6).
+  Strict mode 48 seeds: 136.0 vs 129.7.
+Why it works: the first IOC only sees asks lifted within its 3 s window. Stale asks at or below the
+limit keep being lifted for a few more seconds while the market reprices; re-sending the IOC picks
+them up. At limit - 0.02 it only takes the cheaper ones. It is timing-specific: on 10 s-late presses
+it does not add EV (late10 stays at the champion's level, -56 vs -59 on seeds 3-26).
+Caveat: the extra fills come from the simulator's IOC liquidity rule (a lot lifted within 3 s of
+arrival counts as resting at arrival). In strict mode the gain is only about +6.
+Not adopted: rest_off 0 (rest bid at the IOC limit) adds about +30 more EV, but its late10 margin is
+fragile (rest_s 5 gives late10 +19).
 """
 from __future__ import annotations
 

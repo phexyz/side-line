@@ -24,8 +24,9 @@ from .orders import build_templates, expiry, make_coid
 from .paper import PaperMarket
 from .replay import ReplayGame, ReplayMarket, list_games
 from .risk import RiskManager
+from .fairvalue import expected_price_after
 from .strategy import (BUTTONS, Decision, GameClock, Quote, decide, exit_target, flatten_limit, is_late,
-                       rest_count, room_contracts)
+                       merged_exit_price, rest_count, room_contracts)
 
 log = logging.getLogger("relay.engine")
 
@@ -106,6 +107,10 @@ class Play:
     rest_price: float | None = None
     rest_left: float = 0.0             # contracts still working on the resting bid
     rest_deadline: float | None = None
+    exit_qty: float = 0.0              # size of the CURRENT resting exit order (merged: whole side position)
+    exit_cur_filled: float = 0.0       # fills on the current exit order
+    next_reprice: float | None = None
+    skip: bool = False                 # pseudo-play created by exit_on_skip (re-offer only, bought nothing)
 
 
 class Engine:
@@ -383,6 +388,9 @@ class Engine:
         else:
             self._log_press(play_id, btn, seq, tc_ms, off, tap_wall, recv_wall, tap_age, pre_t, q_pre,
                             t_mkt_now, gc, pos, budget, dec)
+            if (self.p.exit_on_skip and ok and dec.reason in ("no_edge", "no_room", "budget", "move_too_small",
+                                                             "ft_disabled", "dead_game", "price_out_of_range")):
+                asyncio.create_task(self._skip_reoffer(side, BUTTONS[btn][1], gc))
         lat = {"tap_to_recv_ms": round(tap_age * 1000, 1), "decide_ms": round((t_decided - recv_wall) * 1000, 2),
                "ack_ms": ack.get("ack_ms"), "tap_to_ack_ms": round((time.time() - tap_wall) * 1000, 1)}
         ack["lat"] = lat
@@ -427,28 +435,71 @@ class Engine:
                 return
             await self._post_exit(pl)
 
-    async def _post_exit(self, pl: Play):
-        """(Re)post the resting maker exit for whatever this play still holds (caller holds self.lock)."""
-        held = pl.qty - pl.exit_filled - pl.undone
-        if held < 1:
-            return
-        if pl.exit_oid:
-            await self._cancel_exit(pl, "repost")
-        if self.p.exit in ("maker_hold", "maker_taker"):
+    async def _post_exit(self, pl: Play, reprice: bool = False):
+        """(Re)post the resting maker exit (caller holds self.lock).
+        exit_merge: one order for the WHOLE same-side position at max(fair + exit_off, ask + ask_off),
+        left untouched if price and size are unchanged (keeps queue position).
+        Otherwise: this play's remaining contracts at vwap + target_frac*(fair - vwap)."""
+        hs, held_side = self.ledger.side_qty()
+        held_side = held_side if hs == pl.side else 0.0
+        if self.p.exit_merge:
+            qty = float(int(held_side + 1e-9))
+            q = self.quote_at(self.clock.now())
+            price = merged_exit_price(pl.fair, q.side_ask(pl.side) if q else None, self.p)
+        else:
+            qty = float(int(min(pl.qty - pl.exit_filled - pl.undone, held_side) + 1e-9))
             price = exit_target(pl.vwap, pl.fair, self.p)
-            coid = make_coid(self.session, f"{pl.id}q{int(pl.qty)}", "x")
-            res = await self.broker.place_exit(self.templates["exit"][pl.side], price, held, coid,
-                                               self.clock.now(), expiry(self.p.H / self.clock.speed + 5),
-                                               play=pl.id, kind="exit")
-            self.log.write("exit_post", self.clock.now(), play=pl.id, ok=res.ok, order_id=res.order_id,
-                           price=price, qty=held, error=res.error, body=res.body)
-            if res.ok and res.order_id:
-                pl.exit_oid, pl.exit_price = res.order_id, price
-                self.order_play[res.order_id] = (pl.id, "exit")
-                for f in res.fills:
-                    self._apply_fill(f)
-        if self.p.exit != "hold":
-            pl.exit_deadline = self.clock.now() + self.p.H
+        if self.p.exit not in ("maker_hold", "maker_taker"):
+            return
+        if pl.exit_oid and pl.exit_price is not None and abs(pl.exit_price - price) < 1e-9 and \
+                abs((pl.exit_qty - pl.exit_cur_filled) - qty) < 0.5:
+            return                                           # unchanged
+        if pl.exit_oid:
+            await self._cancel_exit(pl, "reprice" if reprice else "repost")
+        if qty < 1:
+            return
+        coid = make_coid(self.session, f"{pl.id}q{int(qty)}p{int(round(price * 100))}", "x")
+        res = await self.broker.place_exit(self.templates["exit"][pl.side], price, qty, coid,
+                                           self.clock.now(), expiry(self.p.H / self.clock.speed + 5),
+                                           play=pl.id, kind="exit")
+        self.log.write("exit_post", self.clock.now(), play=pl.id, ok=res.ok, order_id=res.order_id,
+                       price=price, qty=qty, error=res.error, body=res.body, reprice=reprice)
+        if res.ok and res.order_id:
+            pl.exit_oid, pl.exit_price, pl.exit_qty, pl.exit_cur_filled = res.order_id, price, qty, 0.0
+            self.order_play[res.order_id] = (pl.id, "exit")
+            for f in res.fills:
+                self._apply_fill(f)
+        if not reprice:
+            if self.p.exit != "hold":
+                pl.exit_deadline = self.clock.now() + self.p.H
+            if self.p.reprice_s > 0:
+                pl.next_reprice = self.clock.now() + self.p.reprice_s
+
+    async def _skip_reoffer(self, side: int, pts: int, gc: GameClock):
+        """exit_on_skip: a same-side tap that did not trade still means our side just scored, so re-offer
+        the held position at the NEW fair (the jump is coming)."""
+        async with self.lock:
+            hs, held = self.ledger.side_qty()
+            if hs != side or held < 1:
+                return
+            q = self.quote_at(self.clock.now())
+            mid = q.mid if q else None
+            if mid is None:
+                return
+            period = gc.period if gc.known() else self.p.fallback_period
+            secs = gc.seconds_left if gc.known() else self.p.fallback_clock_s
+            fh, _ = expected_price_after(mid, side == 1, pts, period, secs)
+            fair = fh if side == 1 else 1 - fh
+            for other in self.plays.values():
+                await self._cancel_rest(other, "superseded")
+                if other.exit_oid:
+                    await self._cancel_exit(other, "superseded")
+            pid = next(self._play_ids)
+            pl = Play(pid, f"skip{'HOME' if side == 1 else 'AWAY'}{pts}", side, self.clock.now(), 0.0, fair, fair,
+                      evaluated=True, skip=True)
+            self.plays[pid] = pl
+            self.log.write("skip_reoffer", self.clock.now(), play=pid, side=side, held=held, fair=round(fair, 4))
+            await self._post_exit(pl)
 
     async def _cancel_rest(self, pl: Play, why: str):
         if pl.rest_oid:
@@ -465,6 +516,7 @@ class Engine:
             rem = await self.broker.cancel(pl.exit_oid)
             self.log.write("exit_cancel", self.clock.now(), play=pl.id, order_id=pl.exit_oid, why=why, remaining=rem)
             pl.exit_oid = None
+            pl.next_reprice = None
 
     def _apply_fill(self, f: Fill):
         if self.ledger.apply(f):
@@ -483,8 +535,11 @@ class Engine:
                     pass
             if pl and f.kind == "exit":
                 pl.exit_filled += f.qty
-                if pl.exit_filled >= pl.qty - 1e-9:
-                    pl.exit_oid, pl.closed = None, True
+                pl.exit_cur_filled += f.qty
+                if pl.exit_oid and pl.exit_cur_filled >= pl.exit_qty - 1e-9:
+                    pl.exit_oid = None                 # current exit order fully done
+                if pl.exit_oid is None and pl.exit_filled + pl.undone >= pl.qty - 1e-9:
+                    pl.closed = True
             self.log.write("fill", self.clock.now(), **f.as_dict(), position=self.ledger.position,
                            pnl=round(self.ledger.pnl(self.mid_now()), 2))
 
@@ -492,7 +547,7 @@ class Engine:
     async def undo(self, seq=None) -> dict:
         """Reverse the most recent filled play (wrong tap): cancel its exit, IOC-reduce what is left."""
         async with self.lock:
-            live = [p for p in self.plays.values() if not p.closed or p.rest_oid]
+            live = [p for p in self.plays.values() if (not p.closed or p.rest_oid) and not p.skip]
             if not live:
                 return {"t": "undo", "ok": False, "reason": "nothing_to_undo"}
             pl = max(live, key=lambda p: p.id)
@@ -595,6 +650,12 @@ class Engine:
             if pl.rest_oid and pl.rest_deadline is not None and t >= pl.rest_deadline:
                 async with self.lock:
                     await self._cancel_rest(pl, "timeout")
+            if (pl.exit_oid and pl.next_reprice is not None and t >= pl.next_reprice and
+                    (pl.exit_deadline is None or t < pl.exit_deadline)):
+                pl.next_reprice = t + self.p.reprice_s
+                async with self.lock:
+                    if pl.exit_oid:
+                        await self._post_exit(pl, reprice=True)
             if pl.exit_deadline is not None and t >= pl.exit_deadline and not pl.closed:
                 pl.exit_deadline = None
                 async with self.lock:

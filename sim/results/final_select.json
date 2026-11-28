@@ -579,11 +579,220 @@
      "nop-lac-2026-11-27": 62.1
     }
    }
+  },
+  "ExitSel (r3)": {
+   "spec": "sim.variants.r3_exit:ExitSel",
+   "params": {
+    "chase": 0.4,
+    "min_edge": 0.01,
+    "rest_s": 6,
+    "rest_off": 0.01,
+    "rest_frac": 1,
+    "rest_min_over": 0.02,
+    "end_s": 24,
+    "undo_mode": "last",
+    "q4_cap": 6000,
+    "q4_usd": 3000,
+    "q4_exp": 8000,
+    "merge": true,
+    "exit_on_skip": true,
+    "reprice_s": 1,
+    "H": 60,
+    "ask_off": 0
+   },
+   "default": {
+    "ev_robust": 338.5,
+    "ev_train": 490.6,
+    "ev_valid": 338.5,
+    "robust": 215.0,
+    "p10": -27.3,
+    "realized_sd": 430.0,
+    "max_pos": 2639.0,
+    "entries": 13.6,
+    "fees": 88.3,
+    "placebos": {
+     "placebo_wrongteam": {
+      "realized": -1142.0,
+      "ev": -870.3
+     },
+     "placebo_late10": {
+      "realized": 230.2,
+      "ev": -100.6
+     },
+     "placebo_early30": {
+      "realized": 341.5,
+      "ev": -171.7
+     }
+    },
+    "placebos_ok": true,
+    "profiles": {
+     "perfect": 783.1,
+     "baseline": 671.5,
+     "congested": 733.0
+    },
+    "share_sensitivity": {
+     "0.25": 414.5,
+     "1.0": 1256.3
+    },
+    "ev_per_game": {
+     "lal-sas-2026-11-27": 945.3,
+     "mem-min-2026-11-27": 94.9,
+     "dal-phx-2026-11-27": 431.5,
+     "atl-bos-2026-11-27": 466.6,
+     "nop-lac-2026-11-27": 210.3
+    }
+   },
+   "strict": {
+    "ev_robust": 109.0,
+    "ev_train": 109.0,
+    "ev_valid": 116.0,
+    "robust": 106.6,
+    "p10": -34.1,
+    "realized_sd": 218.1,
+    "max_pos": 1687.0,
+    "entries": 7.2,
+    "fees": 56.7,
+    "placebos": {
+     "placebo_wrongteam": {
+      "realized": -1015.1,
+      "ev": -956.7
+     },
+     "placebo_late10": {
+      "realized": 35.2,
+      "ev": -111.1
+     },
+     "placebo_early30": {
+      "realized": 182.6,
+      "ev": -122.4
+     }
+    },
+    "placebos_ok": true,
+    "profiles": {
+     "perfect": 500.3,
+     "baseline": 384.1,
+     "congested": 266.1
+    },
+    "share_sensitivity": {
+     "0.25": 280.2,
+     "1.0": 788.8
+    },
+    "ev_per_game": {
+     "lal-sas-2026-11-27": 162.6,
+     "mem-min-2026-11-27": -21.7,
+     "dal-phx-2026-11-27": 186.2,
+     "atl-bos-2026-11-27": 162.9,
+     "nop-lac-2026-11-27": 69.0
+    }
+   }
+  },
+  "ExitSel no-Q4-sizing": {
+   "spec": "sim.variants.r3_exit:ExitSel",
+   "params": {
+    "chase": 0.4,
+    "min_edge": 0.01,
+    "rest_s": 6,
+    "rest_off": 0.01,
+    "rest_frac": 1,
+    "rest_min_over": 0.02,
+    "end_s": 24,
+    "undo_mode": "last",
+    "merge": true,
+    "exit_on_skip": true,
+    "reprice_s": 1,
+    "H": 60,
+    "ask_off": 0
+   },
+   "default": {
+    "ev_robust": 332.9,
+    "ev_train": 374.8,
+    "ev_valid": 332.9,
+    "robust": 249.0,
+    "p10": -25.0,
+    "realized_sd": 285.3,
+    "max_pos": 1813.0,
+    "entries": 13.5,
+    "fees": 76.3,
+    "placebos": {
+     "placebo_wrongteam": {
+      "realized": -646.6,
+      "ev": -551.1
+     },
+     "placebo_late10": {
+      "realized": 143.6,
+      "ev": -25.3
+     },
+     "placebo_early30": {
+      "realized": 256.5,
+      "ev": -156.4
+     }
+    },
+    "placebos_ok": true,
+    "profiles": {
+     "perfect": 645.3,
+     "baseline": 502.2,
+     "congested": 549.4
+    },
+    "share_sensitivity": {
+     "0.25": 377.0,
+     "1.0": 725.3
+    },
+    "ev_per_game": {
+     "lal-sas-2026-11-27": 793.4,
+     "mem-min-2026-11-27": 65.1,
+     "dal-phx-2026-11-27": 266.1,
+     "atl-bos-2026-11-27": 495.9,
+     "nop-lac-2026-11-27": 169.9
+    }
+   },
+   "strict": {
+    "ev_robust": 80.2,
+    "ev_train": 80.2,
+    "ev_valid": 116.0,
+    "robust": 106.6,
+    "p10": -34.1,
+    "realized_sd": 200.7,
+    "max_pos": 1505.0,
+    "entries": 7.2,
+    "fees": 50.4,
+    "placebos": {
+     "placebo_wrongteam": {
+      "realized": -681.6,
+      "ev": -610.2
+     },
+     "placebo_late10": {
+      "realized": 69.7,
+      "ev": -89.6
+     },
+     "placebo_early30": {
+      "realized": 171.4,
+      "ev": -96.4
+     }
+    },
+    "placebos_ok": true,
+    "profiles": {
+     "perfect": 440.2,
+     "baseline": 326.0,
+     "congested": 227.4
+    },
+    "share_sensitivity": {
+     "0.25": 218.8,
+     "1.0": 507.5
+    },
+    "ev_per_game": {
+     "lal-sas-2026-11-27": 80.4,
+     "mem-min-2026-11-27": -21.7,
+     "dal-phx-2026-11-27": 182.0,
+     "atl-bos-2026-11-27": 162.9,
+     "nop-lac-2026-11-27": 69.0
+    }
+   }
   }
  },
  "ranking": [
   "SelectRest full (r2 champ)",
+  "ExitSel (r3)",
   "R2Entry (r2)",
+  "ExitSel no-Q4-sizing",
   "RestEntry (r1)",
   "ExitR2 (r2)",
   "champion0 (maker_hold ref)"
