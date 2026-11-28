@@ -105,7 +105,7 @@
     $("#score").textContent = g.home != null ? `${g.away}-${g.home}` : "–";
     $("#scoreLbl").textContent = `score ${ac}-${hc}`;
     $("#pos").textContent = s.pos_qty ? `${Math.round(s.pos_qty)} ${s.pos_side === "home" ? hc : ac}` : "flat";
-    const p = $("#pnl"); p.textContent = `${money(s.pnl)} · fee ${money(s.fees)}`; p.className = "mid " + (s.pnl > 0 ? "pos" : s.pnl < 0 ? "neg" : "");
+    const p = $("#pnl"); p.textContent = money(s.pnl); $("#pnlLbl").textContent = `P&L marked · fee ${money(s.fees)}`; p.className = "mid " + (s.pnl > 0 ? "pos" : s.pnl < 0 ? "neg" : "");
     const r = s.rtt || {}, l = s.lat || {};
     $("#lat").textContent = `${r.med == null ? "–" : Math.round(r.med)}ms · ${l.tap_to_ack_ms == null ? "–" : Math.round(l.tap_to_ack_ms)}ms`;
     const rk = s.risk || {};
@@ -119,7 +119,8 @@
       if (!info) { h.textContent = ""; continue; }
       h.textContent = info.go ? `≤${fmtC(info.limit)}→${fmtC(info.fair)} ×${info.count}` : info.reason.replace(/_/g, " ");
     }
-    if ($("#capInput") && document.activeElement !== $("#capInput") && rk.phone_cap_usd != null) $("#capInput").value = rk.phone_cap_usd;
+    const cap = rk.phone_cap_usd != null ? rk.phone_cap_usd : rk.max_usd_per_play;
+    if ($("#capInput") && document.activeElement !== $("#capInput") && cap != null) $("#capInput").value = cap;
   }
 
   // ---------------------------------------------------------------- firing
@@ -133,11 +134,18 @@
     buzz(15);
     if (lastCue && tc - lastCue.t < 4000) { lastCue.react = Math.round(tc - lastCue.t); }
   }
+  let lastFill = null;          // {text, at}: a deduped double tap must not hide the fill it duplicated
   function onAck(a) {
     const react = lastCue && lastCue.react ? ` · reaction ${lastCue.react}ms` : "";
+    if (!a.go && a.reason === "double_tap" && lastFill && now() - lastFill.at < 3000) {
+      setLast(`${lastFill.text} · double tap ignored`, "ok");
+      return;
+    }
     if (a.go && a.filled > 0) {
       flash(C.ok); buzz([25, 30, 25]);
-      setLast(`${a.btn} FILLED ${a.filled} @ ${fmtC(a.vwap)}c (≤${fmtC(a.limit)}, fair ${fmtC(a.fair)}) ${Math.round(a.lat.tap_to_ack_ms)}ms${react}`, "ok");
+      const text = `${a.btn} FILLED ${a.filled} @ ${fmtC(a.vwap)}c (≤${fmtC(a.limit)}, fair ${fmtC(a.fair)}) ${Math.round(a.lat.tap_to_ack_ms)}ms${react}`;
+      lastFill = { text, at: now() };
+      setLast(text, "ok");
     } else if (a.go) {
       flash(C.warn); setLast(`${a.btn} sent, no fill ≤${fmtC(a.limit)}c ${a.error || ""}${react}`, "warn");
     } else {

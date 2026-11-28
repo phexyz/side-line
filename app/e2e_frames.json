@@ -1,0 +1,726 @@
+{
+ "results": [
+  {
+   "name": "HTTP rejects bad token",
+   "ok": true,
+   "detail": 401
+  },
+  {
+   "name": "token stripped from URL",
+   "ok": true,
+   "detail": "http://localhost:8765/"
+  },
+  {
+   "name": "viewport is iPhone 13",
+   "ok": true,
+   "detail": {
+    "width": 390,
+    "height": 664
+   }
+  },
+  {
+   "name": "selected LAL@SAS replay",
+   "ok": true,
+   "detail": {
+    "id": "lal-sas-2026-11-27",
+    "event_ticker": "KXNBAGAME-26NOV27LALSAS",
+    "home_ticker": "KXNBAGAME-26NOV27LALSAS-SAS",
+    "home_code": "SAS",
+    "away_code": "LAL",
+    "home_name": "San Antonio Spurs",
+    "away_name": "Los Angeles Lakers",
+    "title": "LAL @ SAS (replay)",
+    "replay_start": "Q4@7:10",
+    "replay_speed": 1
+   }
+  },
+  {
+   "name": "disarmed tap is skipped",
+   "ok": true,
+   "detail": "disarmed"
+  },
+  {
+   "name": "armed",
+   "ok": true
+  },
+  {
+   "name": "Grimes cue shown",
+   "ok": true,
+   "detail": {
+    "t": "cue",
+    "team": "away",
+    "points": 3,
+    "text": "Quentin Grimes makes 24-foot three point jumper (Luka Doncic assists)",
+    "score": "76-81",
+    "clock": "Q4 7:03"
+   }
+  },
+  {
+   "name": "AWAY3 went and filled",
+   "ok": true,
+   "detail": {
+    "t": "ack",
+    "seq": "d104-2",
+    "btn": "AWAY3",
+    "play": 2,
+    "go": true,
+    "reason": "go",
+    "limit": 0.17,
+    "fair": 0.2333,
+    "move": 0.0883,
+    "count": 2000,
+    "filled": 110,
+    "vwap": 0.15,
+    "edge_c": 5.34,
+    "error": null,
+    "ack_ms": 0.05,
+    "lat": {
+     "tap_to_recv_ms": 0.6,
+     "decide_ms": 0.12,
+     "ack_ms": 0.05,
+     "tap_to_ack_ms": 1.1
+    }
+   }
+  },
+  {
+   "name": "double tap deduped",
+   "ok": true,
+   "detail": "double_tap"
+  },
+  {
+   "name": "same-team other button deduped",
+   "ok": true,
+   "detail": "double_tap"
+  },
+  {
+   "name": "fill price <= limit",
+   "ok": true,
+   "detail": {
+    "vwap": 0.15,
+    "limit": 0.17
+   }
+  },
+  {
+   "name": "position is AWAY (home NO)",
+   "ok": true,
+   "detail": {
+    "pos": -110,
+    "side": "away"
+   }
+  },
+  {
+   "name": "resting exit posted",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "UNDO ok and flat",
+   "ok": true,
+   "detail": {
+    "undo": {
+     "t": "undo",
+     "ok": true,
+     "play": 2,
+     "qty": 110,
+     "vwap": 0.87,
+     "error": null
+    },
+    "pos": 0
+   }
+  },
+  {
+   "name": "exit cancelled by UNDO",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "Doncic cue shown",
+   "ok": true,
+   "detail": "Luka Doncic makes 13-foot fade away jump shot"
+  },
+  {
+   "name": "AWAY2 decision",
+   "ok": true,
+   "detail": {
+    "t": "ack",
+    "seq": "d104-6",
+    "btn": "AWAY2",
+    "play": 5,
+    "go": true,
+    "reason": "go",
+    "limit": 0.26,
+    "fair": 0.3082,
+    "move": 0.0732,
+    "count": 2000,
+    "filled": 1741,
+    "vwap": 0.2494,
+    "edge_c": 3.47,
+    "error": null,
+    "ack_ms": 0.06,
+    "lat": {
+     "tap_to_recv_ms": 0.8,
+     "decide_ms": 0.28,
+     "ack_ms": 0.06,
+     "tap_to_ack_ms": 1.5
+    }
+   }
+  },
+  {
+   "name": "exit no longer resting after H (maker_hold)",
+   "ok": true,
+   "detail": {
+    "open_exits": 0,
+    "pos": -64,
+    "pnl": 73.54
+   }
+  },
+  {
+   "name": "P&L shown in UI",
+   "ok": true,
+   "detail": "$74 · fee $31"
+  },
+  {
+   "name": "kill switch engaged",
+   "ok": true
+  },
+  {
+   "name": "tap while killed is blocked",
+   "ok": true,
+   "detail": "killed:phone"
+  },
+  {
+   "name": "cannot re-arm while killed",
+   "ok": true
+  },
+  {
+   "name": "FLATTEN leaves no position",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "kill reset",
+   "ok": true
+  },
+  {
+   "name": "summary endpoint",
+   "ok": true,
+   "detail": {
+    "pnl_marked": 70.67,
+    "presses": 6,
+    "filled": 2,
+    "latency": {
+     "tap_to_server": {
+      "n": 6,
+      "med": 0.6,
+      "p95": 2.7,
+      "max": 2.7
+     },
+     "order_ack": {
+      "n": 2,
+      "med": 0.1,
+      "p95": 0.1,
+      "max": 0.1
+     }
+    }
+   }
+  }
+ ],
+ "frames": [
+  {
+   "at": 1795896104761,
+   "dir": "in",
+   "m": {
+    "t": "hello",
+    "cid": "2294cb45",
+    "mode": "replay",
+    "risk": {
+     "max_usd_per_play": 1000,
+     "max_open_exposure_usd": 3000,
+     "max_daily_loss_usd": 1500,
+     "max_consecutive_losses": 3,
+     "loss_eval_s": 30,
+     "dedupe_s": 1,
+     "stale_s": 1.5,
+     "hb_timeout_s": 2,
+     "book_stale_s": 2,
+     "max_orders_per_s": 5
+    },
+    "params": {
+     "chase": 0.3,
+     "min_edge": 0.02,
+     "min_move": 0.04,
+     "trade_ft": false,
+     "mid_min": 0.05,
+     "mid_max": 0.95,
+     "pmin": 0.04,
+     "pmax": 0.96,
+     "cap_usd": 1000,
+     "inv_cap": 2000,
+     "exit": "maker_hold",
+     "target_frac": 1,
+     "H": 30,
+     "flatten_slip": 0.05,
+     "reaction_s": 0.25,
+     "fallback_period": 1,
+     "fallback_clock_s": 720
+    }
+   }
+  },
+  {
+   "at": 1795896104785,
+   "dir": "in",
+   "m": {
+    "t": "hello",
+    "cid": "53d23673",
+    "mode": "replay",
+    "risk": {
+     "max_usd_per_play": 1000,
+     "max_open_exposure_usd": 3000,
+     "max_daily_loss_usd": 1500,
+     "max_consecutive_losses": 3,
+     "loss_eval_s": 30,
+     "dedupe_s": 1,
+     "stale_s": 1.5,
+     "hb_timeout_s": 2,
+     "book_stale_s": 2,
+     "max_orders_per_s": 5
+    },
+    "params": {
+     "chase": 0.3,
+     "min_edge": 0.02,
+     "min_move": 0.04,
+     "trade_ft": false,
+     "mid_min": 0.05,
+     "mid_max": 0.95,
+     "pmin": 0.04,
+     "pmax": 0.96,
+     "cap_usd": 1000,
+     "inv_cap": 2000,
+     "exit": "maker_hold",
+     "target_frac": 1,
+     "H": 30,
+     "flatten_slip": 0.05,
+     "reaction_s": 0.25,
+     "fallback_period": 1,
+     "fallback_clock_s": 720
+    }
+   }
+  },
+  {
+   "at": 1795896104951,
+   "dir": "out",
+   "m": {
+    "t": "markets"
+   }
+  },
+  {
+   "at": 1795896104964,
+   "dir": "in",
+   "m": {
+    "t": "markets",
+    "markets": [
+     {
+      "id": "atl-bos-2026-11-27",
+      "title": "ATL @ BOS",
+      "kind": "replay"
+     },
+     {
+      "id": "dal-phx-2026-11-27",
+      "title": "DAL @ PHX",
+      "kind": "replay"
+     },
+     {
+      "id": "lal-sas-2026-11-27",
+      "title": "LAL @ SAS",
+      "kind": "replay"
+     },
+     {
+      "id": "mem-min-2026-11-27",
+      "title": "MEM @ MIN",
+      "kind": "replay"
+     },
+     {
+      "id": "nop-lac-2026-11-27",
+      "title": "NOP @ LAC",
+      "kind": "replay"
+     }
+    ]
+   }
+  },
+  {
+   "at": 1795896105133,
+   "dir": "out",
+   "m": {
+    "t": "select",
+    "id": "lal-sas-2026-11-27",
+    "start": "Q4@7:10",
+    "speed": 1
+   }
+  },
+  {
+   "at": 1795896105148,
+   "dir": "in",
+   "m": {
+    "t": "toast",
+    "level": "ok",
+    "msg": "selected LAL @ SAS (replay)"
+   }
+  },
+  {
+   "at": 1795896105219,
+   "dir": "out",
+   "m": {
+    "t": "fire",
+    "btn": "AWAY3",
+    "seq": "d104-1",
+    "tc": 1795896105196.7002
+   }
+  },
+  {
+   "at": 1795896105221,
+   "dir": "in",
+   "m": {
+    "t": "ack",
+    "seq": "d104-1",
+    "btn": "AWAY3",
+    "play": 1,
+    "go": false,
+    "reason": "disarmed",
+    "limit": null,
+    "fair": null,
+    "move": null,
+    "count": 0,
+    "filled": 0,
+    "vwap": null,
+    "edge_c": null,
+    "lat": {
+     "tap_to_recv_ms": 0.5,
+     "decide_ms": 0.1,
+     "ack_ms": null,
+     "tap_to_ack_ms": 0.8
+    }
+   }
+  },
+  {
+   "at": 1795896106365,
+   "dir": "out",
+   "m": {
+    "t": "arm"
+   }
+  },
+  {
+   "at": 1795896106380,
+   "dir": "in",
+   "m": {
+    "t": "toast",
+    "level": "ok",
+    "msg": "armed"
+   }
+  },
+  {
+   "at": 1795896125146,
+   "dir": "in",
+   "m": {
+    "t": "cue",
+    "team": "away",
+    "points": 3,
+    "text": "Quentin Grimes makes 24-foot three point jumper (Luka Doncic assists)",
+    "score": "76-81",
+    "clock": "Q4 7:03"
+   }
+  },
+  {
+   "at": 1795896125149,
+   "dir": "in",
+   "m": {
+    "t": "cue",
+    "team": "away",
+    "points": 3,
+    "text": "Quentin Grimes makes 24-foot three point jumper (Luka Doncic assists)",
+    "score": "76-81",
+    "clock": "Q4 7:03"
+   }
+  },
+  {
+   "at": 1795896125446,
+   "dir": "out",
+   "m": {
+    "t": "fire",
+    "btn": "AWAY3",
+    "seq": "d104-2",
+    "tc": 1795896125445.5
+   }
+  },
+  {
+   "at": 1795896125464,
+   "dir": "in",
+   "m": {
+    "t": "ack",
+    "seq": "d104-2",
+    "btn": "AWAY3",
+    "play": 2,
+    "go": true,
+    "reason": "go",
+    "limit": 0.17,
+    "fair": 0.2333,
+    "move": 0.0883,
+    "count": 2000,
+    "filled": 110,
+    "vwap": 0.15,
+    "edge_c": 5.34,
+    "error": null,
+    "ack_ms": 0.05,
+    "lat": {
+     "tap_to_recv_ms": 0.6,
+     "decide_ms": 0.12,
+     "ack_ms": 0.05,
+     "tap_to_ack_ms": 1.1
+    }
+   }
+  },
+  {
+   "at": 1795896125699,
+   "dir": "out",
+   "m": {
+    "t": "fire",
+    "btn": "AWAY3",
+    "seq": "d104-3",
+    "tc": 1795896125696.7002
+   }
+  },
+  {
+   "at": 1795896125712,
+   "dir": "in",
+   "m": {
+    "t": "ack",
+    "seq": "d104-3",
+    "btn": "AWAY3",
+    "play": 3,
+    "go": false,
+    "reason": "double_tap",
+    "limit": null,
+    "fair": null,
+    "move": null,
+    "count": 0,
+    "filled": 0,
+    "vwap": null,
+    "edge_c": null,
+    "lat": {
+     "tap_to_recv_ms": 0.6,
+     "decide_ms": 0.08,
+     "ack_ms": null,
+     "tap_to_ack_ms": 0.8
+    }
+   }
+  },
+  {
+   "at": 1795896125864,
+   "dir": "out",
+   "m": {
+    "t": "fire",
+    "btn": "AWAY2",
+    "seq": "d104-4",
+    "tc": 1795896125862.5
+   }
+  },
+  {
+   "at": 1795896125881,
+   "dir": "in",
+   "m": {
+    "t": "ack",
+    "seq": "d104-4",
+    "btn": "AWAY2",
+    "play": 4,
+    "go": false,
+    "reason": "double_tap",
+    "limit": null,
+    "fair": null,
+    "move": null,
+    "count": 0,
+    "filled": 0,
+    "vwap": null,
+    "edge_c": null,
+    "lat": {
+     "tap_to_recv_ms": 2.7,
+     "decide_ms": 0.07,
+     "ack_ms": null,
+     "tap_to_ack_ms": 2.9
+    }
+   }
+  },
+  {
+   "at": 1795896128614,
+   "dir": "out",
+   "m": {
+    "t": "undo",
+    "seq": "d104-u5"
+   }
+  },
+  {
+   "at": 1795896128628,
+   "dir": "in",
+   "m": {
+    "t": "undo",
+    "ok": true,
+    "play": 2,
+    "qty": 110,
+    "vwap": 0.87,
+    "error": null
+   }
+  },
+  {
+   "at": 1795896176170,
+   "dir": "in",
+   "m": {
+    "t": "cue",
+    "team": "away",
+    "points": 2,
+    "text": "Luka Doncic makes 13-foot fade away jump shot",
+    "score": "78-81",
+    "clock": "Q4 6:29"
+   }
+  },
+  {
+   "at": 1795896176170,
+   "dir": "in",
+   "m": {
+    "t": "cue",
+    "team": "away",
+    "points": 2,
+    "text": "Luka Doncic makes 13-foot fade away jump shot",
+    "score": "78-81",
+    "clock": "Q4 6:29"
+   }
+  },
+  {
+   "at": 1795896176478,
+   "dir": "out",
+   "m": {
+    "t": "fire",
+    "btn": "AWAY2",
+    "seq": "d104-6",
+    "tc": 1795896176477.1
+   }
+  },
+  {
+   "at": 1795896176494,
+   "dir": "in",
+   "m": {
+    "t": "ack",
+    "seq": "d104-6",
+    "btn": "AWAY2",
+    "play": 5,
+    "go": true,
+    "reason": "go",
+    "limit": 0.26,
+    "fair": 0.3082,
+    "move": 0.0732,
+    "count": 2000,
+    "filled": 1741,
+    "vwap": 0.2494,
+    "edge_c": 3.47,
+    "error": null,
+    "ack_ms": 0.06,
+    "lat": {
+     "tap_to_recv_ms": 0.8,
+     "decide_ms": 0.28,
+     "ack_ms": 0.06,
+     "tap_to_ack_ms": 1.5
+    }
+   }
+  },
+  {
+   "at": 1795896210266,
+   "dir": "out",
+   "m": {
+    "t": "kill",
+    "flatten": false
+   }
+  },
+  {
+   "at": 1795896210270,
+   "dir": "in",
+   "m": {
+    "t": "kill",
+    "ok": true,
+    "reason": "phone"
+   }
+  },
+  {
+   "at": 1795896210527,
+   "dir": "out",
+   "m": {
+    "t": "fire",
+    "btn": "HOME2",
+    "seq": "d104-7",
+    "tc": 1795896210526.4001
+   }
+  },
+  {
+   "at": 1795896210542,
+   "dir": "in",
+   "m": {
+    "t": "ack",
+    "seq": "d104-7",
+    "btn": "HOME2",
+    "play": 6,
+    "go": false,
+    "reason": "killed:phone",
+    "limit": null,
+    "fair": null,
+    "move": null,
+    "count": 0,
+    "filled": 0,
+    "vwap": null,
+    "edge_c": null,
+    "lat": {
+     "tap_to_recv_ms": 0.5,
+     "decide_ms": 0.09,
+     "ack_ms": null,
+     "tap_to_ack_ms": 0.8
+    }
+   }
+  },
+  {
+   "at": 1795896210596,
+   "dir": "out",
+   "m": {
+    "t": "arm"
+   }
+  },
+  {
+   "at": 1795896210609,
+   "dir": "in",
+   "m": {
+    "t": "toast",
+    "level": "bad",
+    "msg": "killed: phone (reset first)"
+   }
+  },
+  {
+   "at": 1795896211681,
+   "dir": "out",
+   "m": {
+    "t": "flatten"
+   }
+  },
+  {
+   "at": 1795896211682,
+   "dir": "in",
+   "m": {
+    "t": "flatten",
+    "ok": true,
+    "qty": 64,
+    "vwap": 0.7,
+    "error": null
+   }
+  },
+  {
+   "at": 1795896212762,
+   "dir": "out",
+   "m": {
+    "t": "reset_kill"
+   }
+  }
+ ]
+}
