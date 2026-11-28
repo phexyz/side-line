@@ -14,6 +14,8 @@ edge is concentrated (late, close games) while the rest keep the conservative ch
                  min_after / max_after   scorer margin after the basket in [min_after, max_after]
                  pts           list of point values the press must be in
                  min_jump / max_jump   model expected move (from the current mid) in this range
+                 pm_lag + max_premove  the scorer side's mid rose by <= max_premove * expected move over
+                               the last pm_lag s (the market has not repriced yet)
                overrides: any Params field (chase, jump_k, rest_min_over, rest_off, min_edge, ...).
   px_scale     names of thresholds (e.g. rest_min_over, min_move) multiplied by 4*a*(1-a), a = scorer-side
                ask: the edge / move needed scales with the fee and the remaining price range, so lopsided
@@ -22,6 +24,23 @@ edge is concentrated (late, close games) while the rest keep the conservative ch
   The overrides are applied only for the duration of the entry decision; exits, timers and undo
   handling use the base parameters.
 Only press fields, guarded quotes (t <= now) and our own orders/position are used.
+
+Best (round 3): relax the champion's resting-bid gate (rest_min_over 0.02 -> 0.01) only for FRESH Q4 taps,
+i.e. Q4/OT presses where the scorer side's mid has risen by <= 0.3 x the expected move over the last 5 s
+(the market has not repriced yet; on a real tap the fan is ~2.75 s ahead, so this almost always holds):
+  python -m sim.evaluate --strategy sim.variants.r3_select:SelectR3 --seeds 12 --params \
+   '{"chase":0.4,"min_edge":0.01,"rest_s":6,"rest_off":0.01,"rest_frac":1,"rest_min_over":0.02,
+     "end_s":24,"undo_mode":"last","q4_cap":6000,"q4_usd":3000,"q4_exp":8000,
+     "cls_over":[[{"pmin_period":4,"pm_lag":5,"max_premove":0.3},{"rest_min_over":0.01}]]}'
+  ev_train 469.9 / ev_valid 348.6 -> ev_robust 348.6 (champion 280.0); realized robust 708.2 (330.7),
+  p10 +170.3 (-473.9), realized_sd 548 (644); placebo EV wrongteam -1237 / late10 -51.4 / early30 -30.4.
+  Fresh seeds 12-59: 317.4 vs champion 253.2. Strict mode: 152.7 vs 146.1.
+  48-seed placebos: late10 -66.2 (champion -59.3), early30 -20.3 (champion -16.4; seeds 0-11 block +7.6).
+Why: in Q4 the post-score repricing is large and slow enough that a resting bid only 1c above the
+pre-tap ask still gets filled by stale sellers below fair (mostly lead-extending baskets on 0.8-0.9
+favourites, where the flat 2c gate blocked the bid). Without the freshness condition the same Q4
+relaxation gives 347.8 but late10 only -31.7 (-19 on 36 seeds): on late taps the market has already
+moved and the relaxed bid then harvests generic drift. The freshness condition keeps it timing-specific.
 """
 from __future__ import annotations
 
@@ -39,7 +58,7 @@ class Params(_SP):
     px_late_only: bool = False                     # ... only for late (Q4/OT) plays
 
 
-def _match(cond, press, move=None):
+def _match(cond, press, move=None, premove=None):
     per = press.period
     clock = parse_clock(press.clock)
     sm = press.home_score_before - press.away_score_before
@@ -63,10 +82,14 @@ def _match(cond, press, move=None):
         return False
     if "max_jump" in cond and (move is None or move > cond["max_jump"]):
         return False
+    if "max_premove" in cond and (premove is None or move is None or premove > cond["max_premove"] * move):
+        return False
     return True
 
 
-class SelectR3(SelectRest):
+class ClassOverMixin:
+    """Per-play-class parameter overrides around the entry decision (needs self.p, self.base, self._late)."""
+
     def on_press(self, now, press, bx, lat):
         p = self.p
         if press.action != "score" or not (p.cls_over or p.px_scale):
@@ -77,9 +100,16 @@ class SelectR3(SelectRest):
             _, j = expected_price_after(q["mid"], press.team == "home", press.points, press.period,
                                         parse_clock(press.clock))
             move = abs(j)
+        premove = None
+        lags = [c["pm_lag"] for c, _ in p.cls_over if "pm_lag" in c]
+        if lags and q["mid"] is not None:
+            q0 = bx.quote(now - lags[0])
+            if q0["mid"] is not None:
+                premove = q["mid"] - q0["mid"]
+                premove = premove if press.team == "home" else -premove
         ov = {}
         for cond, o in p.cls_over:
-            if _match(cond, press, move):
+            if _match(cond, press, move, premove):
                 ov.update(o)
         if p.px_scale and (not p.px_late_only or self._late(press)):
             _, a = bx.side_quote(now, 1 if press.team == "home" else -1)
@@ -102,3 +132,7 @@ class SelectR3(SelectRest):
                 setattr(p, k, v)
             for k, v in saved_b.items():
                 setattr(self.base, k, v)
+
+
+class SelectR3(ClassOverMixin, SelectRest):
+    pass

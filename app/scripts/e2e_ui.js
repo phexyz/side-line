@@ -109,7 +109,7 @@ const check = (name, ok, detail) => { results.push({ name, ok: !!ok, detail }); 
   check('AWAY2 decision', a2 && a2.m.go, a2 && a2.m);
   await sleep(1500);
   await shot('06_away2_filled');
-  await sleep(31500);                                  // past H = 30 s
+  await sleep(1000 * (Number(process.env.EXIT_H || 60) + 1.5));   // past the exit window H (default 60 s)
   const stExit = frames.lastState;
   check('exit no longer resting after H (maker_hold)', stExit.open_exits === 0, { open_exits: stExit.open_exits, pos: stExit.position, pnl: stExit.pnl });
   check('P&L shown in UI', /\$/.test(await page.textContent('#pnl')), await page.textContent('#pnl'));

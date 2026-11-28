@@ -185,3 +185,18 @@ the local tap → ack was 1–3 ms. The server adds well under 1 ms, which is ne
    of the correction.
 7. **Legal/ToS risk is unchanged** (see README): NBA/arena ticket terms, and Kalshi's rule against trading
    on material non-public information.
+
+## Post-port re-verification (simulator champion: resting entry bid, dead-game filter, merged exits)
+
+- `python -m pytest app/tests`: **63 passed**. New tests are in `app/tests/test_champion.py`: the resting
+  bid's gate, lifecycle and inventory accounting, the dead-game filter, late sizing, merged exit
+  price/size/re-pricing, and UNDO ignoring re-offer pseudo-plays.
+- Playwright phone end-to-end (`app/scripts/e2e_ui.js`; the exit-window wait now follows H = 60 s):
+  **25/25 passed**.
+  - Grimes three: IOC 110 @ 0.15 plus a resting bid for 1,890 @ 0.17.
+  - UNDO reversed all 293 contracts that play bought (IOC + resting fills) and left the book flat.
+  - Doncic two: 1,741 filled plus a 259-contract resting bid.
+  - Merged exit cleared after the window.
+- `python -m app.server.rehearse` (perfect tapper, strict matching, 5 games):
+  - EV **$362/game** at 0.3 s reaction, $441 at 0.4 s, $231 at 0.8 s.
+  - Wrong-team placebo: −$1,476.
