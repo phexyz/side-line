@@ -131,12 +131,13 @@ def dead_game(team: str, pts: int, clock: GameClock, p: StrategyParams) -> bool:
 
 
 def decide(btn: str, quote_pre: Quote | None, clock: GameClock, position: float, budget_usd: float,
-           p: StrategyParams) -> Decision:
+           p: StrategyParams, mid_lag: float | None = None) -> Decision:
     """Pure entry decision for one button press.
 
     budget_usd: dollars the risk manager allows for this play (already min of per-play cap,
     phone cap and exposure room, and already scaled by late_mult for late plays).
     position: signed home-YES contracts INCLUDING our own pending resting bids (inventory cap).
+    mid_lag: home mid fresh_lag_s before quote_pre (freshness test for late taps); None = unknown.
     """
     if btn not in BUTTONS:
         return Decision(False, "bad_button", btn)
@@ -198,7 +199,12 @@ def decide(btn: str, quote_pre: Quote | None, clock: GameClock, position: float,
     if p.rest_s > 0:
         rp = round(lim - p.rest_off, 2)
         d.rest_price = rp
-        d.rest_ok = lim >= ask + p.rest_min_over - 1e-9 and rp >= max(PMIN, p.pmin) - 1e-9
+        gate = p.rest_min_over
+        if d.late and mid_lag is not None:
+            premove = (mid - mid_lag) * (1 if side == 1 else -1)     # how far the scorer side already moved
+            if premove <= p.fresh_max_premove * move + 1e-9:          # market hasn't repriced yet: fresh tap
+                gate = p.late_rest_min_over
+        d.rest_ok = lim >= ask + gate - 1e-9 and rp >= max(PMIN, p.pmin) - 1e-9
     return d
 
 

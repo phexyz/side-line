@@ -64,6 +64,11 @@ class StrategyParams:
                                   # scorer still behind (the fair-value model ignores the score; 0 = off)
     late_mult: float = 1.0        # size multiplier (per-tap $, inventory cap, exposure) in period >= late_period
     late_period: int = 4
+    # --- round-3 SelectR3: for FRESH late taps (market moved <= fresh_max_premove x expected jump over the last
+    # fresh_lag_s seconds) relax the resting-bid gate to late_rest_min_over (verified: +$69/game EV, placebos < 0)
+    late_rest_min_over: float = 0.01
+    fresh_lag_s: float = 5.0
+    fresh_max_premove: float = 0.3
 
 
 @dataclass

@@ -1,5 +1,5 @@
 {
-  "_source": "Simulator champion (sim/variants/r2_select.py SelectRest, verified in sim/variants/VERIFY_NOTES.md): IOC at limit then a gated resting bid for the unspent budget, dead-game filter, undo reverses only the last play, merged maker exit for the whole position at max(fair, ask), repriced every 1 s for 60 s, re-offered on same-side taps (round-3 ExitSel), then hold. late_mult is 1.0 here (pilot); the champion used 3.0 in Q4/OT (strategy_params.champion.json). Raise sizes per docs/DEPLOYMENT_PLAN.md.",
+  "_source": "Simulator champion (sim/variants/r2_select.py SelectRest, verified in sim/variants/VERIFY_NOTES.md): IOC at limit then a gated resting bid for the unspent budget, dead-game filter, undo reverses only the last play, merged maker exit for the whole position at max(fair, ask), repriced every 1 s for 60 s, re-offered on same-side taps (round-3 ExitSel), fresh-late-tap resting gate 1c (round-3 SelectR3, verified), then hold. late_mult is 1.0 here (pilot); the champion used 3.0 in Q4/OT (strategy_params.champion.json). Raise sizes per docs/DEPLOYMENT_PLAN.md.",
   "strategy": {
     "chase": 0.4,
     "min_edge": 0.01,
@@ -29,7 +29,10 @@
     "exit_off": 0.0,
     "ask_off": 0.0,
     "reprice_s": 1.0,
-    "exit_on_skip": true
+    "exit_on_skip": true,
+    "late_rest_min_over": 0.01,
+    "fresh_lag_s": 5.0,
+    "fresh_max_premove": 0.3
   },
   "risk": {
     "max_usd_per_play": 1000.0,

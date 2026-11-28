@@ -580,8 +580,239 @@
     }
    }
   },
-  "ExitSel (r3)": {
-   "spec": "sim.variants.r3_exit:ExitSel",
+  "FINAL pilot (deployed)": {
+   "spec": "sim.variants.final:FinalStrategy",
+   "params": {
+    "chase": 0.4,
+    "min_edge": 0.01,
+    "rest_s": 6,
+    "rest_off": 0.01,
+    "rest_frac": 1,
+    "rest_min_over": 0.02,
+    "end_s": 24,
+    "undo_mode": "last",
+    "merge": true,
+    "exit_on_skip": true,
+    "reprice_s": 1,
+    "H": 60,
+    "ask_off": 0,
+    "cls_over": [
+     [
+      {
+       "pmin_period": 4,
+       "pm_lag": 5,
+       "max_premove": 0.3
+      },
+      {
+       "rest_min_over": 0.01
+      }
+     ]
+    ]
+   },
+   "default": {
+    "ev_robust": 393.2,
+    "ev_train": 409.3,
+    "ev_valid": 393.2,
+    "robust": 380.1,
+    "p10": 240.1,
+    "realized_sd": 227.1,
+    "max_pos": 1988.0,
+    "entries": 13.5,
+    "fees": 83.5,
+    "placebos": {
+     "placebo_wrongteam": {
+      "realized": -718.8,
+      "ev": -772.7
+     },
+     "placebo_late10": {
+      "realized": 152.6,
+      "ev": -34.7
+     },
+     "placebo_early30": {
+      "realized": 308.7,
+      "ev": -136.5
+     }
+    },
+    "placebos_ok": true,
+    "profiles": {
+     "perfect": 765.0,
+     "baseline": 561.6,
+     "congested": 595.5
+    },
+    "share_sensitivity": {
+     "0.25": 444.2,
+     "1.0": 811.9
+    },
+    "ev_per_game": {
+     "lal-sas-2026-11-27": 902.8,
+     "mem-min-2026-11-27": 49.5,
+     "dal-phx-2026-11-27": 275.6,
+     "atl-bos-2026-11-27": 492.9,
+     "nop-lac-2026-11-27": 293.6
+    }
+   },
+   "strict": {
+    "ev_robust": 87.8,
+    "ev_train": 87.8,
+    "ev_valid": 118.0,
+    "robust": 158.6,
+    "p10": 44.4,
+    "realized_sd": 165.4,
+    "max_pos": 1493.0,
+    "entries": 7.2,
+    "fees": 52.5,
+    "placebos": {
+     "placebo_wrongteam": {
+      "realized": -927.3,
+      "ev": -779.3
+     },
+     "placebo_late10": {
+      "realized": 94.9,
+      "ev": -77.0
+     },
+     "placebo_early30": {
+      "realized": 215.6,
+      "ev": -76.7
+     }
+    },
+    "placebos_ok": true,
+    "profiles": {
+     "perfect": 481.7,
+     "baseline": 358.1,
+     "congested": 264.8
+    },
+    "share_sensitivity": {
+     "0.25": 246.1,
+     "1.0": 578.8
+    },
+    "ev_per_game": {
+     "lal-sas-2026-11-27": 104.2,
+     "mem-min-2026-11-27": -22.8,
+     "dal-phx-2026-11-27": 182.0,
+     "atl-bos-2026-11-27": 170.3,
+     "nop-lac-2026-11-27": 65.8
+    }
+   }
+  },
+  "FINAL champion (3x Q4)": {
+   "spec": "sim.variants.final:FinalStrategy",
+   "params": {
+    "chase": 0.4,
+    "min_edge": 0.01,
+    "rest_s": 6,
+    "rest_off": 0.01,
+    "rest_frac": 1,
+    "rest_min_over": 0.02,
+    "end_s": 24,
+    "undo_mode": "last",
+    "merge": true,
+    "exit_on_skip": true,
+    "reprice_s": 1,
+    "H": 60,
+    "ask_off": 0,
+    "cls_over": [
+     [
+      {
+       "pmin_period": 4,
+       "pm_lag": 5,
+       "max_premove": 0.3
+      },
+      {
+       "rest_min_over": 0.01
+      }
+     ]
+    ],
+    "q4_cap": 6000,
+    "q4_usd": 3000,
+    "q4_exp": 8000
+   },
+   "default": {
+    "ev_robust": 431.2,
+    "ev_train": 541.0,
+    "ev_valid": 431.2,
+    "robust": 414.3,
+    "p10": 16.8,
+    "realized_sd": 450.3,
+    "max_pos": 3036.0,
+    "entries": 13.6,
+    "fees": 97.2,
+    "placebos": {
+     "placebo_wrongteam": {
+      "realized": -1286.6,
+      "ev": -1214.2
+     },
+     "placebo_late10": {
+      "realized": 286.6,
+      "ev": -102.7
+     },
+     "placebo_early30": {
+      "realized": 404.3,
+      "ev": -153.8
+     }
+    },
+    "placebos_ok": true,
+    "profiles": {
+     "perfect": 974.4,
+     "baseline": 799.9,
+     "congested": 830.9
+    },
+    "share_sensitivity": {
+     "0.25": 477.4,
+     "1.0": 1487.5
+    },
+    "ev_per_game": {
+     "lal-sas-2026-11-27": 1103.6,
+     "mem-min-2026-11-27": 78.3,
+     "dal-phx-2026-11-27": 441.0,
+     "atl-bos-2026-11-27": 463.5,
+     "nop-lac-2026-11-27": 398.9
+    }
+   },
+   "strict": {
+    "ev_robust": 113.4,
+    "ev_train": 113.4,
+    "ev_valid": 118.0,
+    "robust": 158.6,
+    "p10": 44.4,
+    "realized_sd": 194.9,
+    "max_pos": 1714.0,
+    "entries": 7.2,
+    "fees": 58.8,
+    "placebos": {
+     "placebo_wrongteam": {
+      "realized": -1505.4,
+      "ev": -1235.1
+     },
+     "placebo_late10": {
+      "realized": 93.9,
+      "ev": -121.4
+     },
+     "placebo_early30": {
+      "realized": 232.7,
+      "ev": -117.8
+     }
+    },
+    "placebos_ok": true,
+    "profiles": {
+     "perfect": 547.0,
+     "baseline": 439.1,
+     "congested": 335.6
+    },
+    "share_sensitivity": {
+     "0.25": 309.6,
+     "1.0": 878.3
+    },
+    "ev_per_game": {
+     "lal-sas-2026-11-27": 175.6,
+     "mem-min-2026-11-27": -21.6,
+     "dal-phx-2026-11-27": 186.2,
+     "atl-bos-2026-11-27": 170.3,
+     "nop-lac-2026-11-27": 65.8
+    }
+   }
+  },
+  "SelectR3 (loop champion)": {
+   "spec": "sim.variants.r3_select:SelectR3",
    "params": {
     "chase": 0.4,
     "min_edge": 0.01,
@@ -594,205 +825,111 @@
     "q4_cap": 6000,
     "q4_usd": 3000,
     "q4_exp": 8000,
-    "merge": true,
-    "exit_on_skip": true,
-    "reprice_s": 1,
-    "H": 60,
-    "ask_off": 0
+    "cls_over": [
+     [
+      {
+       "pmin_period": 4,
+       "pm_lag": 5,
+       "max_premove": 0.3
+      },
+      {
+       "rest_min_over": 0.01
+      }
+     ]
+    ]
    },
    "default": {
-    "ev_robust": 338.5,
-    "ev_train": 490.6,
-    "ev_valid": 338.5,
-    "robust": 215.0,
-    "p10": -27.3,
-    "realized_sd": 430.0,
-    "max_pos": 2639.0,
+    "ev_robust": 348.6,
+    "ev_train": 469.9,
+    "ev_valid": 348.6,
+    "robust": 708.2,
+    "p10": 170.3,
+    "realized_sd": 547.6,
+    "max_pos": 3306.0,
     "entries": 13.6,
-    "fees": 88.3,
+    "fees": 85.5,
     "placebos": {
      "placebo_wrongteam": {
-      "realized": -1142.0,
-      "ev": -870.3
+      "realized": -1328.8,
+      "ev": -1236.6
      },
      "placebo_late10": {
-      "realized": 230.2,
-      "ev": -100.6
+      "realized": 558.0,
+      "ev": -51.4
      },
      "placebo_early30": {
-      "realized": 341.5,
-      "ev": -171.7
+      "realized": 837.4,
+      "ev": -30.4
      }
     },
     "placebos_ok": true,
     "profiles": {
-     "perfect": 783.1,
-     "baseline": 671.5,
-     "congested": 733.0
+     "perfect": 1260.6,
+     "baseline": 925.1,
+     "congested": 1202.3
     },
     "share_sensitivity": {
-     "0.25": 414.5,
-     "1.0": 1256.3
+     "0.25": 672.4,
+     "1.0": 1791.1
     },
     "ev_per_game": {
-     "lal-sas-2026-11-27": 945.3,
-     "mem-min-2026-11-27": 94.9,
-     "dal-phx-2026-11-27": 431.5,
-     "atl-bos-2026-11-27": 466.6,
-     "nop-lac-2026-11-27": 210.3
+     "lal-sas-2026-11-27": 882.2,
+     "mem-min-2026-11-27": 140.5,
+     "dal-phx-2026-11-27": 387.2,
+     "atl-bos-2026-11-27": 382.5,
+     "nop-lac-2026-11-27": 314.8
     }
    },
    "strict": {
-    "ev_robust": 109.0,
-    "ev_train": 109.0,
-    "ev_valid": 116.0,
-    "robust": 106.6,
-    "p10": -34.1,
-    "realized_sd": 218.1,
-    "max_pos": 1687.0,
+    "ev_robust": 152.7,
+    "ev_train": 172.0,
+    "ev_valid": 152.7,
+    "robust": 556.6,
+    "p10": -98.9,
+    "realized_sd": 540.6,
+    "max_pos": 1815.0,
     "entries": 7.2,
-    "fees": 56.7,
+    "fees": 51.4,
     "placebos": {
      "placebo_wrongteam": {
-      "realized": -1015.1,
-      "ev": -956.7
+      "realized": -1377.0,
+      "ev": -1270.6
      },
      "placebo_late10": {
-      "realized": 35.2,
-      "ev": -111.1
+      "realized": 267.4,
+      "ev": -92.2
      },
      "placebo_early30": {
-      "realized": 182.6,
-      "ev": -122.4
+      "realized": 450.4,
+      "ev": -55.2
      }
     },
     "placebos_ok": true,
     "profiles": {
-     "perfect": 500.3,
-     "baseline": 384.1,
-     "congested": 266.1
+     "perfect": 561.9,
+     "baseline": 313.7,
+     "congested": 618.5
     },
     "share_sensitivity": {
-     "0.25": 280.2,
-     "1.0": 788.8
+     "0.25": 232.3,
+     "1.0": 1253.5
     },
     "ev_per_game": {
-     "lal-sas-2026-11-27": 162.6,
-     "mem-min-2026-11-27": -21.7,
-     "dal-phx-2026-11-27": 186.2,
-     "atl-bos-2026-11-27": 162.9,
-     "nop-lac-2026-11-27": 69.0
-    }
-   }
-  },
-  "ExitSel no-Q4-sizing": {
-   "spec": "sim.variants.r3_exit:ExitSel",
-   "params": {
-    "chase": 0.4,
-    "min_edge": 0.01,
-    "rest_s": 6,
-    "rest_off": 0.01,
-    "rest_frac": 1,
-    "rest_min_over": 0.02,
-    "end_s": 24,
-    "undo_mode": "last",
-    "merge": true,
-    "exit_on_skip": true,
-    "reprice_s": 1,
-    "H": 60,
-    "ask_off": 0
-   },
-   "default": {
-    "ev_robust": 332.9,
-    "ev_train": 374.8,
-    "ev_valid": 332.9,
-    "robust": 249.0,
-    "p10": -25.0,
-    "realized_sd": 285.3,
-    "max_pos": 1813.0,
-    "entries": 13.5,
-    "fees": 76.3,
-    "placebos": {
-     "placebo_wrongteam": {
-      "realized": -646.6,
-      "ev": -551.1
-     },
-     "placebo_late10": {
-      "realized": 143.6,
-      "ev": -25.3
-     },
-     "placebo_early30": {
-      "realized": 256.5,
-      "ev": -156.4
-     }
-    },
-    "placebos_ok": true,
-    "profiles": {
-     "perfect": 645.3,
-     "baseline": 502.2,
-     "congested": 549.4
-    },
-    "share_sensitivity": {
-     "0.25": 377.0,
-     "1.0": 725.3
-    },
-    "ev_per_game": {
-     "lal-sas-2026-11-27": 793.4,
-     "mem-min-2026-11-27": 65.1,
-     "dal-phx-2026-11-27": 266.1,
-     "atl-bos-2026-11-27": 495.9,
-     "nop-lac-2026-11-27": 169.9
-    }
-   },
-   "strict": {
-    "ev_robust": 80.2,
-    "ev_train": 80.2,
-    "ev_valid": 116.0,
-    "robust": 106.6,
-    "p10": -34.1,
-    "realized_sd": 200.7,
-    "max_pos": 1505.0,
-    "entries": 7.2,
-    "fees": 50.4,
-    "placebos": {
-     "placebo_wrongteam": {
-      "realized": -681.6,
-      "ev": -610.2
-     },
-     "placebo_late10": {
-      "realized": 69.7,
-      "ev": -89.6
-     },
-     "placebo_early30": {
-      "realized": 171.4,
-      "ev": -96.4
-     }
-    },
-    "placebos_ok": true,
-    "profiles": {
-     "perfect": 440.2,
-     "baseline": 326.0,
-     "congested": 227.4
-    },
-    "share_sensitivity": {
-     "0.25": 218.8,
-     "1.0": 507.5
-    },
-    "ev_per_game": {
-     "lal-sas-2026-11-27": 80.4,
-     "mem-min-2026-11-27": -21.7,
-     "dal-phx-2026-11-27": 182.0,
-     "atl-bos-2026-11-27": 162.9,
-     "nop-lac-2026-11-27": 69.0
+     "lal-sas-2026-11-27": 330.2,
+     "mem-min-2026-11-27": 21.8,
+     "dal-phx-2026-11-27": 163.9,
+     "atl-bos-2026-11-27": 226.6,
+     "nop-lac-2026-11-27": 78.8
     }
    }
   }
  },
  "ranking": [
+  "SelectR3 (loop champion)",
   "SelectRest full (r2 champ)",
-  "ExitSel (r3)",
+  "FINAL champion (3x Q4)",
+  "FINAL pilot (deployed)",
   "R2Entry (r2)",
-  "ExitSel no-Q4-sizing",
   "RestEntry (r1)",
   "ExitR2 (r2)",
   "champion0 (maker_hold ref)"

@@ -44,3 +44,29 @@ Code review: the variant uses only press fields (score before, period, clock, te
 It uses no play ids, no ground truth, no game constants and no future reads. Resting prices are unchanged from the champion
 (limit - 0.01). The end_s=24 and Q4 knobs are generic.
 Verdict: VERIFIED (+63.7 ev_robust, placebos negative on harness seeds), with the caveats above. Watch late10/early30 on new games.
+
+# Verification: sim.variants.r3_select:SelectR3
+params = champion + "cls_over":[[{"pmin_period":4,"pm_lag":5,"max_premove":0.3},{"rest_min_over":0.01}]]
+Run against the working-tree r3_select.py (md5 9909df5f...; the bc00933 copy is a WIP version).
+
+Full run, --seeds 12, against champion r2_select SelectRest. Both reproduce the claimed numbers exactly.
+- ev_train 469.9 / ev_valid 348.6 -> ev_robust 348.6 vs 280.0 (+68.6). Realized robust 708.2 vs 330.7.
+  p10 +170.3 vs -473.9. realized_sd 548 vs 644. max_pos 3306 vs 2840.
+- Harness placebo EVs: wrongteam -1236.6, late10 -51.4, early30 -30.4 (all < 0). Champion: -898 / -53.8 / -55.7.
+- Profiles (realized, seeds 0-2): perfect 1261, congested 1202, baseline 925. The champion has the same baseline<congested inversion.
+- Share sensitivity: 0.25 gives 672, 1.0 gives 1791.
+Independent checks (scratch script calling sim.runner.evaluate):
+- Fresh seeds 12-23: ev 440.2/304.9 -> robust 304.9 vs champion 411.5/232.0 -> 232.0 (+72.9).
+- Placebo EV on seeds 3-26 (24 seeds), candidate vs champion: late10 -63.4 vs -58.9, early30 -8.1 vs -9.4,
+  wrongteam -1409 vs -1012. All negative. early30 stays close to zero, as it does for the champion.
+- Profiles on seeds 3-14, EV (realized): perfect 435.6 (1267) > baseline 385.1 (1122) > congested 295.7 (983).
+  The ordering is correct here.
+Code review: the mixin reads press fields (period, clock, score before, team, points), bx.quote(now), bx.quote(now - pm_lag)
+and the model's expected move. All of these are available live. It does not read the future, ground truth, play ids or game constants.
+The override is limited to the entry call. p and base are restored in a finally block. rest_min_over is read only in the entry gate,
+so exits and timers are unchanged. The resting price is still floor(limit - 0.01) <= fair - fee - min_edge - 0.01, so no
+absurd prices. The mid-30s mark is not touched, and it adds no market_sell use.
+Caveats: realized gains are inflated by end-of-game marks on held late-favourite positions. The gain is concentrated in nop-lac EV
+(177 -> 315). Strict mode adds little (152.7 vs 146.1, per claim; not re-run), so most of the gain depends on the default
+resting-fill rule (a lot is consumed at a trade-at-price by queue share). early30 placebo is about zero on 24 seeds.
+Verdict: VERIFIED (+68.6 ev_robust at 12 seeds, +72.9 on fresh seeds 12-23, placebos negative, profiles not badly inverted).

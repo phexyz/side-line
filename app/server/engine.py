@@ -344,8 +344,9 @@ class Engine:
             btn=btn, now_wall=recv_wall, tap_age_s=tap_age, hb_age_s=self.hb_age() if self.clients else None,
             book_age_s=self.book_age(), pnl=self.ledger.pnl(mid), exposure_usd=self.ledger.exposure_usd(mid),
             adds_exposure=not reduces, size_mult=mult)
-        dec = decide(btn, q_pre, gc, pos, budget, self.p) if ok else Decision(False, reason, btn, side=side,
-                                                                           points=BUTTONS[btn][1])
+        q_lag = self.quote_at(pre_t - self.p.fresh_lag_s) if ok else None
+        dec = decide(btn, q_pre, gc, pos, budget, self.p, q_lag.mid if q_lag else None) if ok else \
+            Decision(False, reason, btn, side=side, points=BUTTONS[btn][1])
         t_decided = time.time()
         play_id = next(self._play_ids)
         ack = {"t": "ack", "seq": seq, "btn": btn, "play": play_id, "go": dec.go, "reason": dec.reason,

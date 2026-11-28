@@ -29,7 +29,10 @@
     "exit_off": 0.0,
     "ask_off": 0.0,
     "reprice_s": 1.0,
-    "exit_on_skip": true
+    "exit_on_skip": true,
+    "late_rest_min_over": 0.01,
+    "fresh_lag_s": 5.0,
+    "fresh_max_premove": 0.3
   },
   "risk": {
     "max_usd_per_play": 1000.0,

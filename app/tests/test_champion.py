@@ -146,3 +146,22 @@ def test_undo_ignores_reoffer_pseudo_plays(tmp_path):
             assert r.get("play") == real[-1].id                     # undo targets the real tap
         e.log.close()
     run(go())
+
+
+def test_fresh_late_tap_relaxes_rest_gate():
+    p = StrategyParams()
+    q = Quote(0.0, 0.54, 0.55, 0.55)
+    # find a late play whose limit sits between ask+1c and ask+2c so only the relaxed gate posts the bid
+    for secs in range(700, 0, -20):
+        d_unknown = decide("HOME2", q, clock(4, float(secs)), 0.0, 1000.0, p, mid_lag=None)
+        if d_unknown.go and d_unknown.ask_pre + 0.01 - 1e-9 <= d_unknown.limit < d_unknown.ask_pre + 0.02 - 1e-9:
+            break
+    else:
+        return                                     # model never lands in the band for this quote
+    assert not d_unknown.rest_ok                               # unknown freshness: base 2c gate
+    fresh = decide("HOME2", q, clock(4, float(secs)), 0.0, 1000.0, p, mid_lag=0.545)   # no pre-move
+    assert fresh.rest_ok                                       # fresh late tap: 1c gate
+    stale = decide("HOME2", q, clock(4, float(secs)), 0.0, 1000.0, p, mid_lag=0.40)    # already repriced
+    assert not stale.rest_ok
+    early = decide("HOME2", q, clock(2, float(secs)), 0.0, 1000.0, p, mid_lag=0.545)
+    assert not early.late
