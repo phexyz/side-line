@@ -29,7 +29,12 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from backtest.engine import Game, load_game, taker_fee, maker_fee
+from backtest.engine import Game, load_game, ceil_cent
+
+
+def _fee(rate, contracts_prices):
+    raw = sum(rate * c * p * (1 - p) for c, p in contracts_prices)
+    return ceil_cent(raw) if raw > 0 else 0.0
 
 _ids = itertools.count(1)
 
@@ -65,7 +70,8 @@ class RestingOrder:
 
 class Exchange:
     def __init__(self, game: Game | str, share: float = 0.5, ioc_window: float = 3.0,
-                 queue: float = 0.5, seed: int = 0, strict: bool = False):
+                 queue: float = 0.5, seed: int = 0, strict: bool = False,
+                 taker_rate: float = 0.07, maker_rate: float = 0.0175):
         """strict=True (conservative, from the backtest review):
           * IOC: a later fill at price p only counts as liquidity resting at our arrival if no taker in the
             same direction paid MORE than p before it inside the window (otherwise that ask at p was
@@ -73,6 +79,7 @@ class Exchange:
           * resting orders: only trade-through prints fill us, and only `queue` of them (others' bids/asks
             at our price or better are ahead of us)."""
         self.strict = strict
+        self.taker_rate, self.maker_rate = taker_rate, maker_rate     # Kalshi KXNBAGAME by default
         self.g = load_game(game) if isinstance(game, str) else game
         self.T, self.P, self.Q, self.D = self.g.T, self.g.P, self.g.Q, self.g.D
         self.share, self.ioc_window, self.queue = share, ioc_window, queue
@@ -154,7 +161,7 @@ class Exchange:
             want -= take
             cost += take * BP[j]
             got.append((take, float(BP[j])))
-        fee = taker_fee(got)
+        fee = _fee(self.taker_rate, got)
         out = []
         for k, (q, p) in enumerate(got):
             f = Fill(t, side, action, p, q, "taker", fee if k == 0 else 0.0, oid)
@@ -187,7 +194,7 @@ class Exchange:
         px = ref - spread - impact_per_k * (qty * ref / 1000.0)
         px = max(0.01, math.floor(round(px * 100, 6)) / 100)
         oid = next(_ids)
-        f = Fill(t, side, "sell", px, float(qty), "taker", taker_fee([(qty, px)]), oid)
+        f = Fill(t, side, "sell", px, float(qty), "taker", _fee(self.taker_rate, [(qty, px)]), oid)
         self._book(f)
         return [f]
 
@@ -231,7 +238,7 @@ class Exchange:
                 self.left[j] -= take
                 o.filled += take
                 f = Fill(float(self.T[j]), o.side, o.action, o.price, take, "maker",
-                         maker_fee([(take, o.price)]), o.order_id)
+                         _fee(self.maker_rate, [(take, o.price)]), o.order_id)
                 o.fills.append(f)
                 self._book(f)
         self._cursor = hi

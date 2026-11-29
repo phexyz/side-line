@@ -1,0 +1,162 @@
+[
+ {
+  "cap": 250,
+  "mode": "default",
+  "ev_mean": 165.5,
+  "ev_robust": 149.4,
+  "filled_usd_per_play_median": 49.0,
+  "filled_usd_per_play_p90": 250.0,
+  "filled_usd_max_play": 500.0,
+  "share_of_plays_hitting_cap": 0.196
+ },
+ {
+  "cap": 500,
+  "mode": "default",
+  "ev_mean": 268.1,
+  "ev_robust": 239.8,
+  "filled_usd_per_play_median": 53.0,
+  "filled_usd_per_play_p90": 500.0,
+  "filled_usd_max_play": 861.0,
+  "share_of_plays_hitting_cap": 0.135
+ },
+ {
+  "cap": 1000,
+  "mode": "default",
+  "ev_mean": 411.3,
+  "ev_robust": 411.1,
+  "filled_usd_per_play_median": 54.0,
+  "filled_usd_per_play_p90": 765.0,
+  "filled_usd_max_play": 1361.0,
+  "share_of_plays_hitting_cap": 0.068
+ },
+ {
+  "cap": 2000,
+  "mode": "default",
+  "ev_mean": 511.3,
+  "ev_robust": 456.8,
+  "filled_usd_per_play_median": 55.0,
+  "filled_usd_per_play_p90": 888.0,
+  "filled_usd_max_play": 2000.0,
+  "share_of_plays_hitting_cap": 0.024
+ },
+ {
+  "cap": 3000,
+  "mode": "default",
+  "ev_mean": 547.2,
+  "ev_robust": 461.7,
+  "filled_usd_per_play_median": 57.0,
+  "filled_usd_per_play_p90": 885.0,
+  "filled_usd_max_play": 3000.0,
+  "share_of_plays_hitting_cap": 0.003
+ },
+ {
+  "cap": 5000,
+  "mode": "default",
+  "ev_mean": 564.7,
+  "ev_robust": 461.7,
+  "filled_usd_per_play_median": 57.0,
+  "filled_usd_per_play_p90": 885.0,
+  "filled_usd_max_play": 5000.0,
+  "share_of_plays_hitting_cap": 0.002
+ },
+ {
+  "cap": 10000,
+  "mode": "default",
+  "ev_mean": 570.0,
+  "ev_robust": 461.7,
+  "filled_usd_per_play_median": 57.0,
+  "filled_usd_per_play_p90": 885.0,
+  "filled_usd_max_play": 10000.0,
+  "share_of_plays_hitting_cap": 0.002
+ },
+ {
+  "cap": 25000,
+  "mode": "default",
+  "ev_mean": 563.5,
+  "ev_robust": 461.7,
+  "filled_usd_per_play_median": 57.0,
+  "filled_usd_per_play_p90": 885.0,
+  "filled_usd_max_play": 12634.0,
+  "share_of_plays_hitting_cap": 0.0
+ },
+ {
+  "cap": 250,
+  "mode": "strict",
+  "ev_mean": 61.6,
+  "ev_robust": 38.3,
+  "filled_usd_per_play_median": 42.0,
+  "filled_usd_per_play_p90": 249.0,
+  "filled_usd_max_play": 416.0,
+  "share_of_plays_hitting_cap": 0.122
+ },
+ {
+  "cap": 500,
+  "mode": "strict",
+  "ev_mean": 80.8,
+  "ev_robust": 56.4,
+  "filled_usd_per_play_median": 42.0,
+  "filled_usd_per_play_p90": 369.0,
+  "filled_usd_max_play": 665.0,
+  "share_of_plays_hitting_cap": 0.051
+ },
+ {
+  "cap": 1000,
+  "mode": "strict",
+  "ev_mean": 94.1,
+  "ev_robust": 81.4,
+  "filled_usd_per_play_median": 43.0,
+  "filled_usd_per_play_p90": 386.0,
+  "filled_usd_max_play": 1000.0,
+  "share_of_plays_hitting_cap": 0.03
+ },
+ {
+  "cap": 2000,
+  "mode": "strict",
+  "ev_mean": 101.0,
+  "ev_robust": 92.9,
+  "filled_usd_per_play_median": 45.0,
+  "filled_usd_per_play_p90": 385.0,
+  "filled_usd_max_play": 1999.0,
+  "share_of_plays_hitting_cap": 0.015
+ },
+ {
+  "cap": 3000,
+  "mode": "strict",
+  "ev_mean": 107.1,
+  "ev_robust": 103.1,
+  "filled_usd_per_play_median": 45.0,
+  "filled_usd_per_play_p90": 385.0,
+  "filled_usd_max_play": 3000.0,
+  "share_of_plays_hitting_cap": 0.013
+ },
+ {
+  "cap": 5000,
+  "mode": "strict",
+  "ev_mean": 120.1,
+  "ev_robust": 113.0,
+  "filled_usd_per_play_median": 45.0,
+  "filled_usd_per_play_p90": 385.0,
+  "filled_usd_max_play": 5000.0,
+  "share_of_plays_hitting_cap": 0.003
+ },
+ {
+  "cap": 10000,
+  "mode": "strict",
+  "ev_mean": 125.4,
+  "ev_robust": 113.0,
+  "filled_usd_per_play_median": 45.0,
+  "filled_usd_per_play_p90": 385.0,
+  "filled_usd_max_play": 7279.0,
+  "share_of_plays_hitting_cap": 0.0
+ },
+ {
+  "cap": 25000,
+  "mode": "strict",
+  "ev_mean": 125.4,
+  "ev_robust": 113.0,
+  "filled_usd_per_play_median": 45.0,
+  "filled_usd_per_play_p90": 385.0,
+  "filled_usd_max_play": 7279.0,
+  "share_of_plays_hitting_cap": 0.0
+ }
+]

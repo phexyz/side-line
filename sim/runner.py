@@ -79,7 +79,11 @@ class GuardedBroker:
 def _game(name):
     from backtest.engine import load_game
     if name not in _GAME_CACHE:
-        _GAME_CACHE[name] = load_game(name)
+        if name.startswith("poly:"):
+            from sim.venues import load_poly_game
+            _GAME_CACHE[name] = load_poly_game(name.split(":", 1)[1])
+        else:
+            _GAME_CACHE[name] = load_game(name)
     return _GAME_CACHE[name]
 
 
@@ -133,10 +137,12 @@ def _strict_timing(g, presses):
 def run_one(game: str, params: Params, profile="optimized", seed=0, share=0.5, ioc_window=3.0,
             strategy_cls=RefStrategy, relay_lat=RELAY_LAT, keep_log=False) -> dict:
     g = _game(game)
-    ex = Exchange(g, share=share, ioc_window=ioc_window, seed=seed, strict=STRICT)
+    from sim.venues import FEES, venue_of
+    tr, mr = FEES[venue_of(game)]
+    ex = Exchange(g, share=share, ioc_window=ioc_window, seed=seed, strict=STRICT, taker_rate=tr, maker_rate=mr)
     bx = GuardedBroker(ex)
     strat = strategy_cls(params)
-    presses = simulate_presses(game, profile, seed)
+    presses = simulate_presses(game.split(":", 1)[-1], profile, seed)
     if STRICT:
         presses = _strict_timing(g, presses)
     from types import SimpleNamespace

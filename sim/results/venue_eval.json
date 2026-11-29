@@ -1,0 +1,258 @@
+[
+ {
+  "venue": "polymarket",
+  "poly_lag": 1.0,
+  "cap": 1000,
+  "mode": "default",
+  "mean": 323.7,
+  "min_game": 96.4,
+  "per_game": {
+   "lal-sas-2026-11-27": 430.3,
+   "mem-min-2026-11-27": 96.4,
+   "dal-phx-2026-11-27": 155.8,
+   "atl-bos-2026-11-27": 733.5,
+   "nop-lac-2026-11-27": 202.6
+  },
+  "placebo_wrongteam": -513.7,
+  "placebo_late10": 117.8
+ },
+ {
+  "venue": "polymarket",
+  "poly_lag": 1.0,
+  "cap": 1000,
+  "mode": "strict",
+  "mean": 137.1,
+  "min_game": -45.3,
+  "per_game": {
+   "lal-sas-2026-11-27": 285.2,
+   "mem-min-2026-11-27": 50.5,
+   "dal-phx-2026-11-27": 64.5,
+   "atl-bos-2026-11-27": 330.8,
+   "nop-lac-2026-11-27": -45.3
+  },
+  "placebo_wrongteam": -491.3,
+  "placebo_late10": 65.8
+ },
+ {
+  "venue": "polymarket",
+  "poly_lag": 1.0,
+  "cap": 5000,
+  "mode": "default",
+  "mean": 591.3,
+  "min_game": 106.4,
+  "per_game": {
+   "lal-sas-2026-11-27": 1324.3,
+   "mem-min-2026-11-27": 106.4,
+   "dal-phx-2026-11-27": 146.8,
+   "atl-bos-2026-11-27": 1140.0,
+   "nop-lac-2026-11-27": 238.8
+  }
+ },
+ {
+  "venue": "polymarket",
+  "poly_lag": 1.0,
+  "cap": 5000,
+  "mode": "strict",
+  "mean": 335.5,
+  "min_game": -54.0,
+  "per_game": {
+   "lal-sas-2026-11-27": 1062.1,
+   "mem-min-2026-11-27": 50.5,
+   "dal-phx-2026-11-27": 54.7,
+   "atl-bos-2026-11-27": 564.5,
+   "nop-lac-2026-11-27": -54.0
+  }
+ },
+ {
+  "venue": "kalshi",
+  "poly_lag": null,
+  "cap": 1000,
+  "mode": "default",
+  "mean": 411.3,
+  "min_game": 41.1,
+  "per_game": {
+   "lal-sas-2026-11-27": 916.0,
+   "mem-min-2026-11-27": 41.1,
+   "dal-phx-2026-11-27": 277.0,
+   "atl-bos-2026-11-27": 517.5,
+   "nop-lac-2026-11-27": 304.8
+  },
+  "placebo_wrongteam": -772.7,
+  "placebo_late10": -34.7
+ },
+ {
+  "venue": "kalshi",
+  "poly_lag": null,
+  "cap": 1000,
+  "mode": "strict",
+  "mean": 94.1,
+  "min_game": -18.7,
+  "per_game": {
+   "lal-sas-2026-11-27": 84.2,
+   "mem-min-2026-11-27": -18.7,
+   "dal-phx-2026-11-27": 178.8,
+   "atl-bos-2026-11-27": 170.2,
+   "nop-lac-2026-11-27": 55.9
+  },
+  "placebo_wrongteam": -779.3,
+  "placebo_late10": -77.0
+ },
+ {
+  "venue": "kalshi",
+  "poly_lag": null,
+  "cap": 5000,
+  "mode": "default",
+  "mean": 564.7,
+  "min_game": 58.2,
+  "per_game": {
+   "lal-sas-2026-11-27": 1403.8,
+   "mem-min-2026-11-27": 58.2,
+   "dal-phx-2026-11-27": 438.0,
+   "atl-bos-2026-11-27": 486.7,
+   "nop-lac-2026-11-27": 436.6
+  }
+ },
+ {
+  "venue": "kalshi",
+  "poly_lag": null,
+  "cap": 5000,
+  "mode": "strict",
+  "mean": 120.1,
+  "min_game": -18.7,
+  "per_game": {
+   "lal-sas-2026-11-27": 209.1,
+   "mem-min-2026-11-27": -18.7,
+   "dal-phx-2026-11-27": 183.9,
+   "atl-bos-2026-11-27": 170.2,
+   "nop-lac-2026-11-27": 55.9
+  }
+ },
+ {
+  "venue": "polymarket",
+  "poly_lag": 2.0,
+  "cap": 1000,
+  "mode": "default",
+  "mean": 323.7,
+  "min_game": 96.4,
+  "per_game": {
+   "lal-sas-2026-11-27": 430.3,
+   "mem-min-2026-11-27": 96.4,
+   "dal-phx-2026-11-27": 155.8,
+   "atl-bos-2026-11-27": 733.5,
+   "nop-lac-2026-11-27": 202.6
+  },
+  "placebo_wrongteam": -513.7,
+  "placebo_late10": 117.8
+ },
+ {
+  "venue": "polymarket",
+  "poly_lag": 2.0,
+  "cap": 1000,
+  "mode": "strict",
+  "mean": 137.1,
+  "min_game": -45.3,
+  "per_game": {
+   "lal-sas-2026-11-27": 285.2,
+   "mem-min-2026-11-27": 50.5,
+   "dal-phx-2026-11-27": 64.5,
+   "atl-bos-2026-11-27": 330.8,
+   "nop-lac-2026-11-27": -45.3
+  },
+  "placebo_wrongteam": -491.3,
+  "placebo_late10": 65.8
+ },
+ {
+  "venue": "polymarket",
+  "poly_lag": 2.0,
+  "cap": 5000,
+  "mode": "default",
+  "mean": 591.3,
+  "min_game": 106.4,
+  "per_game": {
+   "lal-sas-2026-11-27": 1324.3,
+   "mem-min-2026-11-27": 106.4,
+   "dal-phx-2026-11-27": 146.8,
+   "atl-bos-2026-11-27": 1140.0,
+   "nop-lac-2026-11-27": 238.8
+  }
+ },
+ {
+  "venue": "polymarket",
+  "poly_lag": 2.0,
+  "cap": 5000,
+  "mode": "strict",
+  "mean": 335.5,
+  "min_game": -54.0,
+  "per_game": {
+   "lal-sas-2026-11-27": 1062.1,
+   "mem-min-2026-11-27": 50.5,
+   "dal-phx-2026-11-27": 54.7,
+   "atl-bos-2026-11-27": 564.5,
+   "nop-lac-2026-11-27": -54.0
+  }
+ },
+ {
+  "venue": "polymarket",
+  "poly_lag": 3.0,
+  "cap": 1000,
+  "mode": "default",
+  "mean": 323.7,
+  "min_game": 96.4,
+  "per_game": {
+   "lal-sas-2026-11-27": 430.3,
+   "mem-min-2026-11-27": 96.4,
+   "dal-phx-2026-11-27": 155.8,
+   "atl-bos-2026-11-27": 733.5,
+   "nop-lac-2026-11-27": 202.6
+  },
+  "placebo_wrongteam": -513.7,
+  "placebo_late10": 117.8
+ },
+ {
+  "venue": "polymarket",
+  "poly_lag": 3.0,
+  "cap": 1000,
+  "mode": "strict",
+  "mean": 137.1,
+  "min_game": -45.3,
+  "per_game": {
+   "lal-sas-2026-11-27": 285.2,
+   "mem-min-2026-11-27": 50.5,
+   "dal-phx-2026-11-27": 64.5,
+   "atl-bos-2026-11-27": 330.8,
+   "nop-lac-2026-11-27": -45.3
+  },
+  "placebo_wrongteam": -491.3,
+  "placebo_late10": 65.8
+ },
+ {
+  "venue": "polymarket",
+  "poly_lag": 3.0,
+  "cap": 5000,
+  "mode": "default",
+  "mean": 591.3,
+  "min_game": 106.4,
+  "per_game": {
+   "lal-sas-2026-11-27": 1324.3,
+   "mem-min-2026-11-27": 106.4,
+   "dal-phx-2026-11-27": 146.8,
+   "atl-bos-2026-11-27": 1140.0,
+   "nop-lac-2026-11-27": 238.8
+  }
+ },
+ {
+  "venue": "polymarket",
+  "poly_lag": 3.0,
+  "cap": 5000,
+  "mode": "strict",
+  "mean": 335.5,
+  "min_game": -54.0,
+  "per_game": {
+   "lal-sas-2026-11-27": 1062.1,
+   "mem-min-2026-11-27": 50.5,
+   "dal-phx-2026-11-27": 54.7,
+   "atl-bos-2026-11-27": 564.5,
+   "nop-lac-2026-11-27": -54.0
+  }
+ }
+]
